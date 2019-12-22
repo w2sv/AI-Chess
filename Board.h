@@ -3,8 +3,11 @@
 #include <iostream>
 #include <stdlib.h>
 #include <windows.h>
+#include <utility>
+#include <assert.h>
 
 #include "Square.h"
+#include "Pieces/PieceTypes.h"
 
 class Board
 {
@@ -14,11 +17,18 @@ private:
 public:
 	Board();
 	void setBoard();
-	void movePiece(int oldPos[2], int newPos[2]);
+	void movePiece(Position oldPos, Position newPos);
 
+	// OVERLOADS
 	Board& operator=(const Board& object);
-	Square& operator[](int* ind_arr); // r-value overload for assignment
-	Square operator[](int* ind_arr) const; // l-value overload for display
 
+	Square& operator[](Position position); // r-value overload for assignment
+	Square operator[](Position position) const; // l-value overload for display
+
+	// POSITION GETTER HELPERS
+	bool isOpponent(const Position& dest, const int& player) const;
+	bool isValidDestination(const Position& dest, const int& player) const;
+
+	// DISPLAY
 	void display() const;
 };

@@ -1,18 +1,23 @@
 #include "pch.h"
 #include "Piece.h"
 
-Piece::Piece(const std::string& name, const int& player, const int& worth)
+Piece::Piece(const std::string& name, const int& player, const int& worth, Position position)
 {
 	this->name = name;
 	this->player = player;
 	this->abbreviation = name.substr(0, 1);
 	this->draws = 0;
-	this->possible_moves = new std::vector<std::pair<int, int>>;
+	this->possibleMoves = new std::vector<Position>;
 }
 // OVERLOAD(S)
 Piece& Piece::operator=(const Piece& piece)
 {
 	return *this;
+}
+// CONVENIENCE FUNCTION
+void Piece::add2MoveVec(const Position& dest)
+{
+	this->possibleMoves->push_back(dest);
 }
 
 // GETTERS
@@ -28,8 +33,7 @@ int Piece::getPlayer() const
 {
 	return this->player;
 }
-
-/*Piece::probingPosition::probingPosition(const int* position)
+int Piece::getWorth() const
 {
-
-}*/
+	return this->worth;
+}

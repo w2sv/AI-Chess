@@ -43,20 +43,30 @@ Board& Board::operator=(const Board& object)
 {
 	return *this;
 }
-Square& Board::operator[](int* ind_arr)
+Square& Board::operator[](Position position)
 {
-	return this->board[*(ind_arr)][*(ind_arr + 1)];
+	return this->board[position.first][position.second];
 }
-Square Board::operator[](int* ind_arr) const
+Square Board::operator[](Position position) const
 {
-	return this->board[*(ind_arr)][*(ind_arr + 1)];
+	return this->board[position.first][position.second];
 }
 // ------------------
-void Board::movePiece(int oldPos[2], int newPos[2])
+void Board::movePiece(Position oldPos, Position newPos)
 {
 	(*this)[newPos].piece = (*this)[oldPos].piece;
 	(*this)[oldPos].piece = nullptr;
 	(*this)[newPos].piece->draws += 1;
+}
+
+bool Board::isOpponent(const Position& dest, const int& player) const
+{
+	static_assert((*this)[dest].piece != nullptr, "no piece located at destination");
+	return (*this)[dest].piece->getPlayer() != player;
+}
+bool Board::isValidDestination(const Position& dest, const int& player) const
+{
+	return (*this)[dest].piece == nullptr ? 1 : isOpponent(dest, player);
 }
 
 void Board::display() const

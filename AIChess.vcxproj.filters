@@ -27,13 +27,31 @@
     <ClInclude Include="Square.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
-    <ClInclude Include="Piece.h">
-      <Filter>Headerdateien</Filter>
-    </ClInclude>
     <ClInclude Include="MoverTypes.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
     <ClInclude Include="Utils.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="Pieces\PieceTypes.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="Pieces\PieceTypes\Bishop.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="Pieces\PieceTypes\King.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="Pieces\PieceTypes\Knight.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="Pieces\PieceTypes\Pawn.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="Pieces\PieceTypes\Queen.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="Pieces\PieceTypes\Rook.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
   </ItemGroup>
@@ -48,9 +66,6 @@
       <Filter>Quelldateien</Filter>
     </ClCompile>
     <ClCompile Include="Square.cpp">
-      <Filter>Quelldateien</Filter>
-    </ClCompile>
-    <ClCompile Include="Piece.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
     <ClCompile Include="main.cpp">

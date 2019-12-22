@@ -1,9 +1,9 @@
 #pragma once
 #include <bitset>
 
-#include "Board.h"
 #include "Piece.h"
-#include "Utils.h"
+#include "../Board.h"
+#include "../Utils.h"
 
 class Mover : public Piece
 {

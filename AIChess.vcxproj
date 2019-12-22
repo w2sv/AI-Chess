@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -154,7 +154,13 @@
     <ClInclude Include="Board.h" />
     <ClInclude Include="MoverTypes.h" />
     <ClInclude Include="pch.h" />
-    <ClInclude Include="Piece.h" />
+    <ClInclude Include="Pieces\PieceTypes.h" />
+    <ClInclude Include="Pieces\PieceTypes\Bishop.h" />
+    <ClInclude Include="Pieces\PieceTypes\King.h" />
+    <ClInclude Include="Pieces\PieceTypes\Knight.h" />
+    <ClInclude Include="Pieces\PieceTypes\Pawn.h" />
+    <ClInclude Include="Pieces\PieceTypes\Queen.h" />
+    <ClInclude Include="Pieces\PieceTypes\Rook.h" />
     <ClInclude Include="Square.h" />
     <ClInclude Include="Utils.h" />
     <ClInclude Include="Window.h" />
@@ -169,7 +175,6 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="Piece.cpp" />
     <ClCompile Include="Square.cpp" />
     <ClCompile Include="Window.cpp" />
   </ItemGroup>
