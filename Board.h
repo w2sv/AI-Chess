@@ -9,8 +9,6 @@
 #include "Square.h"
 #include "Pieces/PieceTypes.h"
 
-class Piece;
-
 class Board
 {
 private:

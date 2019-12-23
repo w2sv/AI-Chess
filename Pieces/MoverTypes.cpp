@@ -40,7 +40,9 @@ void StraightMover::probe(const Board& board)
 		int& i = probingPosition.first; int& j = probingPosition.second;
 
 		// 0: 0, -1; 1: 0, 1; 2: -1, 0; 3: 1, 0
-		for (i, j; i < 8 & i >= 0 & j < 8 & j >= 0 & board[probingPosition].piece == nullptr; crementFuncs[cycle / 2](std::get< cycle % 2> (probingPosition)))
+		int iterationVarInd = cycle % 2 == 0 ? probingPosition.first : probingPosition.second; // better way to be found
+
+		for (i, j; i < 8 & i >= 0 & j < 8 & j >= 0 & board[probingPosition].piece == nullptr; crementFuncs[cycle / 2](iterationVarInd))
 			add2MoveVec(probingPosition);
 
 		if (board[probingPosition].piece != nullptr && board.isOpponent(probingPosition, this->player))

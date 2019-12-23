@@ -1,12 +1,13 @@
 #pragma once
 #include "../MoverTypes.h"
 #include "../Piece.h"
+#include "../../Board.h"
 
-class Queen : public DiagonalMover, public StraightMover
+class Queen : public DiagonalMover, public StraightMover, public Piece
 {
 public:
-	Queen(int& player, Position position)
-		: DiagonalMover("Queen", player, 10, position) {}
+	Queen(const bool& player)
+		: Piece("Queen", player, 10) {}
 
 	void getMoves(const Board& board)
 	{

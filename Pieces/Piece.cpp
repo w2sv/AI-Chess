@@ -1,7 +1,7 @@
 #include "../pch.h"
 #include "Piece.h"
 
-Piece::Piece(const std::string& name, const int& player, const int& worth, Position position)
+Piece::Piece(const std::string& name, const bool& player, const int& worth)
 {
 	this->name = name;
 	this->player = player;

@@ -49,8 +49,8 @@ private:
 	}
 
 public:
-	Pawn(int& player, Position position)
-		: Piece("Pawn", player, 1, position)
+	Pawn(const bool& player)
+		: Piece("Pawn", player, 1)
 	{
 		this->playerCorrespondingCremention = crementByFuncs[player];
 	}

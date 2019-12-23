@@ -5,8 +5,9 @@
 #include <windows.h>
 #include <assert.h>
 
+#include "../../Board.h"
+
 // forward declaration to enable circular dependency
-class Board;
 
 typedef std::pair<int, int> Position;
 
@@ -17,13 +18,13 @@ private:
 	std::string abbreviation;
 	int worth;
 protected:
-	int player;
+	bool player;
 public:
 	int draws;
 	Position position;
 	std::vector<Position>* possibleMoves;
 
-	Piece(const std::string& name, const int& player, const int& worth, Position position);
+	Piece(const std::string& name, const bool& player, const int& worth);
 
 	// OVERLOAD(S)
 	Piece& operator=(const Piece& piece);

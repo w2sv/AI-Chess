@@ -2,13 +2,13 @@
 #include <utility>
 
 #include "../Piece.h"
-
+#include "../../Board.h"
 
 class King : public Piece
 {
 public:
-	King(int& player, Position position)
-		: Piece("King", player, 1000, position) {}
+	King(const bool& player)
+		: Piece("King", player, 1000) {}
 	
 	void getMoves(const Board& board)
 	{

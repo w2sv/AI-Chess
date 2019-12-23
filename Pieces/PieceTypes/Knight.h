@@ -1,14 +1,15 @@
 #pragma once
 #include "../Piece.h"
 #include "../../Utils.h"
+#include "../../Board.h"
 
 using namespace Utils;
 
 class Knight : public Piece
 {
 public:
-	Knight(int& player, Position position)
-		: Piece("Night", player, 5, position) {}
+	Knight(const bool& player)
+		: Piece("Night", player, 5) {}
 	
 	void getMoves(const Board& board)
 	{

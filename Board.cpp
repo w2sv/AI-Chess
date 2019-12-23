@@ -8,7 +8,6 @@ Board::Board()
 }
 void Board::setBoard()
 {
-	std::vector<Piece> piecePlaceholder = { Rook, Knight, Bishop, King, Queen };
 	
 	// creating Pieces
 	pieces.reserve(32);
@@ -17,28 +16,49 @@ void Board::setBoard()
 	int pieceInc = 0;
 	for (size_t(i) = 0; i < 8; i++)
 	{
-		for (size_t(player) = 0; player < 2; player++)
-			pieces.push_back(piecePlaceholder[i](player);
+		for (int(player) = 0; player < 2; player++)
+		{
+			Piece* piece;
+			switch (i)
+			{
+			case 0:
+				piece = new Rook(player);
+			case 1:
+				piece = new Knight(player);
+			case 2:
+				piece = new Bishop(player);
+			case 3:
+				piece = new Queen(player);
+			case 4:
+				piece = new King(player);
+			}
+			pieces.push_back(piece);
+		}
 		// increment if i < 4; jump back to bishop after queens were created; else decrement
 		i == 4 ? pieceInc -= 2 : (i < 5 ? pieceInc++ : pieceInc--);
 	}
 	// add pawns
 	for (size_t(i) = 0; i < 8; i++)
 	{
-		for (size_t(player) = 0; player < 2; player++)
-			pieces.push_back(Pawn(player));
+		for (int(player) = 0; player < 2; player++)
+			pieces.push_back(new Pawn(player));
 	}
 
-	// place pieces onto board
+	// place pieces on board
 	int j = -1;
 	int i;
 	for (size_t(vec_it); vec_it < 32; vec_it++)
 	{
 		// increment if not (j+1) % 16 == 0, else jump back to 0; 16 due to opposing pieces being placed consecutively in vec
 		j = (j + 1) % 16 == 0 ? 0 : j + 1;
-		// jump back and forth between 0 and 7 if vec_it < 16, else between 1 and 6
+		
+		// jump back and forth between row 0 and 7 if vec_it < 16, else between 1 and 6
 		i = vec_it < 16 ? (vec_it % 2 == 0 ? 0 : 7) : (vec_it % 2 == 0 ? 1 : 6);
-		board[j / 2][i].piece = &pieces[vec_it]; // columns, rows notation
+		
+		// provide every piece with starting position, assign pieces to corespndingly apt position
+		Position position = { j / 2, i };
+		pieces[vec_it]->position = position;
+		(*this)[position].piece = pieces[vec_it];
 	}
 }
 Board& Board::operator=(const Board& object)
@@ -59,6 +79,7 @@ void Board::movePiece(Position oldPos, Position newPos)
 	(*this)[newPos].piece = (*this)[oldPos].piece;
 	(*this)[oldPos].piece = nullptr;
 	(*this)[newPos].piece->draws += 1;
+	(*this)[newPos].piece->position = newPos;
 }
 
 bool Board::isOpponent(const Position& dest, const int& player) const

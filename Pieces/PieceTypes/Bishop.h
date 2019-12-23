@@ -1,12 +1,13 @@
 #pragma once
 #include "../MoverTypes.h"
-#include "../Piece.h"
+#include "../../Board.h"
 
-class Bishop : public DiagonalMover
+class Bishop : public DiagonalMover, public Piece
 {
 public:
-	Bishop(int& player, Position position)
-		: Piece("Bishop", player, 5, position) {}
+	Bishop(const bool& player)
+		: Piece("Bishop", player, 5) {}
+	
 	void getMoves(const Board& board)
 	{
 		DiagonalMover::probe(board);
