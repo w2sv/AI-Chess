@@ -1,101 +1,18 @@
 ﻿  main.cpp
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\king.h(20): error C2027: use of undefined type 'Board'
-  c:\users\user\source\repos\aichess\aichess\pieces\piece.h(9): note: see declaration of 'Board'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\queen.h(7): warning C4584: 'Queen': base-class 'Piece' is already a base-class of 'DiagonalMover'
-  c:\users\user\source\repos\aichess\aichess\pieces\piece.h(13): note: see declaration of 'Piece'
-  c:\users\user\source\repos\aichess\aichess\pieces\movertypes.h(17): note: see declaration of 'DiagonalMover'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\rook.h(8): warning C4584: 'Rook': base-class 'Piece' is already a base-class of 'StraightMover'
-  c:\users\user\source\repos\aichess\aichess\pieces\piece.h(13): note: see declaration of 'Piece'
-  c:\users\user\source\repos\aichess\aichess\pieces\movertypes.h(24): note: see declaration of 'StraightMover'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\bishop.h(6): warning C4584: 'Bishop': base-class 'Piece' is already a base-class of 'DiagonalMover'
-  c:\users\user\source\repos\aichess\aichess\pieces\piece.h(13): note: see declaration of 'Piece'
-  c:\users\user\source\repos\aichess\aichess\pieces\movertypes.h(17): note: see declaration of 'DiagonalMover'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\knight.h(24): error C2027: use of undefined type 'Board'
-  c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\rook.h(5): note: see declaration of 'Board'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\pawn.h(20): error C2027: use of undefined type 'Board'
-  c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\rook.h(5): note: see declaration of 'Board'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\pawn.h(35): error C2676: binary '[': 'const Board' does not define this operator or a conversion to a type acceptable to the predefined operator
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\pawn.h(47): error C2676: binary '[': 'const Board' does not define this operator or a conversion to a type acceptable to the predefined operator
   Board.cpp
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\king.h(20): error C2027: use of undefined type 'Board'
-  c:\users\user\source\repos\aichess\aichess\pieces\piece.h(9): note: see declaration of 'Board'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\queen.h(7): warning C4584: 'Queen': base-class 'Piece' is already a base-class of 'DiagonalMover'
-  c:\users\user\source\repos\aichess\aichess\pieces\piece.h(13): note: see declaration of 'Piece'
-  c:\users\user\source\repos\aichess\aichess\pieces\movertypes.h(17): note: see declaration of 'DiagonalMover'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\rook.h(8): warning C4584: 'Rook': base-class 'Piece' is already a base-class of 'StraightMover'
-  c:\users\user\source\repos\aichess\aichess\pieces\piece.h(13): note: see declaration of 'Piece'
-  c:\users\user\source\repos\aichess\aichess\pieces\movertypes.h(24): note: see declaration of 'StraightMover'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\bishop.h(6): warning C4584: 'Bishop': base-class 'Piece' is already a base-class of 'DiagonalMover'
-  c:\users\user\source\repos\aichess\aichess\pieces\piece.h(13): note: see declaration of 'Piece'
-  c:\users\user\source\repos\aichess\aichess\pieces\movertypes.h(17): note: see declaration of 'DiagonalMover'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\knight.h(24): error C2027: use of undefined type 'Board'
-  c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\rook.h(5): note: see declaration of 'Board'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\pawn.h(20): error C2027: use of undefined type 'Board'
-  c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\rook.h(5): note: see declaration of 'Board'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\pawn.h(35): error C2676: binary '[': 'const Board' does not define this operator or a conversion to a type acceptable to the predefined operator
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\pawn.h(47): error C2676: binary '[': 'const Board' does not define this operator or a conversion to a type acceptable to the predefined operator
+c:\users\user\source\repos\aichess\aichess\board.cpp(31): error C2594: '=': ambiguous conversions from 'Queen *' to 'Piece *'
   MoverTypes.cpp
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\king.h(20): error C2027: use of undefined type 'Board'
-  c:\users\user\source\repos\aichess\aichess\pieces\movertypes.h(8): note: see declaration of 'Board'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\queen.h(7): warning C4584: 'Queen': base-class 'Piece' is already a base-class of 'DiagonalMover'
+c:\users\user\source\repos\aichess\aichess\pieces\movertypes.cpp(21): warning C4554: '&': check operator precedence for possible error; use parentheses to clarify precedence
+c:\users\user\source\repos\aichess\aichess\pieces\movertypes.cpp(45): warning C4554: '&': check operator precedence for possible error; use parentheses to clarify precedence
+  Bishop.cpp
+  King.cpp
+  Knight.cpp
+  Pawn.cpp
+  Queen.cpp
+c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\queen.cpp(5): error C2280: 'StraightMover::StraightMover(void)': attempting to reference a deleted function
+  c:\users\user\source\repos\aichess\aichess\pieces\movertypes.h(32): note: see declaration of 'StraightMover::StraightMover'
+  c:\users\user\source\repos\aichess\aichess\pieces\movertypes.h(32): note: 'StraightMover::StraightMover(void)': function was implicitly deleted because a base class 'Piece' has either no appropriate default constructor or overload resolution was ambiguous
   c:\users\user\source\repos\aichess\aichess\pieces\piece.h(13): note: see declaration of 'Piece'
-  c:\users\user\source\repos\aichess\aichess\pieces\movertypes.h(17): note: see declaration of 'DiagonalMover'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\rook.h(8): warning C4584: 'Rook': base-class 'Piece' is already a base-class of 'StraightMover'
-  c:\users\user\source\repos\aichess\aichess\pieces\piece.h(13): note: see declaration of 'Piece'
-  c:\users\user\source\repos\aichess\aichess\pieces\movertypes.h(24): note: see declaration of 'StraightMover'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\bishop.h(6): warning C4584: 'Bishop': base-class 'Piece' is already a base-class of 'DiagonalMover'
-  c:\users\user\source\repos\aichess\aichess\pieces\piece.h(13): note: see declaration of 'Piece'
-  c:\users\user\source\repos\aichess\aichess\pieces\movertypes.h(17): note: see declaration of 'DiagonalMover'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\knight.h(24): error C2027: use of undefined type 'Board'
-  c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\rook.h(5): note: see declaration of 'Board'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\pawn.h(20): error C2027: use of undefined type 'Board'
-  c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\rook.h(5): note: see declaration of 'Board'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\pawn.h(35): error C2676: binary '[': 'const Board' does not define this operator or a conversion to a type acceptable to the predefined operator
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\pawn.h(47): error C2676: binary '[': 'const Board' does not define this operator or a conversion to a type acceptable to the predefined operator
-c:\users\user\source\repos\aichess\aichess\pieces\movertypes.cpp(20): error C2062: type 'int' unexpected
-c:\users\user\source\repos\aichess\aichess\pieces\movertypes.cpp(20): warning C4554: '&': check operator precedence for possible error; use parentheses to clarify precedence
-c:\users\user\source\repos\aichess\aichess\pieces\movertypes.cpp(20): error C2065: 'j': undeclared identifier
-c:\users\user\source\repos\aichess\aichess\pieces\movertypes.cpp(20): error C2059: syntax error: ')'
-c:\users\user\source\repos\aichess\aichess\pieces\movertypes.cpp(21): error C2146: syntax error: missing ';' before identifier 'add2MoveVec'
-c:\users\user\source\repos\aichess\aichess\pieces\movertypes.cpp(43): error C2062: type 'int' unexpected
-c:\users\user\source\repos\aichess\aichess\pieces\movertypes.cpp(43): warning C4554: '&': check operator precedence for possible error; use parentheses to clarify precedence
-c:\users\user\source\repos\aichess\aichess\pieces\movertypes.cpp(43): error C2065: 'j': undeclared identifier
-c:\users\user\source\repos\aichess\aichess\pieces\movertypes.cpp(43): error C2059: syntax error: ')'
-c:\users\user\source\repos\aichess\aichess\pieces\movertypes.cpp(44): error C2146: syntax error: missing ';' before identifier 'add2MoveVec'
   Rook.cpp
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\rook.h(8): warning C4584: 'Rook': base-class 'Piece' is already a base-class of 'StraightMover'
-  c:\users\user\source\repos\aichess\aichess\pieces\piece.h(13): note: see declaration of 'Piece'
-  c:\users\user\source\repos\aichess\aichess\pieces\movertypes.h(24): note: see declaration of 'StraightMover'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\king.h(20): error C2027: use of undefined type 'Board'
-  c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\rook.h(5): note: see declaration of 'Board'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\queen.h(7): warning C4584: 'Queen': base-class 'Piece' is already a base-class of 'DiagonalMover'
-  c:\users\user\source\repos\aichess\aichess\pieces\piece.h(13): note: see declaration of 'Piece'
-  c:\users\user\source\repos\aichess\aichess\pieces\movertypes.h(17): note: see declaration of 'DiagonalMover'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\bishop.h(6): warning C4584: 'Bishop': base-class 'Piece' is already a base-class of 'DiagonalMover'
-  c:\users\user\source\repos\aichess\aichess\pieces\piece.h(13): note: see declaration of 'Piece'
-  c:\users\user\source\repos\aichess\aichess\pieces\movertypes.h(17): note: see declaration of 'DiagonalMover'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\knight.h(24): error C2027: use of undefined type 'Board'
-  c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\rook.h(5): note: see declaration of 'Board'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\pawn.h(20): error C2027: use of undefined type 'Board'
-  c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\rook.h(5): note: see declaration of 'Board'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\pawn.h(35): error C2676: binary '[': 'const Board' does not define this operator or a conversion to a type acceptable to the predefined operator
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\pawn.h(47): error C2676: binary '[': 'const Board' does not define this operator or a conversion to a type acceptable to the predefined operator
   Window.cpp
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\king.h(20): error C2027: use of undefined type 'Board'
-  c:\users\user\source\repos\aichess\aichess\pieces\piece.h(9): note: see declaration of 'Board'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\queen.h(7): warning C4584: 'Queen': base-class 'Piece' is already a base-class of 'DiagonalMover'
-  c:\users\user\source\repos\aichess\aichess\pieces\piece.h(13): note: see declaration of 'Piece'
-  c:\users\user\source\repos\aichess\aichess\pieces\movertypes.h(17): note: see declaration of 'DiagonalMover'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\rook.h(8): warning C4584: 'Rook': base-class 'Piece' is already a base-class of 'StraightMover'
-  c:\users\user\source\repos\aichess\aichess\pieces\piece.h(13): note: see declaration of 'Piece'
-  c:\users\user\source\repos\aichess\aichess\pieces\movertypes.h(24): note: see declaration of 'StraightMover'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\bishop.h(6): warning C4584: 'Bishop': base-class 'Piece' is already a base-class of 'DiagonalMover'
-  c:\users\user\source\repos\aichess\aichess\pieces\piece.h(13): note: see declaration of 'Piece'
-  c:\users\user\source\repos\aichess\aichess\pieces\movertypes.h(17): note: see declaration of 'DiagonalMover'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\knight.h(24): error C2027: use of undefined type 'Board'
-  c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\rook.h(5): note: see declaration of 'Board'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\pawn.h(20): error C2027: use of undefined type 'Board'
-  c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\rook.h(5): note: see declaration of 'Board'
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\pawn.h(35): error C2676: binary '[': 'const Board' does not define this operator or a conversion to a type acceptable to the predefined operator
-c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\pawn.h(47): error C2676: binary '[': 'const Board' does not define this operator or a conversion to a type acceptable to the predefined operator
   Generating Code...

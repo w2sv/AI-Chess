@@ -177,6 +177,11 @@
     </ClCompile>
     <ClCompile Include="Pieces\MoverTypes.cpp" />
     <ClCompile Include="Pieces\Piece.cpp" />
+    <ClCompile Include="Pieces\PieceTypes\Bishop.cpp" />
+    <ClCompile Include="Pieces\PieceTypes\King.cpp" />
+    <ClCompile Include="Pieces\PieceTypes\Knight.cpp" />
+    <ClCompile Include="Pieces\PieceTypes\Pawn.cpp" />
+    <ClCompile Include="Pieces\PieceTypes\Queen.cpp" />
     <ClCompile Include="Pieces\PieceTypes\Rook.cpp" />
     <ClCompile Include="Square.cpp" />
     <ClCompile Include="Window.cpp" />

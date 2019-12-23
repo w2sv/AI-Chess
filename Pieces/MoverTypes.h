@@ -16,6 +16,9 @@ public:
 
 class DiagonalMover : public Mover, public Piece
 {
+protected:
+	DiagonalMover(const std::string& name, const bool& player, const int& worth)
+		: Piece(name, player, worth) {}
 public:
 	bool isValidMove(int* oldPos, int* newPos) override;
 	void probe(const Board& board) override;
@@ -23,6 +26,10 @@ public:
 
 class StraightMover : public Mover, public Piece
 {
+protected:
+	StraightMover(const std::string& name, const bool& player, const int& worth)
+		: Piece(name, player, worth) {}
+	StraightMover() = default;
 public:
 	bool isValidMove(int* oldPos, int* newPos) override;
 	void probe(const Board& board) override;

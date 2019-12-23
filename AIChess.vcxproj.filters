@@ -33,10 +33,16 @@
     <ClInclude Include="Pieces\PieceTypes.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
-    <ClInclude Include="Pieces\PieceTypes\Bishop.h">
+    <ClInclude Include="Pieces\Piece.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
-    <ClInclude Include="Pieces\PieceTypes\King.h">
+    <ClInclude Include="Pieces\MoverTypes.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="Pieces\PieceTypes\Rook.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="Pieces\PieceTypes\Bishop.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
     <ClInclude Include="Pieces\PieceTypes\Knight.h">
@@ -48,13 +54,7 @@
     <ClInclude Include="Pieces\PieceTypes\Queen.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
-    <ClInclude Include="Pieces\Piece.h">
-      <Filter>Headerdateien</Filter>
-    </ClInclude>
-    <ClInclude Include="Pieces\MoverTypes.h">
-      <Filter>Headerdateien</Filter>
-    </ClInclude>
-    <ClInclude Include="Pieces\PieceTypes\Rook.h">
+    <ClInclude Include="Pieces\PieceTypes\King.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
   </ItemGroup>
@@ -81,6 +81,21 @@
       <Filter>Quelldateien</Filter>
     </ClCompile>
     <ClCompile Include="Pieces\PieceTypes\Rook.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="Pieces\PieceTypes\Bishop.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="Pieces\PieceTypes\Knight.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="Pieces\PieceTypes\Pawn.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="Pieces\PieceTypes\Queen.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="Pieces\PieceTypes\King.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
   </ItemGroup>

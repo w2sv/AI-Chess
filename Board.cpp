@@ -45,9 +45,8 @@ void Board::setBoard()
 	}
 
 	// place pieces on board
-	int j = -1;
-	int i;
-	for (size_t(vec_it); vec_it < 32; vec_it++)
+	int j = -1; int i;
+	for (size_t(vec_it) = 0; vec_it < 32; vec_it++)
 	{
 		// increment if not (j+1) % 16 == 0, else jump back to 0; 16 due to opposing pieces being placed consecutively in vec
 		j = (j + 1) % 16 == 0 ? 0 : j + 1;

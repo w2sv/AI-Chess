@@ -41,9 +41,9 @@ namespace Utils
 	{
 		return (int)charInt - 48;
 	}
-	int* ind2Array(const int& i, const int& j)
+	/*int* ind2Array(const int& i, const int& j)
 	{
 		int arr[2] = { i,j };
 		return arr;
-	}
+	}*/
 }

@@ -4,7 +4,7 @@
 
 class Board;
 
-class Rook : public StraightMover, public Piece
+class Rook : public StraightMover
 {
 public:
 	Rook(const bool& player);
