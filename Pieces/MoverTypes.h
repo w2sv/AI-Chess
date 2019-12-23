@@ -5,6 +5,8 @@
 #include "Piece.h"
 #include "../Utils.h"
 
+class Board;
+
 class Mover
 {
 public:

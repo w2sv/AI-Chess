@@ -120,10 +120,6 @@ void Board::display() const
 
 				board[i][j].display();
 			}
-			else    // just display square
-			{
-				board[i][j].display();
-			}
 			if (j == 7)
 			{
 				SetConsoleTextAttribute(hConsole, 15);
@@ -132,6 +128,8 @@ void Board::display() const
 				std::cout << i + 1 << " ";
 				SetConsoleTextAttribute(hConsole, 15);
 			}
+			else    // just display square
+				board[i][j].display();
 		}
 		std::cout << std::endl << "  ";
 		for (int(delimiter) = 0; delimiter < 62; delimiter++)

@@ -1,7 +1,6 @@
 #pragma once
 #include "../Piece.h"
 #include "../../Utils.h"
-#include "../../Board.h"
 
 using namespace Utils;
 

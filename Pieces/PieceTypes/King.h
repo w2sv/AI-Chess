@@ -16,7 +16,7 @@ public:
 		{
 			for (int(j) = -1; j < 2; j++)
 			{
-				Position dest = std::make_pair( this->position.first + i, this->position.second + j );
+				Position dest( this->position.first + i, this->position.second + j );
 				if (board.isValidDestination(dest, this->player))
 					add2MoveVec(dest);
 			}

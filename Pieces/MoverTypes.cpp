@@ -1,5 +1,5 @@
-#include "../pch.h"
 #include "MoverTypes.h"
+#include "../Board.h"
 
 using namespace Utils;
 

@@ -5,9 +5,8 @@
 #include <windows.h>
 #include <assert.h>
 
-#include "../../Board.h"
-
 // forward declaration to enable circular dependency
+class Board;
 
 typedef std::pair<int, int> Position;
 

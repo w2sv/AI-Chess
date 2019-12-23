@@ -1,5 +1,6 @@
 #include "../pch.h"
 #include "Piece.h"
+// #include "../../Board.h"
 
 Piece::Piece(const std::string& name, const bool& player, const int& worth)
 {

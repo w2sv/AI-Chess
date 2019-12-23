@@ -48,13 +48,13 @@
     <ClInclude Include="Pieces\PieceTypes\Queen.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
-    <ClInclude Include="Pieces\PieceTypes\Rook.h">
-      <Filter>Headerdateien</Filter>
-    </ClInclude>
     <ClInclude Include="Pieces\Piece.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
     <ClInclude Include="Pieces\MoverTypes.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="Pieces\PieceTypes\Rook.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
   </ItemGroup>
@@ -78,6 +78,9 @@
       <Filter>Quelldateien</Filter>
     </ClCompile>
     <ClCompile Include="Pieces\MoverTypes.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="Pieces\PieceTypes\Rook.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
   </ItemGroup>
