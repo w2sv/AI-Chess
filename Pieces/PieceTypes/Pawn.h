@@ -10,19 +10,13 @@ class Pawn : public Piece
 {
 private:
 	crementByFunc playerCorrespondingCremention;
-public:
-	Pawn(int& player, Position position)
-		: Piece("Pawn", player, 1, position)
-	{
-		this->playerCorrespondingCremention = crementByFuncs[player];
-	}
 
 	void diagonalTaking(const Board& board)
 	{
 		for (int(horSign) = 0; horSign < 2; horSign++)
 		{
 			Position dest = { playerCorrespondingCremention(this->position.first, 1), crementByFuncs[horSign](this->position.second, 1) };
-			
+
 			if (board.isOpponent(dest, this->player))
 				add2MoveVec(dest);
 		}
@@ -52,6 +46,13 @@ public:
 		Position newPos = std::make_pair(playerCorrespondingCremention(this->position.first, 1), this->position.second);
 		if (board[newPos].piece != nullptr)
 			add2MoveVec(newPos);
+	}
+
+public:
+	Pawn(int& player, Position position)
+		: Piece("Pawn", player, 1, position)
+	{
+		this->playerCorrespondingCremention = crementByFuncs[player];
 	}
 
 	void getMoves(const Board& board)

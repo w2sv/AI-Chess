@@ -2,11 +2,11 @@
 #include "../MoverTypes.h"
 #include "../Piece.h"
 
-class Queen : public DiagonalMover, public StraightMover, public Piece
+class Queen : public DiagonalMover, public StraightMover
 {
 public:
 	Queen(int& player, Position position)
-		: Piece("Queen", player, 10, position) {}
+		: DiagonalMover("Queen", player, 10, position) {}
 
 	void getMoves(const Board& board)
 	{

@@ -23,4 +23,7 @@ void Square::display() const
 	else
 		std::cout << "|" << "\t";
 }
-
+Square::~Square()
+{
+	delete this->piece;
+}

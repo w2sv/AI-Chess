@@ -2,7 +2,7 @@
 #include "../MoverTypes.h"
 #include "../Piece.h"
 
-class Bishop : public DiagonalMover, public Piece
+class Bishop : public DiagonalMover
 {
 public:
 	Bishop(int& player, Position position)

@@ -9,11 +9,14 @@
 #include "Square.h"
 #include "Pieces/PieceTypes.h"
 
+class Piece;
+
 class Board
 {
 private:
 	Square board[8][8];
 	HANDLE hConsole;
+	std::vector<Piece*> pieces;
 public:
 	Board();
 	void setBoard();

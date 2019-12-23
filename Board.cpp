@@ -4,13 +4,15 @@
 Board::Board()
 {
 	this->hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
-	// Board::setBoard();
+	setBoard();
 }
-/*void Board::setBoard()
+void Board::setBoard()
 {
 	std::vector<Piece> piecePlaceholder = { Rook, Knight, Bishop, King, Queen };
-	// Creating Pieces
+	
+	// creating Pieces
 	pieces.reserve(32);
+	
 	// create backline pieces; opposing pieces being inserted consecutively into vector
 	int pieceInc = 0;
 	for (size_t(i) = 0; i < 8; i++)
@@ -38,7 +40,7 @@ Board::Board()
 		i = vec_it < 16 ? (vec_it % 2 == 0 ? 0 : 7) : (vec_it % 2 == 0 ? 1 : 6);
 		board[j / 2][i].piece = &pieces[vec_it]; // columns, rows notation
 	}
-}*/
+}
 Board& Board::operator=(const Board& object)
 {
 	return *this;
@@ -61,7 +63,7 @@ void Board::movePiece(Position oldPos, Position newPos)
 
 bool Board::isOpponent(const Position& dest, const int& player) const
 {
-	static_assert((*this)[dest].piece != nullptr, "no piece located at destination");
+	// static_assert((*this)[dest].piece != nullptr, "no piece located at destination");
 	return (*this)[dest].piece->getPlayer() != player;
 }
 bool Board::isValidDestination(const Position& dest, const int& player) const

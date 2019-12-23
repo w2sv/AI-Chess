@@ -4,7 +4,7 @@
 #include <iostream>
 #include <Windows.h>
 
-#include "Piece.h"
+#include "Pieces/Piece.h"
 
 class Square
 {
@@ -15,5 +15,6 @@ public:
 
 	Square();
 	void display() const;
+	~Square();
 };
 

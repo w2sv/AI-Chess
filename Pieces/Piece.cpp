@@ -1,4 +1,4 @@
-#include "pch.h"
+#include "../pch.h"
 #include "Piece.h"
 
 Piece::Piece(const std::string& name, const int& player, const int& worth, Position position)
@@ -36,4 +36,10 @@ int Piece::getPlayer() const
 int Piece::getWorth() const
 {
 	return this->worth;
+}
+
+// VIRTUAL DESTRUCTOR
+Piece::~Piece()
+{
+	delete this->possibleMoves;
 }

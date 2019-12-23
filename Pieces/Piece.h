@@ -39,5 +39,8 @@ public:
 
 	// PURE VIRTUAL FUNCTION
 	virtual void getMoves(const Board& board) {}
+	
+	// VIRTUAL DESTRUCTOR
+	virtual ~Piece();
 };
 
