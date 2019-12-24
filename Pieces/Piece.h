@@ -17,13 +17,14 @@ private:
 	std::string abbreviation;
 	int worth;
 protected:
+	Piece(const std::string& name, const bool& player, const int& worth);
 	bool player;
 public:
+	Piece() = delete;
+
 	int draws;
 	Position position;
 	std::vector<Position>* possibleMoves;
-
-	Piece(const std::string& name, const bool& player, const int& worth);
 
 	// OVERLOAD(S)
 	Piece& operator=(const Piece& piece);

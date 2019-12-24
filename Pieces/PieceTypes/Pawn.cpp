@@ -1,6 +1,12 @@
 #include "Pawn.h"
 #include "../../Board.h"
 
+Pawn::Pawn(const bool& player)
+	: Piece("Pawn", player, 1)
+{
+	this->playerCorrespondingCremention = crementByFuncs[player];
+}
+
 void Pawn::diagonalTaking(const Board& board)
 {
 	for (int(horSign) = 0; horSign < 2; horSign++)
@@ -36,12 +42,6 @@ void Pawn::advance(const Board& board)
 	Position newPos = std::make_pair(playerCorrespondingCremention(this->position.first, 1), this->position.second);
 	if (board[newPos].piece != nullptr)
 		add2MoveVec(newPos);
-}
-
-Pawn::Pawn(const bool& player)
-	: Piece("Pawn", player, 1)
-{
-	this->playerCorrespondingCremention = crementByFuncs[player];
 }
 
 void Pawn::getMoves(const Board& board)

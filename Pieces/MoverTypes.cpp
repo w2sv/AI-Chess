@@ -18,7 +18,7 @@ void DiagonalMover::probe(const Board& board)
 		int& i = probingPosition.first; int& j = probingPosition.second;
 
 		// append as long as within board bounds, not confronting piece of any kind
-		for (i, j; i < 8 & i >= 0 & j < 8 & j >= 0 & board[probingPosition].piece == nullptr; crementFuncs[char2Int(binary[6])](i), crementFuncs[char2Int(binary[7])](j))
+		for (i, j; (i < 8) & (i >= 0) & (j < 8) & (j >= 0) & board[probingPosition].piece == nullptr; crementFuncs[char2Int(binary[6])](i), crementFuncs[char2Int(binary[7])](j))
 			add2MoveVec(probingPosition);
 
 		// append if piece came across pertaining to opponent
