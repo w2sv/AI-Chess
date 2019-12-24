@@ -9,8 +9,9 @@ int main()
 	Window window;
 	Board board;
 
-	while (true)
+	board.display();
+	/*while (true)
 	{
 		board.display();
-	}
+	}*/
 }

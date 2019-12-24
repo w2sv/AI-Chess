@@ -3,10 +3,8 @@
 
 
 Square::Square()
-{
-	this->hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
-	this->piece = nullptr;
-}
+	: hConsole(GetStdHandle(STD_OUTPUT_HANDLE)), piece(nullptr)
+{}
 void Square::display() const
 {
 	if (this->piece != nullptr)

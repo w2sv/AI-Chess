@@ -32,5 +32,7 @@ public:
 	bool isValidDestination(const Position& dest, const int& player) const;
 
 	// DISPLAY
+	void displayEdge() const;
 	void display() const;
+	void printBoard() const;
 };

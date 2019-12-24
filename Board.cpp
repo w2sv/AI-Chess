@@ -8,7 +8,7 @@ Board::Board()
 void Board::setBoard()
 {
 	
-	// creating Pieces
+	/*// creating Pieces
 	pieces.reserve(32);
 	
 	// create backline pieces; opposing pieces being inserted consecutively into vector
@@ -57,7 +57,43 @@ void Board::setBoard()
 		Position position = { j / 2, i };
 		pieces[vec_it]->position = position;
 		(*this)[position].piece = pieces[vec_it];
-	}
+	}*/
+	
+	this->board[0][0].piece = new Rook(0);
+	this->board[0][1].piece = new Knight(0);
+	this->board[0][2].piece = new Bishop(0);
+	this->board[0][3].piece = new Queen(0);
+	this->board[0][4].piece = new King(0);
+	this->board[0][5].piece = new Bishop(0);
+	this->board[0][6].piece = new Knight(0);
+	this->board[0][7].piece = new Rook(0);
+
+	this->board[1][0].piece = new Pawn(0);
+	this->board[1][1].piece = new Pawn(0);
+	this->board[1][2].piece = new Pawn(0);
+	this->board[1][3].piece = new Pawn(0);
+	this->board[1][4].piece = new Pawn(0);
+	this->board[1][5].piece = new Pawn(0);
+	this->board[1][6].piece = new Pawn(0);
+	this->board[1][7].piece = new Pawn(0);
+
+	this->board[7][0].piece = new Rook(1);
+	this->board[7][1].piece = new Knight(1);
+	this->board[7][2].piece = new Bishop(1);
+	this->board[7][3].piece = new Queen(1);
+	this->board[7][4].piece = new King(1);
+	this->board[7][5].piece = new Bishop(1);
+	this->board[7][6].piece = new Knight(1);
+	this->board[7][7].piece = new Rook(1);
+
+	this->board[6][0].piece = new Pawn(1);
+	this->board[6][1].piece = new Pawn(1);
+	this->board[6][2].piece = new Pawn(1);
+	this->board[6][3].piece = new Pawn(1);
+	this->board[6][4].piece = new Pawn(1);
+	this->board[6][5].piece = new Pawn(1);
+	this->board[6][6].piece = new Pawn(1);
+	this->board[6][7].piece = new Pawn(1);
 }
 Board& Board::operator=(const Board& object)
 {
@@ -90,9 +126,8 @@ bool Board::isValidDestination(const Position& dest, const int& player) const
 	return (*this)[dest].piece == nullptr ? 1 : isOpponent(dest, player);
 }
 
-void Board::display() const
+void Board::displayEdge() const
 {
-
 	std::cout << "    ";
 	for (int(i) = 0; i < 8; i++)
 	{
@@ -104,10 +139,16 @@ void Board::display() const
 		if (i == 7)
 			std::cout << char(65 + i) << "    ";
 	}
+	SetConsoleTextAttribute(hConsole, 15);
+}
+void Board::display() const
+{
+
+	displayEdge();
 
 	for (int(i) = 0; i < 8; i++)
 	{
-		std::cout << std::endl << std::endl << std::endl;
+		std::cout << std::endl << std::endl;
 		for (int(j) = 0; j < 8; j++)
 		{
 			if (j == 0)   // print line number at beginning of each line
@@ -115,9 +156,8 @@ void Board::display() const
 				SetConsoleTextAttribute(hConsole, 65);
 				std::cout << i + 1 << " ";
 				SetConsoleTextAttribute(hConsole, 15);
-
-				board[i][j].display();
 			}
+			board[i][j].display();
 			if (j == 7)
 			{
 				SetConsoleTextAttribute(hConsole, 15);
@@ -125,9 +165,7 @@ void Board::display() const
 				SetConsoleTextAttribute(hConsole, 65);
 				std::cout << i + 1 << " ";
 				SetConsoleTextAttribute(hConsole, 15);
-			}
-			else    // just display square
-				board[i][j].display();
+			}	
 		}
 		std::cout << std::endl << "  ";
 		for (int(delimiter) = 0; delimiter < 62; delimiter++)
@@ -137,17 +175,19 @@ void Board::display() const
 		}
 	}
 	std::cout << std::endl << std::endl;
-	std::cout << "    ";
+
+	displayEdge();
+	std::cout << std::endl;
+}
+
+void Board::printBoard() const
+{
 	for (int(i) = 0; i < 8; i++)
 	{
-		if (i < 7)
+		for (int(j) = 0; j < 8; j++)
 		{
-			SetConsoleTextAttribute(hConsole, 92); // -> white
-			std::cout << char(65 + i) << "       "; // column characters
+			if (this->board[i][j].piece != nullptr)
+				std::cout << i << " " << j << ": " << board[i][j].piece->getName() << std::endl;
 		}
-		if (i == 7)
-			std::cout << char(65 + i) << "    ";
 	}
-	SetConsoleTextAttribute(hConsole, 15);   // return to white once again
-	std::cout << std::endl;
 }
