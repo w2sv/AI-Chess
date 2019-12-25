@@ -6,10 +6,12 @@
 #include <windows.h>
 #include <assert.h>
 #include <map>
+#include <set>
 
+#include "../Position.h"
 
-typedef std::pair<int, int> Position;
 typedef std::map<std::string, int> WorthMap;
+typedef std::vector<Position> PositionVec;
 
 class Piece
 {
@@ -20,11 +22,12 @@ private:
 	std::string abbreviation;
 	int worth;
 	bool player;	
+
 public:
 	Piece(const bool& player, const std::string& name);
 
 	int draws;
-	std::vector<Position>* possibleMoves;
+	PositionVec* possibleMoves;
 
 	// OVERLOAD(S)
 	Piece& operator=(const Piece& piece);
@@ -36,7 +39,7 @@ public:
 	int getWorth() const;
 	
 	// CONVENIENCE FUNCTION
-	void add2MoveVec(const Position& position);
+	void add2PossibleMoves(const Position& position);
 
 	~Piece();
 

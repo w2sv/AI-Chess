@@ -8,7 +8,7 @@ Piece::Piece(const bool& player, const std::string& name)
 	  worth(Piece::pieceWorths.at(name)), 
 	  abbreviation(name.substr(0, 1)), 
 	  draws(0), 
-	  possibleMoves(new std::vector<Position>)
+	  possibleMoves(new PositionVec)
 {}
 
 // OVERLOAD(S)
@@ -17,7 +17,7 @@ Piece& Piece::operator=(const Piece& piece)
 	return *this;
 }
 // CONVENIENCE FUNCTION
-void Piece::add2MoveVec(const Position& dest)
+void Piece::add2PossibleMoves(const Position& dest)
 {
 	this->possibleMoves->push_back(dest);
 }
@@ -40,7 +40,6 @@ int Piece::getWorth() const
 	return this->worth;
 }
 
-// VIRTUAL DESTRUCTOR
 Piece::~Piece()
 {
 	delete this->possibleMoves;
@@ -48,6 +47,6 @@ Piece::~Piece()
 
 void Piece::printMoveVec() const
 {
-	for (int(it) = 0; it < this->possibleMoves->size(); it++)
-		std::cout << this->possibleMoves->at(it).first << " " << this->possibleMoves->at(it).second << std::endl;
+	for (const Position& position : *this->possibleMoves)
+		std::cout << position << std::endl;
 }

@@ -104,11 +104,11 @@ Board& Board::operator=(const Board& object)
 }
 Square& Board::operator[](Position position)
 {
-	return this->board[position.first][position.second];
+	return this->board[position[0]][position[1]];
 }
 Square Board::operator[](Position position) const
 {
-	return this->board[position.first][position.second];
+	return this->board[position[0]][position[1]];
 }
 // ------------------
 void Board::movePiece(Position oldPos, Position newPos)
