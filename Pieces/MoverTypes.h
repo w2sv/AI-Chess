@@ -1,15 +1,15 @@
 #pragma once
 #include <bitset>
 
-#include "Board.h"
-#include "Utils.h"
+class Board;
+#include "../Utils.h"
 
 class StraightMover
 {
 protected:
 	bool iterate(Position& probingPosition, const int& player, const int& cycle, const Board& board);
 
-	void probe(const Position& piecePosition, const Board& board);
+	void probe(const Position& piecePosition, Piece* piece, const Board& board);
 };
 
 class DiagonalMover
@@ -17,5 +17,5 @@ class DiagonalMover
 protected:
 	bool iterate(Position& probingPosition, const int& player, const int& cycle, const Board& board);
 
-	void probe(const Position& piecePosition, const Board& board);
+	void probe(const Position& piecePosition, Piece* piece, const Board& board);
 };

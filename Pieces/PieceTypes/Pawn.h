@@ -1,15 +1,19 @@
 #pragma once
 #include <utility>
 #include "../Piece.h"
+#include "../../Position.h"
+#include "../../Board.h"
 #include "../../Utils.h"
-
-class Board;
 
 using namespace Utils;
 
-class Pawn : public Piece
+class Pawn
 {
 private:
+	Position position;
+	Piece* piece;
+	Board board;
+
 	crementByFunc playerCorrespondingCremention;
 
 	void diagonalTaking(const Board& board);
@@ -17,6 +21,6 @@ private:
 	void advance(const Board& board);
 
 public:
-	Pawn(const bool& player);
-	void getMoves(const Board& board);
+	Pawn(const Position& position, Piece* piece, const Board& board);
+	void probe();
 };

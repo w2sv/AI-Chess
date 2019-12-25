@@ -6,7 +6,7 @@ Piece::Piece(const bool& player, const std::string& name)
 	: name(name), 
 	  player(player), 
 	  worth(Piece::pieceWorths.at(name)), 
-	  abbreviation(name.substr(0, 1)), 
+	  abbreviation(name[0]), 
 	  draws(0), 
 	  possibleMoves(new PositionVec)
 {}
@@ -23,7 +23,7 @@ void Piece::add2PossibleMoves(const Position& dest)
 }
 
 // GETTERS
-std::string Piece::getAbbreviation() const
+char Piece::getAbbreviation() const
 {
 	return this->abbreviation;
 }

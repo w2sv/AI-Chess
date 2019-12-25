@@ -153,10 +153,12 @@
   <ItemGroup>
     <ClInclude Include="Board.h" />
     <ClInclude Include="MoveGetter.h" />
-    <ClInclude Include="MoveRestrictions.h" />
-    <ClInclude Include="MoverTypes.h" />
     <ClInclude Include="pch.h" />
+    <ClInclude Include="Pieces\MoverTypes.h" />
     <ClInclude Include="Pieces\Piece.h" />
+    <ClInclude Include="Pieces\PieceTypes.h" />
+    <ClInclude Include="Pieces\PieceTypes\Bishop.h" />
+    <ClInclude Include="Pieces\PieceTypes\Pawn.h" />
     <ClInclude Include="Position.h" />
     <ClInclude Include="Square.h" />
     <ClInclude Include="Utils.h" />
@@ -166,15 +168,16 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Board.cpp" />
     <ClCompile Include="MoveGetter.cpp" />
-    <ClCompile Include="MoveRestrictions.cpp" />
-    <ClCompile Include="MoverTypes.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="Pieces\MoverTypes.cpp" />
     <ClCompile Include="Pieces\Piece.cpp" />
+    <ClCompile Include="Pieces\PieceTypes\Bishop.cpp" />
+    <ClCompile Include="Pieces\PieceTypes\Pawn.cpp" />
     <ClCompile Include="Position.cpp" />
     <ClCompile Include="Square.cpp" />
     <ClCompile Include="Utils.cpp" />

@@ -1,13 +1,12 @@
 #pragma once
+#include "../MoverTypes.h"
 #include "../Piece.h"
+#include "../../Position.h"
+#include "../../Board.h"
 
-class Board;
 
-class Bishop : public Piece
+class Bishop : public DiagonalMover
 {
 public:
-	Bishop(const bool& player);
-
-	void probe(const Board& board);
-	void getMoves(const Board& board);
+	void probe(const Position& piecePosition, Piece* piece, const Board& board);
 };

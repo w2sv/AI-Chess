@@ -1,15 +1,19 @@
 #pragma once
-#include "Board.h"
-#include "Utils.h"
-#include "MoverTypes.h"
 
-class MoveGetter : public StraightMover, public DiagonalMover
+#include "Utils.h"
+#include "Pieces/PieceTypes.h"
+
+class Board;
+
+class MoveGetter
 {
 private:
 	Board board;
 	Position piecePosition;
+	Piece* piece;
 
 public:
 	MoveGetter(const Board& board, const Position& piecePosition);
+	void getMoves();
 };
 

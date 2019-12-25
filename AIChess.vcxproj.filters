@@ -33,16 +33,22 @@
     <ClInclude Include="Utils.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
-    <ClInclude Include="MoveRestrictions.h">
-      <Filter>Headerdateien</Filter>
-    </ClInclude>
     <ClInclude Include="MoveGetter.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
     <ClInclude Include="Position.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
-    <ClInclude Include="MoverTypes.h">
+    <ClInclude Include="Pieces\PieceTypes\Bishop.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="Pieces\PieceTypes\Pawn.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="Pieces\MoverTypes.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="Pieces\PieceTypes.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
   </ItemGroup>
@@ -68,16 +74,19 @@
     <ClCompile Include="Utils.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
-    <ClCompile Include="MoveRestrictions.cpp">
-      <Filter>Quelldateien</Filter>
-    </ClCompile>
     <ClCompile Include="MoveGetter.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
     <ClCompile Include="Position.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
-    <ClCompile Include="MoverTypes.cpp">
+    <ClCompile Include="Pieces\PieceTypes\Bishop.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="Pieces\PieceTypes\Pawn.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="Pieces\MoverTypes.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
   </ItemGroup>

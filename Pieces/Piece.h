@@ -19,7 +19,7 @@ class Piece
 
 private:
 	std::string name;
-	std::string abbreviation;
+	char abbreviation;
 	int worth;
 	bool player;	
 
@@ -33,7 +33,7 @@ public:
 	Piece& operator=(const Piece& piece);
 
 	// ATTRIBUTE GETTERS
-	std::string getAbbreviation() const;
+	char getAbbreviation() const;
 	std::string getName() const;
 	int getPlayer() const;
 	int getWorth() const;
