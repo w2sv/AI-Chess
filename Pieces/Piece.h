@@ -1,29 +1,29 @@
 #pragma once
+#include <iostream>
 #include <string>
 #include <vector>
 #include <utility>
 #include <windows.h>
 #include <assert.h>
+#include <map>
 
-// forward declaration to enable circular dependency
-class Board;
 
 typedef std::pair<int, int> Position;
+typedef std::map<std::string, int> WorthMap;
 
 class Piece
 {
+	const static WorthMap pieceWorths;
+
 private:
 	std::string name;
 	std::string abbreviation;
 	int worth;
-protected:
-	Piece(const std::string& name, const bool& player, const int& worth);
-	bool player;
+	bool player;	
 public:
-	Piece() = delete;
+	Piece(const bool& player, const std::string& name);
 
 	int draws;
-	Position position;
 	std::vector<Position>* possibleMoves;
 
 	// OVERLOAD(S)
@@ -34,14 +34,13 @@ public:
 	std::string getName() const;
 	int getPlayer() const;
 	int getWorth() const;
-
-	// CONVENIENCE FUNCTION
-	void add2MoveVec(const Position& dest);
-
-	// PURE VIRTUAL FUNCTION
-	virtual void getMoves(const Board& board) {}
 	
-	// VIRTUAL DESTRUCTOR
-	virtual ~Piece();
+	// CONVENIENCE FUNCTION
+	void add2MoveVec(const Position& position);
+
+	~Piece();
+
+	// WIP
+	void printMoveVec() const;
 };
 

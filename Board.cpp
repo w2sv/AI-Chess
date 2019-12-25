@@ -59,41 +59,44 @@ void Board::setBoard()
 		(*this)[position].piece = pieces[vec_it];
 	}*/
 	
-	this->board[0][0].piece = new Rook(0);
-	this->board[0][1].piece = new Knight(0);
-	this->board[0][2].piece = new Bishop(0);
-	this->board[0][3].piece = new Queen(0);
-	this->board[0][4].piece = new King(0);
-	this->board[0][5].piece = new Bishop(0);
-	this->board[0][6].piece = new Knight(0);
-	this->board[0][7].piece = new Rook(0);
+	this->board[0][0].piece = new Piece(0, "Rook");
+	this->board[0][1].piece = new Piece(0, "Knight");
+	this->board[0][2].piece = new Piece(0, "Bishop");
+	this->board[0][3].piece = new Piece(0, "Queen");
+	this->board[0][4].piece = new Piece(0, "King");
+	this->board[0][5].piece = new Piece(0, "Bishop");
+	this->board[0][6].piece = new Piece(0, "Knight");
+	this->board[0][7].piece = new Piece(0, "Rook");
 
-	this->board[1][0].piece = new Pawn(0);
-	this->board[1][1].piece = new Pawn(0);
-	this->board[1][2].piece = new Pawn(0);
-	this->board[1][3].piece = new Pawn(0);
-	this->board[1][4].piece = new Pawn(0);
-	this->board[1][5].piece = new Pawn(0);
-	this->board[1][6].piece = new Pawn(0);
-	this->board[1][7].piece = new Pawn(0);
+	this->board[1][0].piece = new Piece(0, "Pawn");
+	this->board[1][1].piece = new Piece(0, "Pawn");
+	this->board[1][2].piece = new Piece(0, "Pawn");
+	this->board[1][3].piece = new Piece(0, "Pawn");
+	this->board[1][4].piece = new Piece(0, "Pawn");
+	this->board[1][5].piece = new Piece(0, "Pawn");
+	this->board[1][6].piece = new Piece(0, "Pawn");
+	this->board[1][7].piece = new Piece(0, "Pawn");
 
-	this->board[7][0].piece = new Rook(1);
-	this->board[7][1].piece = new Knight(1);
-	this->board[7][2].piece = new Bishop(1);
-	this->board[7][3].piece = new Queen(1);
-	this->board[7][4].piece = new King(1);
-	this->board[7][5].piece = new Bishop(1);
-	this->board[7][6].piece = new Knight(1);
-	this->board[7][7].piece = new Rook(1);
+	this->board[7][0].piece = new Piece(1, "Rook");
+	this->board[7][1].piece = new Piece(1, "Knight");
+	this->board[7][2].piece = new Piece(1, "Bishop");
+	this->board[7][3].piece = new Piece(1, "Queen");
+	this->board[7][4].piece = new Piece(1, "King");
+	this->board[7][5].piece = new Piece(1, "Bishop");
+	this->board[7][6].piece = new Piece(1, "Knight");
+	this->board[7][7].piece = new Piece(1, "Rook");
 
-	this->board[6][0].piece = new Pawn(1);
-	this->board[6][1].piece = new Pawn(1);
-	this->board[6][2].piece = new Pawn(1);
-	this->board[6][3].piece = new Pawn(1);
-	this->board[6][4].piece = new Pawn(1);
-	this->board[6][5].piece = new Pawn(1);
-	this->board[6][6].piece = new Pawn(1);
-	this->board[6][7].piece = new Pawn(1);
+	this->board[6][0].piece = new Piece(1, "Pawn");
+	this->board[6][1].piece = new Piece(1, "Pawn");
+	this->board[6][2].piece = new Piece(1, "Pawn");
+	this->board[6][3].piece = new Piece(1, "Pawn");
+	this->board[6][4].piece = new Piece(1, "Pawn");
+	this->board[6][5].piece = new Piece(1, "Pawn");
+	this->board[6][6].piece = new Piece(1, "Pawn");
+	this->board[6][7].piece = new Piece(1, "Pawn");
+
+	/*this->board[6][6].piece->getMoves(*this);
+	this->board[6][6].piece->printMoveVec();*/
 }
 Board& Board::operator=(const Board& object)
 {
@@ -113,7 +116,6 @@ void Board::movePiece(Position oldPos, Position newPos)
 	(*this)[newPos].piece = (*this)[oldPos].piece;
 	(*this)[oldPos].piece = nullptr;
 	(*this)[newPos].piece->draws += 1;
-	(*this)[newPos].piece->position = newPos;
 }
 
 bool Board::isOpponent(const Position& dest, const int& player) const
@@ -180,7 +182,7 @@ void Board::display() const
 	std::cout << std::endl;
 }
 
-void Board::printBoard() const
+void Board::print() const
 {
 	for (int(i) = 0; i < 8; i++)
 	{

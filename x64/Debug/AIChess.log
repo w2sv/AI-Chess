@@ -1,2 +1,7 @@
 ﻿  Board.cpp
+  Piece.cpp
+  Square.cpp
+  Window.cpp
+  main.cpp
+  Generating Code...
   AIChess.vcxproj -> C:\Users\User\source\repos\AIChess\x64\Debug\AIChess.exe

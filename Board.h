@@ -7,7 +7,7 @@
 #include <assert.h>
 
 #include "Square.h"
-#include "Pieces/PieceTypes.h"
+#include "Pieces/Piece.h"
 
 class Board
 {
@@ -34,5 +34,5 @@ public:
 	// DISPLAY
 	void displayEdge() const;
 	void display() const;
-	void printBoard() const;
+	void print() const;
 };

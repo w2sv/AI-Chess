@@ -154,13 +154,6 @@
     <ClInclude Include="Board.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Pieces\Piece.h" />
-    <ClInclude Include="Pieces\PieceTypes.h" />
-    <ClInclude Include="Pieces\PieceTypes\Bishop.h" />
-    <ClInclude Include="Pieces\PieceTypes\King.h" />
-    <ClInclude Include="Pieces\PieceTypes\Knight.h" />
-    <ClInclude Include="Pieces\PieceTypes\Pawn.h" />
-    <ClInclude Include="Pieces\PieceTypes\Queen.h" />
-    <ClInclude Include="Pieces\PieceTypes\Rook.h" />
     <ClInclude Include="Square.h" />
     <ClInclude Include="Utils.h" />
     <ClInclude Include="Window.h" />
@@ -175,12 +168,6 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="Pieces\Piece.cpp" />
-    <ClCompile Include="Pieces\PieceTypes\Bishop.cpp" />
-    <ClCompile Include="Pieces\PieceTypes\King.cpp" />
-    <ClCompile Include="Pieces\PieceTypes\Knight.cpp" />
-    <ClCompile Include="Pieces\PieceTypes\Pawn.cpp" />
-    <ClCompile Include="Pieces\PieceTypes\Queen.cpp" />
-    <ClCompile Include="Pieces\PieceTypes\Rook.cpp" />
     <ClCompile Include="Square.cpp" />
     <ClCompile Include="Utils.cpp" />
     <ClCompile Include="Window.cpp" />
