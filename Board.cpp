@@ -120,14 +120,28 @@ void Board::movePiece(Position oldPos, Position newPos)
 
 bool Board::isOpponent(const Position& dest, const int& player) const
 {
-	// static_assert((*this)[dest].piece != nullptr, "no piece located at destination");
+	assert((*this)[dest].piece != nullptr);
 	return (*this)[dest].piece->getPlayer() != player;
 }
 bool Board::isValidDestination(const Position& dest, const int& player) const
-{
-	return (*this)[dest].piece == nullptr ? 1 : isOpponent(dest, player);
+{ 
+	/* conducts bound check, returns true if dest nullptr || enemy piece */
+
+	return on(dest) & (*this)[dest].piece == nullptr ? 1 : isOpponent(dest, player);
 }
 
+// BOUND CHECK
+bool Board::on(const int& i, const int& j) const
+{
+	return i < 8 & i >= 0 & j < 8 & j >= 0;
+}
+
+bool Board::on(const Position& position) const
+{
+	return position[0] < 8 & position[0] >= 0 & position[1] < 8 & position[1] >= 0;
+}
+
+// DISPLAY
 void Board::displayEdge() const
 {
 	std::cout << "    ";

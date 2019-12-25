@@ -1,8 +1,10 @@
 ﻿  main.cpp
   Board.cpp
+c:\users\user\source\repos\aichess\aichess\board.cpp(130): warning C4554: '&': check operator precedence for possible error; use parentheses to clarify precedence
+c:\users\user\source\repos\aichess\aichess\board.cpp(136): warning C4554: '&': check operator precedence for possible error; use parentheses to clarify precedence
+c:\users\user\source\repos\aichess\aichess\board.cpp(141): warning C4554: '&': check operator precedence for possible error; use parentheses to clarify precedence
   MoveGetter.cpp
-  Piece.cpp
-  Square.cpp
+  MoverTypes.cpp
   Window.cpp
   Generating Code...
   AIChess.vcxproj -> C:\Users\User\source\repos\AIChess\x64\Debug\AIChess.exe

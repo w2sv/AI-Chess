@@ -28,8 +28,12 @@ public:
 	Square operator[](Position position) const; // l-value overload for display
 
 	// POSITION GETTER HELPERS
+	bool on(const int& i, const int& j) const;
+	bool on(const Position& position) const;
+
 	bool isOpponent(const Position& dest, const int& player) const;
 	bool isValidDestination(const Position& dest, const int& player) const;
+
 
 	// DISPLAY
 	void displayEdge() const;

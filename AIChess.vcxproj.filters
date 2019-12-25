@@ -42,6 +42,9 @@
     <ClInclude Include="Position.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
+    <ClInclude Include="MoverTypes.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -72,6 +75,9 @@
       <Filter>Quelldateien</Filter>
     </ClCompile>
     <ClCompile Include="Position.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="MoverTypes.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
   </ItemGroup>

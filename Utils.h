@@ -2,6 +2,8 @@
 #include <math.h>
 #include <functional>
 
+#include "Position.h"
+
 namespace Utils
 {
 	/* DIFFERENCE COMPUTATIONS */
