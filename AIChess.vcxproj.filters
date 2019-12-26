@@ -48,6 +48,12 @@
     <ClInclude Include="Pieces\PieceTypes\Pawn.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
+    <ClInclude Include="Pieces\PieceTypes\King.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="Pieces\PieceTypes\Knight.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -81,6 +87,12 @@
       <Filter>Quelldateien</Filter>
     </ClCompile>
     <ClCompile Include="Pieces\PieceTypes\Pawn.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="Pieces\PieceTypes\King.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="Pieces\PieceTypes\Knight.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
   </ItemGroup>

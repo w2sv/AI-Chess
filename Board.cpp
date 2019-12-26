@@ -24,11 +24,10 @@ void Board::setBoard()
 	this->board[1][4].piece = new Piece(0, "Pawn");
 	this->board[1][5].piece = new Piece(0, "Pawn");
 	this->board[1][6].piece = new Piece(0, "Pawn");
-	
-	this->board[5][5].piece = new Piece(0, "Pawn");
+	this->board[1][7].piece = new Piece(0, "Pawn");
 
 	this->board[7][0].piece = new Piece(1, "Rook");
-	this->board[7][1].piece = new Piece(1, "Knight");
+	this->board[5][5].piece = new Piece(1, "Knight");
 	this->board[7][2].piece = new Piece(1, "Bishop");
 	this->board[7][3].piece = new Piece(1, "Queen");
 	this->board[7][4].piece = new Piece(1, "King");

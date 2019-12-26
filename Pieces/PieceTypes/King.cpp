@@ -1,18 +1,16 @@
 #include "King.h"
-#include "../../Board.h"
 
-King::King(const bool& player)
-	: Piece("King", player, 1000) {}
 
-void King::getMoves(const Board& board)
+void King::probe(const Position& position, Board& board)
 {
+	Piece* king = board[position];
 	for (int(i) = -1; i < 2; i++)
 	{
 		for (int(j) = -1; j < 2; j++)
 		{
-			Position dest(this->position.first + i, this->position.second + j);
-			if (board.isValidDestination(dest, this->player))
-				add2MoveVec(dest);
+			Position dest(position[0] + i, position[1] + j);
+			if (board.isValidDestination(dest, king->getPlayer()))
+				king->add2PossibleMoves(dest);
 		}
 	}
 }

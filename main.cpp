@@ -11,10 +11,10 @@ int main()
 	Window window;
 	Board board;
 
+	board.display();
+
 	Position testingPosition = Position(5, 5);
 	MoveGetter::getMoves(testingPosition, board);
-
-	board.display();
 
 	board[testingPosition]->printMoveVec();
 

@@ -14,6 +14,12 @@ void MoveGetter::getMoves(const Position& piecePosition, Board& board)
 			pawn.probe(piecePosition, board);
 			break;
 		}
+	case 'N':
+		{
+			Knight knight;
+			knight.probe(piecePosition, board);
+			break;
+		}
 	case 'B':
 		{
 			DiagonalMover bishop;
@@ -24,6 +30,20 @@ void MoveGetter::getMoves(const Position& piecePosition, Board& board)
 		{
 			StraightMover rook;
 			rook.probe(piecePosition, board);
+			break;
+		}
+	case 'Q':
+		{
+			StraightMover straightQueen;
+			DiagonalMover diagonalQueen;
+			straightQueen.probe(piecePosition, board);
+			diagonalQueen.probe(piecePosition, board);
+			break;
+		}
+	case 'K':
+		{
+			King king;
+			king.probe(piecePosition, board);
 			break;
 		}
 	}

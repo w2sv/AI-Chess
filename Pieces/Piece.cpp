@@ -6,7 +6,7 @@ Piece::Piece(const bool& player, const std::string& name)
 	: name(name), 
 	  player(player), 
 	  worth(Piece::pieceWorths.at(name)), 
-	  abbreviation(name[0]), 
+	  abbreviation(name != "Knight" ? name[0] : (name[1]-32)), 
 	  draws(0), 
 	  possibleMoves(new PositionVec)
 {}

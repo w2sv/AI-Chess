@@ -1,12 +1,12 @@
 #pragma once
+#include <utility>
 #include "../Piece.h"
+#include "../../Position.h"
+#include "../../Utils.h"
+#include "../../Board.h"
 
-class Board;
-
-class King : public Piece
+class King
 {
 public:
-	King(const bool& player);
-
-	void getMoves(const Board& board);
+	void probe(const Position& position, Board& board);
 };

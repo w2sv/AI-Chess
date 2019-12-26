@@ -1,22 +1,23 @@
 #include "Knight.h"
-#include "../../Board.h"
 
-Knight::Knight(const bool& player)
-	: Piece("Night", player, 5) {}
+using namespace Utils;
 
-void Knight::getMoves(const Board& board)
+void Knight::probe(const Position& position, Board& board)
 {
+	Piece* piece = board[position];
 	for (int(longstep) = 1; longstep < 3; longstep++)
 	{
-		for (int(horsign) = 1; horsign < 3; horsign++)
+		for (int(horsign) = 0; horsign < 2; horsign++)
 		{
 			crementByFunc horizontal_direction = crementByFuncs[horsign];
-			for (int(vertsign) = 1; vertsign < 3; vertsign++)
+			for (int(vertsign) = 0; vertsign < 2; vertsign++)
 			{
 				crementByFunc vertical_direction = crementByFuncs[vertsign];
-				Position dest = std::make_pair(vertical_direction(this->position.first, longstep), horizontal_direction(this->position.second, -1 * longstep + 3));
-				if (board.isValidDestination(dest, this->player))
-					add2MoveVec(dest);
+				
+				Position dest(vertical_direction(position[0], longstep), horizontal_direction(position[1], -1 * longstep + 3)); // == 1 if longstep == 2 else 1
+				
+				if (board.isValidDestination(dest, piece->getPlayer()))
+					piece->add2PossibleMoves(dest);
 			}
 		}
 	}

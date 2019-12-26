@@ -1,15 +1,13 @@
 #pragma once
+#include <utility>
 #include "../Piece.h"
+#include "../../Position.h"
 #include "../../Utils.h"
+#include "../../Board.h"
 
-class Board;
 
-using namespace Utils;
-
-class Knight : public Piece
+class Knight
 {
 public:
-	Knight(const bool& player);
-
-	void getMoves(const Board& board);
+	void probe(const Position& position, Board& board);
 };
