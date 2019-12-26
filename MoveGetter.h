@@ -1,9 +1,9 @@
 #pragma once
 
-#include "Utils.h"
 #include "Pieces/PieceTypes.h"
-
-class Board;
+#include "Utils.h"
+#include "Board.h"
+#include "Position.h"
 
 class MoveGetter
 {

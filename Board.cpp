@@ -44,11 +44,6 @@ void Board::setBoard()
 	this->board[6][5].piece = new Piece(1, "Pawn");
 	this->board[6][6].piece = new Piece(1, "Pawn");
 	this->board[6][7].piece = new Piece(1, "Pawn");
-
-	MoveGetter getter(*this, Position(3, 3));
-	getter.getMoves();
-
-	this->board[3][3].piece->printMoveVec();
 }
 Board& Board::operator=(const Board& object)
 {

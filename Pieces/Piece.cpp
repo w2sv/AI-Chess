@@ -47,6 +47,8 @@ Piece::~Piece()
 
 void Piece::printMoveVec() const
 {
+	std::cout << "move vector" << this->name << ": " << std::endl;
+	std::cout << this->possibleMoves->size() << std::endl;
 	for (const Position& position : *this->possibleMoves)
 		std::cout << position << std::endl;
 }

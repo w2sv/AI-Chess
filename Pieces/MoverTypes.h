@@ -1,8 +1,10 @@
 #pragma once
 #include <bitset>
 
-class Board;
 #include "../Utils.h"
+#include "../Board.h"
+#include "../Position.h"
+#include "Piece.h"
 
 class StraightMover
 {

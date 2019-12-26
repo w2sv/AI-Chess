@@ -1,5 +1,4 @@
 #include "MoverTypes.h"
-#include "../Board.h"
 
 // TODO: figure out way to abort function repetition
 
@@ -19,7 +18,7 @@ void StraightMover::probe(const Position& piecePosition, Piece* piece, const Boa
 		Position probingPosition(piecePosition);
 
 		// 0: 0, -1; 1: 0, 1; 2: -1, 0; 3: 1, 0
-		if (iterate(probingPosition, piece->getPlayer() ,cycle, board))
+		if (StraightMover::iterate(probingPosition, piece->getPlayer() ,cycle, board))
 		{
 			for (int _ = 0; _ < 7; _++)
 			{
@@ -48,7 +47,7 @@ void DiagonalMover::probe(const Position& piecePosition, Piece* piece, const Boa
 		Position probingPosition(piecePosition);
 
 		// 0: 0, -1; 1: 0, 1; 2: -1, 0; 3: 1, 0
-		if (iterate(probingPosition, piece->getPlayer(), cycle, board))
+		if (DiagonalMover::iterate(probingPosition, piece->getPlayer(), cycle, board))
 		{
 			for (int _ = 0; _ < 7; _++)
 			{

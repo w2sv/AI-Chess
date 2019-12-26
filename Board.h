@@ -8,7 +8,7 @@
 
 #include "Square.h"
 #include "Pieces/Piece.h"
-#include "MoveGetter.h"
+#include "Position.h"
 
 class Board
 {
