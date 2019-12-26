@@ -7,18 +7,22 @@
 #include "../Position.h"
 #include "Piece.h"
 
-class StraightMover
+class Mover
 {
+protected:
+	virtual void iterate(Position& probingPosition, const int& cycle) = 0;
 public:
-	void iterate(Position& probingPosition, const int& cycle);
-
 	void probe(const Position& piecePosition, Board& board);
 };
 
-class DiagonalMover
+class StraightMover : public Mover
 {
-public:
+private:
 	void iterate(Position& probingPosition, const int& cycle);
+};
 
-	void probe(const Position& piecePosition, Board& board);
+class DiagonalMover : public Mover
+{
+private:
+	void iterate(Position& probingPosition, const int& cycle);
 };

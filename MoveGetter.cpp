@@ -1,5 +1,4 @@
 #include "MoveGetter.h"
-#include "Board.h"
 #include "Pieces/MoverTypes.h"
 
 void MoveGetter::getMoves(Board& board, const Position& piecePosition)
@@ -19,14 +18,15 @@ void MoveGetter::getMoves(Board& board, const Position& piecePosition)
 		}*/
 	case 'B':
 		{
-			Bishop bishop;
+			DiagonalMover bishop;
 			bishop.probe(piecePosition, board);
 			break;
 		}
 	case 'R':
 		{
-			StraightMover straightMover;
-			straightMover.probe(piecePosition, board);
+			StraightMover rook;
+			rook.probe(piecePosition, board);
+			break;
 		}
 	}
 	
