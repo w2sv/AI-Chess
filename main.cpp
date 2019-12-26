@@ -14,7 +14,7 @@ int main()
 	MoveGetter getter(board, Position(3, 3));
 	getter.getMoves();
 
-	board[Position(4,3)].piece->printMoveVec();
+	board[Position(3,3)].piece->printMoveVec();
 
 	/*while (true)
 	{

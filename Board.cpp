@@ -3,6 +3,7 @@
 Board::Board()
 	: hConsole(GetStdHandle(STD_OUTPUT_HANDLE))
 {
+	std::cout << "called board constructor" << std::endl;
 	setBoard();
 }
 void Board::setBoard()
@@ -44,6 +45,8 @@ void Board::setBoard()
 	this->board[6][5].piece = new Piece(1, "Pawn");
 	this->board[6][6].piece = new Piece(1, "Pawn");
 	this->board[6][7].piece = new Piece(1, "Pawn");
+	print();
+	std::cout << "------------" << std::endl;
 }
 Board& Board::operator=(const Board& object)
 {
@@ -151,6 +154,8 @@ void Board::print() const
 		{
 			if (this->board[i][j].piece != nullptr)
 				std::cout << i << " " << j << ": " << board[i][j].piece->getName() << std::endl;
+			else
+				std::cout << i << " " << j << ": " << "nullptr" << std::endl;
 		}
 	}
 }

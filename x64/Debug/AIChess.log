@@ -1,2 +1,7 @@
-﻿  main.cpp
-LINK : fatal error LNK1168: cannot open C:\Users\User\source\repos\AIChess\x64\Debug\AIChess.exe for writing
+﻿  MoveGetter.cpp
+  MoverTypes.cpp
+  Piece.cpp
+  Bishop.cpp
+  main.cpp
+  Generating Code...
+  AIChess.vcxproj -> C:\Users\User\source\repos\AIChess\x64\Debug\AIChess.exe

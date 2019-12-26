@@ -15,6 +15,7 @@ void StraightMover::probe(const Position& piecePosition, Piece* piece, const Boa
 {
 	for (int(cycle) = 0; cycle < 4; cycle++)
 	{
+		std::cout << cycle << std::endl;
 		Position probingPosition(piecePosition);
 
 		// 0: 0, -1; 1: 0, 1; 2: -1, 0; 3: 1, 0
@@ -23,7 +24,10 @@ void StraightMover::probe(const Position& piecePosition, Piece* piece, const Boa
 			for (int _ = 0; _ < 7; _++)
 			{
 				if (iterate(probingPosition, piece->getPlayer(), cycle, board))
+				{
 					piece->add2PossibleMoves(probingPosition);
+					std::cout << "appended " << probingPosition << std::endl;
+				}
 				else
 					break;
 			}
@@ -44,15 +48,23 @@ void DiagonalMover::probe(const Position& piecePosition, Piece* piece, const Boa
 {
 	for (int(cycle) = 0; cycle < 4; cycle++)
 	{
+		std::cout << "cycle: " << cycle << std::endl;
 		Position probingPosition(piecePosition);
 
 		// 0: 0, -1; 1: 0, 1; 2: -1, 0; 3: 1, 0
 		if (DiagonalMover::iterate(probingPosition, piece->getPlayer(), cycle, board))
 		{
+			std::cout << "Foo" << std::endl;
 			for (int _ = 0; _ < 7; _++)
 			{
 				if (iterate(probingPosition, piece->getPlayer(), cycle, board))
-					piece->add2PossibleMoves(probingPosition);
+				{
+					std::cout << "about to append" << std::endl;
+					Position appendPosition(probingPosition);
+					piece->add2PossibleMoves(appendPosition);
+					std::cout << "appended " << appendPosition << std::endl;
+				}
+					
 				else
 					break;
 			}

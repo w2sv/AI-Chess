@@ -30,7 +30,7 @@ public:
 	PositionVec* possibleMoves;
 
 	// OVERLOAD(S)
-	Piece& operator=(const Piece& piece);
+	//Piece& operator=(const Piece& piece);
 
 	// ATTRIBUTE GETTERS
 	char getAbbreviation() const;
@@ -39,7 +39,7 @@ public:
 	int getWorth() const;
 	
 	// CONVENIENCE FUNCTION
-	void add2PossibleMoves(const Position& position);
+	void add2PossibleMoves(Position position);
 
 	~Piece();
 

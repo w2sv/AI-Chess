@@ -1,5 +1,6 @@
 #pragma once
 #include <bitset>
+#include <iostream>
 
 #include "../Utils.h"
 #include "../Board.h"

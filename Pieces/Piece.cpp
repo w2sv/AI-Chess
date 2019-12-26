@@ -12,14 +12,16 @@ Piece::Piece(const bool& player, const std::string& name)
 {}
 
 // OVERLOAD(S)
-Piece& Piece::operator=(const Piece& piece)
+/*Piece& Piece::operator=(const Piece& piece)
 {
 	return *this;
-}
+}*/
 // CONVENIENCE FUNCTION
-void Piece::add2PossibleMoves(const Position& dest)
+void Piece::add2PossibleMoves(Position dest)
 {
+	std::cout << "adding " << dest << " to move vec" << std::endl;
 	this->possibleMoves->push_back(dest);
+	std::cout << "exiting add2PossibleMoves" << std::endl;
 }
 
 // GETTERS
@@ -49,6 +51,7 @@ void Piece::printMoveVec() const
 {
 	std::cout << "move vector" << this->name << ": " << std::endl;
 	std::cout << this->possibleMoves->size() << std::endl;
-	for (const Position& position : *this->possibleMoves)
+
+	for (auto position : *this->possibleMoves)
 		std::cout << position << std::endl;
 }
