@@ -1,30 +1,25 @@
 #include "MoveGetter.h"
 #include "Board.h"
 
-MoveGetter::MoveGetter(Board board, Position piecePosition)
-	: board(board), piecePosition(piecePosition), piece(*board[piecePosition].piece)
+void MoveGetter::getMoves(Board& board, const Position& piecePosition)
 {
 	assert(board[piecePosition].piece != nullptr);
-	std::cout << "move getter piece: " << this->piece.getName() << "; abbreviation: " << this->piece.getAbbreviation() << std::endl;
-}
+	Piece* piece = board[piecePosition].piece;
 
-void MoveGetter::getMoves()
-{
-	Piece* piece_ptr = &this->piece;
-	switch (this->piece.getAbbreviation())
+	switch (piece->getAbbreviation())
 	{
-	case 'P':
+	/*case 'P':
 		{
 		std::cout << "pawn getting" << std::endl;
 		
-			Pawn pawn(piecePosition, piece_ptr, board);
+			Pawn pawn(piecePosition, piece, board);
 			pawn.probe();
 			break;
-		}
+		}*/
 	case 'B':
 		{
 			Bishop bishop;
-			bishop.probe(piecePosition, piece_ptr, board);
+			bishop.probe(piecePosition, piece, board);
 			break;
 		}
 	}

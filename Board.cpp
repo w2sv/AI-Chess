@@ -45,8 +45,6 @@ void Board::setBoard()
 	this->board[6][5].piece = new Piece(1, "Pawn");
 	this->board[6][6].piece = new Piece(1, "Pawn");
 	this->board[6][7].piece = new Piece(1, "Pawn");
-	print();
-	std::cout << "------------" << std::endl;
 }
 Board& Board::operator=(const Board& object)
 {
@@ -68,18 +66,6 @@ void Board::movePiece(Position oldPos, Position newPos)
 	(*this)[newPos].piece->draws += 1;
 }
 
-bool Board::isOpponent(const Position& dest, const int& player) const
-{
-	assert((*this)[dest].piece != nullptr);
-	return (*this)[dest].piece->getPlayer() != player;
-}
-bool Board::isValidDestination(const Position& dest, const int& player) const
-{ 
-	/* conducts bound check, returns true if dest nullptr || enemy piece */
-
-	return on(dest) && (*this)[dest].piece == nullptr ? 1 : isOpponent(dest, player);
-}
-
 // BOUND CHECK
 bool Board::on(const int& i, const int& j) const
 {
@@ -89,6 +75,23 @@ bool Board::on(const int& i, const int& j) const
 bool Board::on(const Position& position) const
 {
 	return position[0] < 8 && position[0] >= 0 && position[1] < 8 && position[1] >= 0;
+}
+int Board::getPositionPiecePlayer(const Position& position) const
+{
+	return (*this)[position].piece->getPlayer();
+}
+bool Board::isOpponent(const int& player, const Piece* targetPiece) const
+{
+	return targetPiece->getPlayer() != player;
+}
+bool Board::isValidDestination(const Position& dest, const int& player) const
+{ 
+	/* conducts bound check, returns true if dest nullptr || enemy piece */
+
+	if (!on(dest))
+		return 0;
+
+	return (*this)[dest].piece == nullptr ? 1 : isOpponent(player, (*this)[dest].piece);
 }
 
 // DISPLAY

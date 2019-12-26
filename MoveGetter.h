@@ -10,13 +10,7 @@
 
 class MoveGetter
 {
-private:
-	Board board;
-	Position piecePosition;
-	Piece piece;
-
 public:
-	MoveGetter(Board board, Position piecePosition);
-	void getMoves();
+	static void getMoves(Board& board, const Position& piecePosition);
 };
 

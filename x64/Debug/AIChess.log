@@ -1,7 +1,4 @@
-﻿  MoveGetter.cpp
-  MoverTypes.cpp
-  Piece.cpp
-  Bishop.cpp
-  main.cpp
+﻿  Piece.cpp
+  Position.cpp
   Generating Code...
   AIChess.vcxproj -> C:\Users\User\source\repos\AIChess\x64\Debug\AIChess.exe

@@ -42,9 +42,6 @@
     <ClInclude Include="Pieces\PieceTypes\Bishop.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
-    <ClInclude Include="Pieces\PieceTypes\Pawn.h">
-      <Filter>Headerdateien</Filter>
-    </ClInclude>
     <ClInclude Include="Pieces\MoverTypes.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
@@ -81,9 +78,6 @@
       <Filter>Quelldateien</Filter>
     </ClCompile>
     <ClCompile Include="Pieces\PieceTypes\Bishop.cpp">
-      <Filter>Quelldateien</Filter>
-    </ClCompile>
-    <ClCompile Include="Pieces\PieceTypes\Pawn.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
     <ClCompile Include="Pieces\MoverTypes.cpp">

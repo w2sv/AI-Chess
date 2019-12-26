@@ -9,6 +9,11 @@ Position::Position(const Position& position)
 	this->j = position.j;
 }
 
+BoardPosition Position::toBoardPos() const
+{
+	return BoardPosition((*this)[0] + 1, (*this)[1] + 65);
+}
+
 // OVERLOADS
 int& Position::operator[](const int& index)
 {

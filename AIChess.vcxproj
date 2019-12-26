@@ -158,7 +158,6 @@
     <ClInclude Include="Pieces\Piece.h" />
     <ClInclude Include="Pieces\PieceTypes.h" />
     <ClInclude Include="Pieces\PieceTypes\Bishop.h" />
-    <ClInclude Include="Pieces\PieceTypes\Pawn.h" />
     <ClInclude Include="Position.h" />
     <ClInclude Include="Square.h" />
     <ClInclude Include="Utils.h" />
@@ -177,7 +176,6 @@
     <ClCompile Include="Pieces\MoverTypes.cpp" />
     <ClCompile Include="Pieces\Piece.cpp" />
     <ClCompile Include="Pieces\PieceTypes\Bishop.cpp" />
-    <ClCompile Include="Pieces\PieceTypes\Pawn.cpp" />
     <ClCompile Include="Position.cpp" />
     <ClCompile Include="Square.cpp" />
     <ClCompile Include="Utils.cpp" />

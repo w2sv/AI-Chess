@@ -39,7 +39,7 @@ public:
 	int getWorth() const;
 	
 	// CONVENIENCE FUNCTION
-	void add2PossibleMoves(Position position);
+	void add2PossibleMoves(const Position& position);
 
 	~Piece();
 

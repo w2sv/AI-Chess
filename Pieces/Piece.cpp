@@ -17,11 +17,9 @@ Piece::Piece(const bool& player, const std::string& name)
 	return *this;
 }*/
 // CONVENIENCE FUNCTION
-void Piece::add2PossibleMoves(Position dest)
+void Piece::add2PossibleMoves(const Position& dest)
 {
-	std::cout << "adding " << dest << " to move vec" << std::endl;
 	this->possibleMoves->push_back(dest);
-	std::cout << "exiting add2PossibleMoves" << std::endl;
 }
 
 // GETTERS
@@ -49,9 +47,8 @@ Piece::~Piece()
 
 void Piece::printMoveVec() const
 {
-	std::cout << "move vector" << this->name << ": " << std::endl;
-	std::cout << this->possibleMoves->size() << std::endl;
+	std::cout << "move vector " << this->name << ": " << std::endl;
 
 	for (auto position : *this->possibleMoves)
-		std::cout << position << std::endl;
+		std::cout << position.toBoardPos().first << " " << position.toBoardPos().second << std::endl;
 }
