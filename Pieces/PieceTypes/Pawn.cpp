@@ -1,65 +1,53 @@
 #include "Pawn.h"
 
-Pawn::Pawn(const Position& position, Board& board)
-	: position(position),
-	  board(board)
-{
-	this->piece = board[position];
-	this->playerCorrespondingCremention = crementByFuncs[piece->getPlayer()];
-}
-
-void Pawn::diagonalTaking()
+void Pawn::diagonalTaking(const Position& position, Board& board)
 {
 	for (int(horSign) = 0; horSign < 2; horSign++)
 	{
-		Position dest(playerCorrespondingCremention(this->position[0], 1), crementByFuncs[horSign](this->position[1], 1));
+		Position dest(crementByFuncs[horSign](position[0], 1), playerCorrespondingCremention(position[1], 1));
 
-		if (board.on(dest) && board[dest] && board.isOpponent(this->piece, board[dest]))
+		if (board.on(dest) && board[dest] != nullptr && board.isOpponent(board[position], board[dest]))
 		{
-			piece->add2PossibleMoves(dest);
-			std::cout << "appended diagonal taking" << std::endl;
+			board[position]->add2PossibleMoves(dest);
 		}
 	}
 }
 
-bool Pawn::doubleStride()
+bool Pawn::doubleStride(const Position& position, Board& board)
 {
 	/* returns true if !draws to not check twice for single field advancement */
 
-	if (!this->piece->draws)
+	if (!board[position]->draws)
 	{
-		Position probingPosition = this->position;
+		Position probingPosition = position;
 		for (int(i) = 0; i < 2; i++)
 		{
 			probingPosition[0] = playerCorrespondingCremention(probingPosition[0], 1);
 			if (board[probingPosition])
 				return 1;
-			piece->add2PossibleMoves(probingPosition);
-			std::cout << "appended double stride" << std::endl;
+			board[position]->add2PossibleMoves(probingPosition);
 		}
 		return 1;
 	}
 	return 0;
 }
 
-void Pawn::advance()
+void Pawn::advance(const Position& position, Board& board)
 {
 	Position newPos = position;
 	if (board[newPos] && board.on(position))
-		piece->add2PossibleMoves(newPos);
+		board[position]->add2PossibleMoves(newPos);
 }
 
-void Pawn::probe()
+void Pawn::probe(const Position& position, Board& board)
 {
-	std::cout << "Foo1" << std::endl;
-	diagonalTaking();
-	std::cout << "Foo2" << std::endl;
+	this->playerCorrespondingCremention = crementByFuncs[board[position]->getPlayer()];
 
-	bool advanceProbed = doubleStride();
-	std::cout << "Foo3" << std::endl;
+	diagonalTaking(position, board);
+
+	bool advanceProbed = doubleStride(position, board);
 
 	if (!advanceProbed)
-		advance();
-	std::cout << "Foo4" << std::endl;
+		advance(position, board);
 
 }

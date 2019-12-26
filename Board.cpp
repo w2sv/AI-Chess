@@ -24,7 +24,8 @@ void Board::setBoard()
 	this->board[1][4].piece = new Piece(0, "Pawn");
 	this->board[1][5].piece = new Piece(0, "Pawn");
 	this->board[1][6].piece = new Piece(0, "Pawn");
-	this->board[1][7].piece = new Piece(0, "Pawn");
+	
+	this->board[5][5].piece = new Piece(0, "Pawn");
 
 	this->board[7][0].piece = new Piece(1, "Rook");
 	this->board[7][1].piece = new Piece(1, "Knight");
@@ -44,6 +45,8 @@ void Board::setBoard()
 	this->board[6][6].piece = new Piece(1, "Pawn");
 	this->board[6][7].piece = new Piece(1, "Pawn");
 }
+
+// OVERLOADS
 Board& Board::operator=(const Board& object)
 {
 	return *this;
@@ -55,6 +58,18 @@ Piece* Board::operator[](const Position& position) const
 Piece*& Board::operator[](const Position& position)
 {
 	return this->board[position[0]][position[1]].piece;
+}
+bool Board::operator==(const Board& obj) const
+{
+	for (int(i) = 0; i < 8; i++)
+	{
+		for (int(j) = 0; j < 8; j++)
+		{
+			if (this->board[i][j].piece->getName() != obj.board[i][j].piece->getName())
+				return false;
+		}
+	}
+	return true;
 }
 // ------------------
 void Board::movePiece(Position oldPos, Position newPos)

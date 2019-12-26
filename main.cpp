@@ -11,14 +11,11 @@ int main()
 	Window window;
 	Board board;
 
-	board.display();
-
-	Position testingPosition = Position(1, 1);
+	Position testingPosition = Position(5, 5);
 	MoveGetter::getMoves(testingPosition, board);
 
-	board.print();
+	board.display();
 
-	std::cout << testingPosition << std::endl;
 	board[testingPosition]->printMoveVec();
 
 	/*while (true)

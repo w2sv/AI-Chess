@@ -10,8 +10,8 @@ void MoveGetter::getMoves(const Position& piecePosition, Board& board)
 	{
 	case 'P':
 		{		
-			Pawn pawn(piecePosition, board);
-			pawn.probe();
+			Pawn pawn;
+			pawn.probe(piecePosition, board);
 			break;
 		}
 	case 'B':

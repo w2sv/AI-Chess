@@ -28,6 +28,8 @@ public:
 	Piece* operator[](const Position& position) const;
 	Piece*& operator[](const Position& position);
 
+	bool operator==(const Board& object) const;
+
 	// POSITION GETTER HELPERS
 	bool on(const int& i, const int& j) const;
 	bool on(const Position& position) const;

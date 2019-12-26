@@ -10,17 +10,12 @@ using namespace Utils;
 class Pawn
 {
 private:
-	Position position;
-	Piece* piece;
-	Board board;
-
 	crementByFunc playerCorrespondingCremention;
 
-	void diagonalTaking();
-	bool doubleStride();
-	void advance();
+	void diagonalTaking(const Position& position, Board& board);
+	bool doubleStride(const Position& position, Board& board);
+	void advance(const Position& position, Board& board);
 
 public:
-	Pawn(const Position& position, Board& board);
-	void probe();
+	void probe(const Position& position, Board& board);
 };
