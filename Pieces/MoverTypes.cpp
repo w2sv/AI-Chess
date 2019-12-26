@@ -5,7 +5,6 @@ using namespace Utils;
 void Mover::probe(const Position& piecePosition, Board& board)
 {
 	Piece* piece = board[piecePosition];
-	int player = piece->getPlayer();
 
 	for (int(cycle) = 0; cycle < 4; cycle++)
 	{
@@ -23,7 +22,7 @@ void Mover::probe(const Position& piecePosition, Board& board)
 			else if (targetPiece != nullptr)
 			{
 				// break if own piece at target position
-				if (!board.isOpponent(player, targetPiece))
+				if (!board.isOpponent(piece, targetPiece))
 					break;
 				// prevent additional iteration if facing opponent at target
 				else

@@ -29,9 +29,6 @@ public:
 	int draws;
 	PositionVec* possibleMoves;
 
-	// OVERLOAD(S)
-	//Piece& operator=(const Piece& piece);
-
 	// ATTRIBUTE GETTERS
 	char getAbbreviation() const;
 	std::string getName() const;

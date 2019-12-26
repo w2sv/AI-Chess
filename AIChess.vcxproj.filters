@@ -45,6 +45,9 @@
     <ClInclude Include="Pieces\PieceTypes.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
+    <ClInclude Include="Pieces\PieceTypes\Pawn.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -75,6 +78,9 @@
       <Filter>Quelldateien</Filter>
     </ClCompile>
     <ClCompile Include="Pieces\MoverTypes.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="Pieces\PieceTypes\Pawn.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
   </ItemGroup>

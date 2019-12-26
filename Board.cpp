@@ -10,7 +10,7 @@ void Board::setBoard()
 {	
 	this->board[0][0].piece = new Piece(0, "Rook");
 	this->board[0][1].piece = new Piece(0, "Knight");
-	this->board[3][3].piece = new Piece(0, "Bishop");
+	this->board[0][2].piece = new Piece(0, "Bishop");
 	this->board[0][3].piece = new Piece(0, "Queen");
 	this->board[0][4].piece = new Piece(0, "King");
 	this->board[0][5].piece = new Piece(0, "Bishop");
@@ -74,13 +74,13 @@ bool Board::on(const Position& position) const
 {
 	return position[0] < 8 && position[0] >= 0 && position[1] < 8 && position[1] >= 0;
 }
-int Board::getPositionPiecePlayer(const Position& position) const
-{
-	return (*this)[position]->getPlayer();
-}
 bool Board::isOpponent(const int& player, const Piece* targetPiece) const
 {
 	return targetPiece->getPlayer() != player;
+}
+bool Board::isOpponent(const Piece* piece, const Piece* targetPiece) const
+{
+	return piece->getPlayer() != targetPiece->getPlayer();
 }
 bool Board::isValidDestination(const Position& dest, const int& player) const
 { 

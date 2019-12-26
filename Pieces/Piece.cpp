@@ -11,11 +11,6 @@ Piece::Piece(const bool& player, const std::string& name)
 	  possibleMoves(new PositionVec)
 {}
 
-// OVERLOAD(S)
-/*Piece& Piece::operator=(const Piece& piece)
-{
-	return *this;
-}*/
 // CONVENIENCE FUNCTION
 void Piece::add2PossibleMoves(const Position& dest)
 {
@@ -48,6 +43,7 @@ Piece::~Piece()
 void Piece::printMoveVec() const
 {
 	std::cout << "move vector " << this->name << ": " << std::endl;
+	std::cout << "length: " << this->possibleMoves->size() << std::endl;
 
 	for (auto position : *this->possibleMoves)
 		std::cout << position.toBoardPos().first << " " << position.toBoardPos().second << std::endl;

@@ -33,10 +33,8 @@ public:
 	bool on(const Position& position) const;
 
 	bool isOpponent(const int& player, const Piece* targetPiece) const;
+	bool isOpponent(const Piece* piece, const Piece* targetPiece) const;
 	bool isValidDestination(const Position& dest, const int& player) const;
-
-	int getPositionPiecePlayer(const Position& position) const;
-
 
 	// DISPLAY
 	void displayEdge() const;

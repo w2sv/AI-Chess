@@ -16,11 +16,11 @@ private:
 
 	crementByFunc playerCorrespondingCremention;
 
-	void diagonalTaking(const Board& board);
-	bool doubleStride(const Board& board);
-	void advance(const Board& board);
+	void diagonalTaking();
+	bool doubleStride();
+	void advance();
 
 public:
-	Pawn(const Position& position, Piece* piece, const Board& board);
+	Pawn(const Position& position, Board& board);
 	void probe();
 };

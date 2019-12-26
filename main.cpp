@@ -4,6 +4,7 @@
 #include "Window.h"
 #include "Board.h"
 #include "MoveGetter.h"
+#include "Pieces/Piece.h"
 
 int main()
 {
@@ -12,10 +13,13 @@ int main()
 
 	board.display();
 
-	Position position = Position(3, 3);
-	MoveGetter::getMoves(board, position);
+	Position testingPosition = Position(1, 1);
+	MoveGetter::getMoves(testingPosition, board);
 
-	board[Position(3,3)]->printMoveVec();
+	board.print();
+
+	std::cout << testingPosition << std::endl;
+	board[testingPosition]->printMoveVec();
 
 	/*while (true)
 	{
