@@ -4,7 +4,7 @@ using namespace Utils;
 
 void Mover::probe(const Position& piecePosition, Board& board)
 {
-	Piece* piece = board[piecePosition].piece;
+	Piece* piece = board[piecePosition];
 	int player = piece->getPlayer();
 
 	for (int(cycle) = 0; cycle < 4; cycle++)
@@ -14,7 +14,7 @@ void Mover::probe(const Position& piecePosition, Board& board)
 		for (size_t(i) = 0; i < 8; i++)
 		{
 			iterate(probingPosition, cycle);
-			Piece* targetPiece = board[probingPosition].piece;
+			Piece* targetPiece = board[probingPosition];
 
 			// break cycle loop if out of bord bounds or own piece at target position
 			if (!board.on(probingPosition))

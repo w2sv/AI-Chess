@@ -48,20 +48,20 @@ Board& Board::operator=(const Board& object)
 {
 	return *this;
 }
-Square& Board::operator[](Position position)
+Piece* Board::operator[](const Position& position) const
 {
-	return this->board[position[0]][position[1]];
+	return this->board[position[0]][position[1]].piece;
 }
-Square Board::operator[](Position position) const
+Piece*& Board::operator[](const Position& position)
 {
-	return this->board[position[0]][position[1]];
+	return this->board[position[0]][position[1]].piece;
 }
 // ------------------
 void Board::movePiece(Position oldPos, Position newPos)
 {
-	(*this)[newPos].piece = (*this)[oldPos].piece;
-	(*this)[oldPos].piece = nullptr;
-	(*this)[newPos].piece->draws += 1;
+	(*this)[newPos] = (*this)[oldPos];
+	(*this)[oldPos] = nullptr;
+	(*this)[newPos]->draws += 1;
 }
 
 // BOUND CHECK
@@ -76,7 +76,7 @@ bool Board::on(const Position& position) const
 }
 int Board::getPositionPiecePlayer(const Position& position) const
 {
-	return (*this)[position].piece->getPlayer();
+	return (*this)[position]->getPlayer();
 }
 bool Board::isOpponent(const int& player, const Piece* targetPiece) const
 {
@@ -89,7 +89,7 @@ bool Board::isValidDestination(const Position& dest, const int& player) const
 	if (!on(dest))
 		return 0;
 
-	return (*this)[dest].piece == nullptr ? 1 : isOpponent(player, (*this)[dest].piece);
+	return (*this)[dest] == nullptr ? 1 : isOpponent(player, (*this)[dest]);
 }
 
 // DISPLAY

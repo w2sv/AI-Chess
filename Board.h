@@ -25,8 +25,8 @@ public:
 	// OVERLOADS
 	Board& operator=(const Board& object);
 
-	Square& operator[](Position position); // r-value overload for assignment
-	Square operator[](Position position) const; // l-value overload for display
+	Piece* operator[](const Position& position) const;
+	Piece*& operator[](const Position& position);
 
 	// POSITION GETTER HELPERS
 	bool on(const int& i, const int& j) const;

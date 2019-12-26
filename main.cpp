@@ -15,7 +15,7 @@ int main()
 	Position position = Position(3, 3);
 	MoveGetter::getMoves(board, position);
 
-	board[Position(3,3)].piece->printMoveVec();
+	board[Position(3,3)]->printMoveVec();
 
 	/*while (true)
 	{
