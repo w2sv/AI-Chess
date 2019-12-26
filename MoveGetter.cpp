@@ -16,8 +16,7 @@ void MoveGetter::getMoves(const Position& piecePosition, Board& board)
 		}
 	case 'N':
 		{
-			Knight knight;
-			knight.probe(piecePosition, board);
+			Knight::probe(piecePosition, board);
 			break;
 		}
 	case 'B':
@@ -42,8 +41,7 @@ void MoveGetter::getMoves(const Position& piecePosition, Board& board)
 		}
 	case 'K':
 		{
-			King king;
-			king.probe(piecePosition, board);
+			King::probe(piecePosition, board);
 			break;
 		}
 	}

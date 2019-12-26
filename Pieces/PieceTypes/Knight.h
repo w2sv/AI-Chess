@@ -9,5 +9,5 @@
 class Knight
 {
 public:
-	void probe(const Position& position, Board& board);
+	static void probe(const Position& position, Board& board);
 };

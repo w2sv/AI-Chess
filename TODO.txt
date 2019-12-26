@@ -1,12 +1,10 @@
-• position set instead of vector
-• probing pair adjustment
-• accessing pair by index
-• denying pair write access
-• out of bounds check
-• import debug
 • BANNER !
 
 • git readme
 • git ignore
 
 • file structure
+
+- possible move shading
+- << overload board pos
+- refactoring display into seperate class

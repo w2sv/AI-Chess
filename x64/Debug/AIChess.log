@@ -1,2 +1,9 @@
-﻿  Knight.cpp
-  AIChess.vcxproj -> C:\Users\User\source\repos\AIChess\x64\Debug\AIChess.exe
+﻿  Game.cpp
+c:\users\user\source\repos\aichess\aichess\game.cpp(5): error C2612: trailing 'identifier' illegal in base/member initializer list
+c:\users\user\source\repos\aichess\aichess\game.cpp(7): fatal error C1004: unexpected end-of-file found
+  main.cpp
+  Board.cpp
+  MoveGetter.cpp
+  King.cpp
+  Knight.cpp
+  Generating Code...
