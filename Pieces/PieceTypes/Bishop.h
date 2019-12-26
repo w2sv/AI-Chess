@@ -8,5 +8,5 @@
 class Bishop : public DiagonalMover
 {
 public:
-	void probe(const Position& piecePosition, Piece* piece, Board& board);
+	void probe(const Position& piecePosition, Board& board);
 };

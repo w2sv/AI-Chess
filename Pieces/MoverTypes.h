@@ -9,16 +9,16 @@
 
 class StraightMover
 {
-protected:
-	bool iterate(Position& probingPosition, const int& player, const int& cycle, const Board& board);
+public:
+	void iterate(Position& probingPosition, const int& cycle);
 
-	void probe(const Position& piecePosition, Piece* piece, const Board& board);
+	void probe(const Position& piecePosition, Board& board);
 };
 
 class DiagonalMover
 {
-protected:
+public:
 	void iterate(Position& probingPosition, const int& cycle);
 
-	void probe(const Position& piecePosition, Piece* piece, Board& board);
+	void probe(const Position& piecePosition, Board& board);
 };

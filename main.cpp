@@ -12,8 +12,8 @@ int main()
 
 	board.display();
 
-	Position bishopPos = Position(3, 3);
-	MoveGetter::getMoves(board, bishopPos);
+	Position position = Position(3, 3);
+	MoveGetter::getMoves(board, position);
 
 	board[Position(3,3)].piece->printMoveVec();
 

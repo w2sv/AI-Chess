@@ -1,6 +1,6 @@
 #include "Bishop.h"
 
-void Bishop::probe(const Position& piecePosition, Piece* piece, Board& board)
+void Bishop::probe(const Position& piecePosition, Board& board)
 {
-	DiagonalMover::probe(piecePosition, piece, board);
+	DiagonalMover::probe(piecePosition, board);
 }
