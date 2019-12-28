@@ -28,7 +28,6 @@ void Mover::probe(const Position& piecePosition, Board& board)
 				else
 					i = 7;
 			}
-
 			piece->add2PossibleMoves(probingPosition);
 		}
 	}

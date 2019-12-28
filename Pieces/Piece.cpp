@@ -17,6 +17,11 @@ void Piece::add2PossibleMoves(const Position& dest)
 	this->possibleMoves->push_back(dest);
 }
 
+bool Piece::inPosVec(const Position& position)
+{
+	return std::find(this->possibleMoves->begin(), this->possibleMoves->end(), position) != possibleMoves->end();
+}
+
 // GETTERS
 char Piece::getAbbreviation() const
 {
@@ -26,7 +31,7 @@ std::string Piece::getName() const
 {
 	return this->name;
 }
-int Piece::getPlayer() const
+bool Piece::getPlayer() const
 {
 	return this->player;
 }
@@ -46,5 +51,6 @@ void Piece::printMoveVec() const
 	std::cout << "length: " << this->possibleMoves->size() << std::endl;
 
 	for (auto position : *this->possibleMoves)
-		std::cout << position.toBoardPos().first << " " << position.toBoardPos().second << std::endl;
-}
+		//std::cout << position.toBoardPos().first << " " << position.toBoardPos().second << std::endl;
+		std::cout << position << std::endl;
+}	

@@ -5,6 +5,7 @@ Board::Board()
 {
 	std::cout << "called board constructor" << std::endl;
 	setBoard();
+	setPieceMaps();
 }
 void Board::setBoard()
 {	
@@ -45,6 +46,22 @@ void Board::setBoard()
 	this->board[6][7].piece = new Piece(1, "Pawn");
 }
 
+void Board::setPieceMaps()
+{
+	for (int(i) = 0; i < 8; i++)
+	{
+		for (int(j) = 0; j < 8; j++)
+		{
+			Position pos(i, j);
+			Piece* piece = (*this)[pos];
+
+			if (piece != nullptr)
+				pieceMaps[piece->getPlayer()].insert(std::pair<Piece*, Position>(piece, pos));
+		}
+	}
+}
+
+
 // OVERLOADS
 Board& Board::operator=(const Board& object)
 {
@@ -71,24 +88,33 @@ bool Board::operator==(const Board& obj) const
 	return true;
 }
 // ------------------
-void Board::movePiece(Position oldPos, Position newPos)
+void Board::movePiece(const Draw& draw)
 {
-	(*this)[newPos] = (*this)[oldPos];
-	(*this)[oldPos] = nullptr;
-	(*this)[newPos]->draws += 1;
+	// changing executing piece position in piece map
+	Piece* piece = (*this)[draw[0]];
+	PieceMap playerPieces = this->pieceMaps[piece->getPlayer()];
+	PieceMap::iterator it = playerPieces.find(piece);
+	it->second = draw[1];
+
+	// remove piece located at target position if the case
+	if ((*this)[draw[1]])
+		this->pieceMaps[-1 * piece->getPlayer() + 1].erase((*this)[draw[1]]);
+
+	(*this)[draw[1]] = piece;
+	(*this)[draw[0]] = nullptr;
+	(*this)[draw[1]]->draws += 1;
 }
 
 // BOUND CHECK
-bool Board::on(const int& i, const int& j) const
+bool Board::on(const int& i, const int& j)
 {
 	return i < 8 && i >= 0 && j < 8 && j >= 0;
 }
-
-bool Board::on(const Position& position) const
+bool Board::on(const Position& position)
 {
 	return position[0] < 8 && position[0] >= 0 && position[1] < 8 && position[1] >= 0;
 }
-bool Board::isOpponent(const int& player, const Piece* targetPiece) const
+bool Board::isOpponent(const bool& player, const Piece* targetPiece) const
 {
 	return targetPiece->getPlayer() != player;
 }
@@ -104,6 +130,19 @@ bool Board::isValidDestination(const Position& dest, const int& player) const
 		return 0;
 
 	return (*this)[dest] == nullptr ? 1 : isOpponent(player, (*this)[dest]);
+}
+
+// DRAW VALIDITY
+int Board::isOwnPiece(const bool& player, const Position& position)
+{
+	if ((*this)[position] == nullptr)
+		return 0;
+	
+	else if ((*this)[position]->getPlayer() != player)
+		return 1;
+	
+	else 
+		return 2;
 }
 
 // DISPLAY

@@ -5,22 +5,30 @@
 #include <windows.h>
 #include <utility>
 #include <assert.h>
+#include <map>
 
 #include "Square.h"
 #include "Pieces/Piece.h"
 #include "Position.h"
+#include "Draw.h"
+
+typedef std::map<Piece*, Position> PieceMap;
 
 class Board
 {
 private:
 	Square board[8][8];
 	HANDLE hConsole;
-	std::vector<Piece*> pieces;
+
+	void setBoard();
+	void setPieceMaps();
 
 public:
+	PieceMap pieceMaps[2];
+
 	Board();
-	void setBoard();
-	void movePiece(Position oldPos, Position newPos);
+
+	void movePiece(const Draw& move);
 
 	// OVERLOADS
 	Board& operator=(const Board& object);
@@ -28,16 +36,18 @@ public:
 	Piece* operator[](const Position& position) const;
 	Piece*& operator[](const Position& position);
 
+	// WIP
 	bool operator==(const Board& object) const;
 
 	// POSITION GETTER HELPERS
-	bool on(const int& i, const int& j) const;
-	bool on(const Position& position) const;
+	static bool on(const int& i, const int& j);
+	static bool on(const Position& position);
 
-	bool isOpponent(const int& player, const Piece* targetPiece) const;
+	bool isOpponent(const bool& player, const Piece* targetPiece) const;
 	bool isOpponent(const Piece* piece, const Piece* targetPiece) const;
 	bool isValidDestination(const Position& dest, const int& player) const;
 
+	int isOwnPiece(const bool& player, const Position& position);
 	// DISPLAY
 	void displayEdge() const;
 	void display() const;

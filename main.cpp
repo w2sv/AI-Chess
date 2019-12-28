@@ -5,21 +5,18 @@
 #include "Board.h"
 #include "MoveGetter.h"
 #include "Pieces/Piece.h"
+#include "Game.h"
 
 int main()
 {
 	Window window;
 	Board board;
+	Game chess(board);
 
 	board.display();
 
-	Position testingPosition = Position(5, 5);
-	MoveGetter::getMoves(testingPosition, board);
-
-	board[testingPosition]->printMoveVec();
-
 	/*while (true)
 	{
-		board.display();
+		chess.play();
 	}*/
 }

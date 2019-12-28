@@ -3,15 +3,15 @@
 Position::Position(const int& i, const int& j)
 	: i(i), j(j)
 {}
+Position::Position(const std::string& input)
+{
+	this->i = (int)input[1] - 1;
+	this->j = (int)input[0] - 97;
+}
 Position::Position(const Position& position)
 {
 	this->i = position.i;
 	this->j = position.j;
-}
-
-BoardPosition Position::toBoardPos() const
-{
-	return BoardPosition((*this)[0] + 1, (*this)[1] + 65);
 }
 
 // OVERLOADS
@@ -31,6 +31,10 @@ Position Position::operator=(const Position& position)
 }
 std::ostream& operator<<(std::ostream& out, const Position& position)
 {
-	out << position.i << " " << position.j << std::endl;
+	out << position.i << " " << position.j;
 	return out;
+}
+bool Position::operator==(const Position& object) const
+{
+	return this->i == object.i && this->j == object.j;
 }

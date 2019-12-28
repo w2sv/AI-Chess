@@ -31,5 +31,5 @@ namespace Utils
 
 	/* CONVERSION */
 
-	int char2Int(char& charInt);
+	int char2Int(const char& charInt);
 }

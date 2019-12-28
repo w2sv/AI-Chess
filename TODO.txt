@@ -8,3 +8,9 @@
 - possible move shading
 - << overload board pos
 - refactoring display into seperate class
+
++ user interaction
++ game
++ check
++ blocking pieces tracking
++ alpha beta pruning

@@ -7,6 +7,7 @@
 #include <assert.h>
 #include <map>
 #include <set>
+#include <algorithm>
 
 #include "../Position.h"
 
@@ -32,9 +33,12 @@ public:
 	// ATTRIBUTE GETTERS
 	char getAbbreviation() const;
 	std::string getName() const;
-	int getPlayer() const;
+	bool getPlayer() const;
 	int getWorth() const;
 	
+	// MOVE CONFIRMATION
+	bool inPosVec(const Position& position);
+
 	// CONVENIENCE FUNCTION
 	void add2PossibleMoves(const Position& position);
 

@@ -5,6 +5,12 @@ void MoveGetter::getMoves(const Position& piecePosition, Board& board)
 {
 	Piece* piece = board[piecePosition];
 	assert(piece != nullptr);
+	
+	if (piece->possibleMoves->size())
+	{
+		delete piece->possibleMoves; piece->possibleMoves = nullptr;
+		piece->possibleMoves = new PositionVec;
+	}
 
 	switch (piece->getAbbreviation())
 	{
