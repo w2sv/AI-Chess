@@ -51,5 +51,5 @@ void MoveGetter::getMoves(const Position& piecePosition, Board& board)
 			break;
 		}
 	}
-	
+	// piece->printMoveVec();
 }

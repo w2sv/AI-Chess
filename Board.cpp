@@ -95,7 +95,7 @@ void Board::movePiece(const Draw& draw)
 	PieceMap::iterator it = playerPieces.find(piece);
 	it->second = draw[1];
 
-	// remove piece located at target position if the case
+	// remove piece located at target position if one present
 	if ((*this)[draw[1]])
 		this->pieceMaps[-1 * piece->getPlayer() + 1].erase((*this)[draw[1]]);
 

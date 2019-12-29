@@ -5,8 +5,8 @@ Position::Position(const int& i, const int& j)
 {}
 Position::Position(const std::string& input)
 {
-	this->j = (int)input[1] - 49;
-	this->i = (int)input[0] - 97;
+	this->i = (int)input[1] - 49;
+	this->j = (int)input[0] - 97;
 }
 Position::Position(const Position& position)
 {
@@ -18,12 +18,12 @@ Position::Position(const Position& position)
 int& Position::operator[](const int& index)
 {
 	assert(index < 2);
-	return index ? this->i : this->j;
+	return index ? this->j : this->i;
 }
 int Position::operator[](const int& index) const
 {
 	assert(index < 2);
-	return index ? this->i : this->j;
+	return index ? this->j : this->i;
 }
 Position Position::operator=(const Position& position)
 {

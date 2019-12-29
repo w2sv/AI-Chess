@@ -6,13 +6,13 @@
 #include "MoveGetter.h"
 #include "Pieces/Piece.h"
 #include "Game.h"
+#include "Position.h"
 
 int main()
 {
 	Window window;
 	Board board;
 	Game chess(board);
-
 	board.display();
 
 	while (true)

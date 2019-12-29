@@ -47,10 +47,9 @@ Piece::~Piece()
 
 void Piece::printMoveVec() const
 {
-	std::cout << "move vector " << this->name << ": " << std::endl;
-	std::cout << "length: " << this->possibleMoves->size() << std::endl;
+	std::cout << this->name << ": ";
 
 	for (auto position : *this->possibleMoves)
-		//std::cout << position.toBoardPos().first << " " << position.toBoardPos().second << std::endl;
-		std::cout << position << std::endl;
+		std::cout << Utils::convIndizes2Position(position) << ", ";
+	std::cout << std::endl;
 }	

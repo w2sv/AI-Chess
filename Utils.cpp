@@ -30,3 +30,11 @@ int Utils::char2Int(char& charInt)
 {
 	return (int)charInt - 48;
 }
+std::string Utils::convIndizes2Position(const Position& position)
+{
+	std::string returnString = "";
+	returnString += (char)position[1] + 97;
+	returnString += (char)position[0] + 49;
+
+	return returnString;
+}

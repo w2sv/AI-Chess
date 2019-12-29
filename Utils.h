@@ -32,4 +32,6 @@ namespace Utils
 	/* CONVERSION */
 
 	int char2Int(char& charInt);
+
+	std::string convIndizes2Position(const Position& position);
 }

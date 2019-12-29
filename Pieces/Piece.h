@@ -10,6 +10,7 @@
 #include <algorithm>
 
 #include "../Position.h"
+#include "../Utils.h"
 
 typedef std::map<std::string, int> WorthMap;
 typedef std::vector<Position> PositionVec;

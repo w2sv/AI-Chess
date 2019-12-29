@@ -18,6 +18,10 @@ private:
 	void switchPlayer();
 
 	void reset(const std::string& message);
+
+	// WIP
+	void displayPieceMaps();
+	void displayMoveVecs();
 public:
 	Game(Board& board);
 	void play();

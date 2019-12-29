@@ -2,14 +2,13 @@
 
 void Pawn::diagonalTaking(const Position& position, Board& board)
 {
+	int player = board[position]->getPlayer();
 	for (int(horSign) = 0; horSign < 2; horSign++)
 	{
-		Position dest(crementByFuncs[horSign](position[0], 1), playerCorrespondingCremention(position[1], 1));
-
+		Position dest(playerCorrespondingCremention(position[0], 1), crementByFuncs[horSign](position[1], 1));
+		
 		if (board.on(dest) && board[dest] != nullptr && board.isOpponent(board[position], board[dest]))
-		{
 			board[position]->add2PossibleMoves(dest);
-		}
 	}
 }
 
