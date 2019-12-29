@@ -15,8 +15,8 @@ int main()
 
 	board.display();
 
-	/*while (true)
+	while (true)
 	{
 		chess.play();
-	}*/
+	}
 }

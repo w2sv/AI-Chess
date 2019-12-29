@@ -3,7 +3,6 @@
 Board::Board()
 	: hConsole(GetStdHandle(STD_OUTPUT_HANDLE))
 {
-	std::cout << "called board constructor" << std::endl;
 	setBoard();
 	setPieceMaps();
 }

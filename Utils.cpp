@@ -26,7 +26,7 @@ int Utils::decrementBy(int targetval, const int& factor)
 }
 
 // CONVERSION
-int Utils::char2Int(const char& charInt)
+int Utils::char2Int(char& charInt)
 {
-	return (int)charInt - 1;
+	return (int)charInt - 48;
 }

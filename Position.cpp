@@ -5,8 +5,8 @@ Position::Position(const int& i, const int& j)
 {}
 Position::Position(const std::string& input)
 {
-	this->i = (int)input[1] - 1;
-	this->j = (int)input[0] - 97;
+	this->j = (int)input[1] - 49;
+	this->i = (int)input[0] - 97;
 }
 Position::Position(const Position& position)
 {

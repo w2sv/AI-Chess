@@ -47,8 +47,6 @@ Draw Input::getMove(const bool& currentPlayer)
 			if (board[position]->getPlayer() == currentPlayer)
 				reset("You're trying to beat your own piece", currentPlayer);
 		}
-		
-
 		moveBuffer.push_back(position);
 	}
 	Draw move(moveBuffer[0], moveBuffer[1]);
