@@ -25,10 +25,6 @@ int Position::operator[](const int& index) const
 	assert(index < 2);
 	return index ? this->j : this->i;
 }
-Position Position::operator=(const Position& position)
-{
-	return *this;
-}
 std::ostream& operator<<(std::ostream& out, const Position& position)
 {
 	out << position.i << " " << position.j;

@@ -16,7 +16,6 @@ public:
 	// OVERLOADS
 	int& operator[](const int& index);
 	int operator[](const int& index) const;
-	Position operator=(const Position& position);
 	bool operator==(const Position& object) const; // only due to unfathomable bug
 	friend std::ostream& operator<<(std::ostream& out, const Position& position);
 };

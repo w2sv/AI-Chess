@@ -5,8 +5,10 @@
 #include "Pieces/Piece.h"
 #include "MoveGetter.h"
 #include "Draw.h"
-
+#include "Check.h"
 #include "Utils.h"
+
+#include <Windows.h>
 
 class Game
 {
@@ -14,6 +16,7 @@ private:
 	Board board;
 	Window window;
 	bool currentPlayer;
+	bool checkBool;
 
 	void initMoveVecs();
 

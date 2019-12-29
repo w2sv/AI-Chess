@@ -4,7 +4,8 @@ Game::Game(Board& board)
 	: board(board),
 	  currentPlayer(0)
 {
-	this->window = Window();
+	window = Window();
+	checkBool = false;
 
 	// initMoveVecs();
 	// displayMoveVecs();
@@ -18,7 +19,37 @@ void Game::initMoveVecs()
 			MoveGetter::getMoves(it->second, board);
 	}
 }
-/* */
+void Game::reset(const std::string& message, const Board& board)
+{
+	std::cout << message << std::endl;
+	window.reset(3000, board);
+	return play();
+}
+void Game::play()
+{
+	std::cout << "check bool: " << this->checkBool << std::endl;
+	Draw move = Input::getMove(currentPlayer, board, window);
+
+	// get move piece move vec
+	MoveGetter::getMoves(move[0], board);
+	
+	// check if move valid 
+	if (!board[move[0]]->inPosVec(move[1]))
+		reset("Invalid move", board);
+
+	// execute move
+	board.movePiece(move);
+
+	// conduct check check
+	this->checkBool = Check::checkOffered(currentPlayer, board);
+
+	// switch player
+	this->currentPlayer = Utils::otherPlayer(this->currentPlayer);
+
+	window.reset(0, board);
+}
+// ------------------------>
+/* WIP */
 void Game::displayPieceMaps()
 {
 	PieceMap::iterator it;
@@ -28,7 +59,7 @@ void Game::displayPieceMaps()
 			std::cout << it->first->getName() << " " << it->second << std::endl;
 	}
 }
-void Game::displayMoveVecs() 
+void Game::displayMoveVecs()
 {
 	for (int(i) = 0; i < 8; i++)
 	{
@@ -42,30 +73,4 @@ void Game::displayMoveVecs()
 			}
 		}
 	}
-}
-/* */
-void Game::reset(const std::string& message, const Board& board)
-{
-	std::cout << message << std::endl;
-	window.reset(3000, board);
-	return play();
-}
-void Game::play()
-{
-	Draw move = Input::getMove(currentPlayer, board, window);
-
-	// get move piece move vec
-	MoveGetter::getMoves(move[0], board);
-	
-	// check if move valid 
-	if (!board[move[0]]->inPosVec(move[1]))
-		reset("Invalid move", board);
-
-	// execute move
-	board.movePiece(move);
-
-	// switch player
-	this->currentPlayer = Utils::otherPlayer(this->currentPlayer);
-
-	window.reset(0, board);
 }

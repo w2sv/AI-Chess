@@ -155,9 +155,9 @@
     <ClInclude Include="Check.h" />
     <ClInclude Include="Draw.h" />
     <ClInclude Include="Game.h" />
-    <ClInclude Include="move_getting.h" />
     <ClInclude Include="Input.h" />
     <ClInclude Include="MoveGetter.h" />
+    <ClInclude Include="MoveVecComputation.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Pieces\MoverTypes.h" />
     <ClInclude Include="Pieces\Piece.h" />
@@ -178,6 +178,7 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Board.cpp" />
     <ClCompile Include="MoveGetter.cpp" />
+    <ClCompile Include="MoveVecComputation.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>

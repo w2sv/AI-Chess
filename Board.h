@@ -13,6 +13,7 @@
 #include "Draw.h"
 
 typedef std::map<Piece*, Position> PieceMap;
+typedef std::pair<Piece*, Position> PieceMapElement;
 
 class Board
 {
@@ -48,6 +49,7 @@ public:
 	bool isValidDestination(const Position& dest, const int& player) const;
 
 	int isOwnPiece(const bool& player, const Position& position) const;
+	
 	// DISPLAY
 	void displayEdge() const;
 	void display() const;

@@ -4,7 +4,7 @@
 #include "Position.h"
 #include "MoveGetter.h"
 
-#include "move_getting.h"
+#include "MoveVecComputation.h"
 
 class Check
 {

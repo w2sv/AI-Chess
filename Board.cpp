@@ -1,4 +1,5 @@
 #include "Board.h"
+#include <windows.h>
 
 Board::Board()
 	: hConsole(GetStdHandle(STD_OUTPUT_HANDLE))
@@ -55,7 +56,7 @@ void Board::setPieceMaps()
 			Piece* piece = (*this)[pos];
 
 			if (piece != nullptr)
-				pieceMaps[piece->getPlayer()].insert(std::pair<Piece*, Position>(piece, pos));
+				pieceMaps[piece->getPlayer()].insert(PieceMapElement(piece, pos));
 		}
 	}
 }
@@ -91,12 +92,13 @@ void Board::movePiece(const Draw& draw)
 {
 	// changing executing piece position in piece map
 	Piece* piece = (*this)[draw[0]];
-	PieceMap playerPieces = this->pieceMaps[piece->getPlayer()];
-	PieceMap::iterator it = playerPieces.find(piece);
-	it->second = draw[1];
-
+	PieceMap& playerPieces = this->pieceMaps[piece->getPlayer()];
+	
+	playerPieces[piece][0] = draw[1][0];
+	playerPieces[piece][1] = draw[1][1];
+	
 	// remove piece located at target position if one present
-	if ((*this)[draw[1]])
+	if ((*this)[draw[1]] != nullptr)
 		this->pieceMaps[-1 * piece->getPlayer() + 1].erase((*this)[draw[1]]);
 
 	(*this)[draw[1]] = piece;

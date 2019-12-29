@@ -1,9 +1,6 @@
 #include "pch.h"
 #include "Window.h"
 
-#include "pch.h"
-#include "Window.h"
-
 Window::Window()
 {
 	HWND console = GetConsoleWindow();
