@@ -6,6 +6,8 @@
 #include "MoveGetter.h"
 #include "Draw.h"
 
+#include "Utils.h"
+
 class Game
 {
 private:
@@ -14,7 +16,6 @@ private:
 	bool currentPlayer;
 
 	void initMoveVecs();
-	void switchPlayer();
 
 	void reset(const std::string& message, const Board& board);
 

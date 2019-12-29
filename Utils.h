@@ -34,4 +34,7 @@ namespace Utils
 	int char2Int(char& charInt);
 
 	std::string convIndizes2Position(const Position& position);
+
+	/* PLAYER SWITCHING */
+	bool otherPlayer(const bool& player);
 }

@@ -63,6 +63,12 @@
     <ClInclude Include="Draw.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
+    <ClInclude Include="Check.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="move_getting.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -111,6 +117,9 @@
       <Filter>Quelldateien</Filter>
     </ClCompile>
     <ClCompile Include="Draw.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="Check.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
   </ItemGroup>

@@ -38,3 +38,9 @@ std::string Utils::convIndizes2Position(const Position& position)
 
 	return returnString;
 }
+
+// PLAYER SWITCHING
+bool Utils::otherPlayer(const bool& player)
+{
+	return -1 * player + 1;
+}

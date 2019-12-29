@@ -6,7 +6,7 @@ Game::Game(Board& board)
 {
 	this->window = Window();
 
-	initMoveVecs();
+	// initMoveVecs();
 	// displayMoveVecs();
 }
 void Game::initMoveVecs()
@@ -44,10 +44,6 @@ void Game::displayMoveVecs()
 	}
 }
 /* */
-void Game::switchPlayer()
-{
-	this->currentPlayer = -1 * this->currentPlayer + 1;
-}
 void Game::reset(const std::string& message, const Board& board)
 {
 	std::cout << message << std::endl;
@@ -58,15 +54,18 @@ void Game::play()
 {
 	Draw move = Input::getMove(currentPlayer, board, window);
 
-	// check if draw valid
+	// get move piece move vec
+	MoveGetter::getMoves(move[0], board);
+	
+	// check if move valid 
 	if (!board[move[0]]->inPosVec(move[1]))
 		reset("Invalid move", board);
 
+	// execute move
 	board.movePiece(move);
 
-	MoveGetter::getMoves(move[1], board);
-
-	switchPlayer();
+	// switch player
+	this->currentPlayer = Utils::otherPlayer(this->currentPlayer);
 
 	window.reset(0, board);
 }

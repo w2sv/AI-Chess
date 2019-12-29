@@ -11,6 +11,7 @@ public:
 	Position(const int& i, const int& j);
 	Position(const std::string& input);
 	Position(const Position& position);
+	Position() {}
 
 	// OVERLOADS
 	int& operator[](const int& index);
