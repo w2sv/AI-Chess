@@ -13,7 +13,7 @@ private:
 	crementByFunc playerCorrespondingCremention;
 
 	void diagonalTaking(const Position& position, Board& board);
-	bool doubleStride(const Position& position, Board& board);
+	void doubleStride(const Position& position, Board& board);
 	void advance(const Position& position, Board& board);
 
 public:

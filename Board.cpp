@@ -90,16 +90,16 @@ bool Board::operator==(const Board& obj) const
 // ------------------
 void Board::movePiece(const Draw& draw)
 {
-	// changing executing piece position in piece map
+	// update moving piece position in piece map
 	Piece* piece = (*this)[draw[0]];
-	PieceMap& playerPieces = this->pieceMaps[piece->getPlayer()];
-	
-	playerPieces[piece][0] = draw[1][0];
-	playerPieces[piece][1] = draw[1][1];
+	int player = piece->getPlayer();
+	PieceMap& playerPieces = this->pieceMaps[player];
+	playerPieces[piece] = draw[1];
 	
 	// remove piece located at target position if one present
-	if ((*this)[draw[1]] != nullptr)
-		this->pieceMaps[-1 * piece->getPlayer() + 1].erase((*this)[draw[1]]);
+	Piece* enemyPiece = (*this)[draw[1]];
+	if (enemyPiece != nullptr)
+		this->pieceMaps[Utils::otherPlayer(player)].erase(enemyPiece);
 
 	(*this)[draw[1]] = piece;
 	(*this)[draw[0]] = nullptr;

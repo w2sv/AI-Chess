@@ -12,29 +12,24 @@ void Pawn::diagonalTaking(const Position& position, Board& board)
 	}
 }
 
-bool Pawn::doubleStride(const Position& position, Board& board)
+void Pawn::doubleStride(const Position& position, Board& board)
 {
 	/* returns true if !draws to not check twice for single field advancement */
 
-	if (!board[position]->draws)
+	Position probingPosition = position;
+	for (int(i) = 0; i < 2; i++)
 	{
-		Position probingPosition = position;
-		for (int(i) = 0; i < 2; i++)
-		{
-			probingPosition[0] = playerCorrespondingCremention(probingPosition[0], 1);
-			if (board[probingPosition])
-				return 1;
-			board[position]->add2PossibleMoves(probingPosition);
-		}
-		return 1;
+		probingPosition[0] = playerCorrespondingCremention(probingPosition[0], 1);
+		if (board[probingPosition])
+			return;
+		board[position]->add2PossibleMoves(probingPosition);
 	}
-	return 0;
 }
 
 void Pawn::advance(const Position& position, Board& board)
 {
-	Position newPos = position;
-	if (board[newPos] && board.on(position))
+	Position newPos(playerCorrespondingCremention(position[0], 1), position[1]);
+	if (!board[newPos] && board.on(position))
 		board[position]->add2PossibleMoves(newPos);
 }
 
@@ -44,9 +39,8 @@ void Pawn::probe(const Position& position, Board& board)
 
 	diagonalTaking(position, board);
 
-	bool advanceProbed = doubleStride(position, board);
-
-	if (!advanceProbed)
+	if(!board[position]->draws)
+		doubleStride(position, board);
+	else
 		advance(position, board);
-
 }
