@@ -47,7 +47,7 @@ public:
 	bool isOpponent(const Piece* piece, const Piece* targetPiece) const;
 	bool isValidDestination(const Position& dest, const int& player) const;
 
-	int isOwnPiece(const bool& player, const Position& position);
+	int isOwnPiece(const bool& player, const Position& position) const;
 	// DISPLAY
 	void displayEdge() const;
 	void display() const;

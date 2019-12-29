@@ -5,10 +5,9 @@ Game::Game(Board& board)
 	  currentPlayer(0)
 {
 	this->window = Window();
-	this->input = new Input(window, board);
 
 	initMoveVecs();
-	displayMoveVecs();
+	// displayMoveVecs();
 }
 void Game::initMoveVecs()
 {
@@ -37,7 +36,10 @@ void Game::displayMoveVecs()
 		{
 			Piece* piece = this->board[Position(i, j)];
 			if (piece != nullptr)
+			{
+				std::cout << Position(i, j) << ": ";
 				piece->printMoveVec();
+			}
 		}
 	}
 }
@@ -46,7 +48,7 @@ void Game::switchPlayer()
 {
 	this->currentPlayer = -1 * this->currentPlayer + 1;
 }
-void Game::reset(const std::string& message)
+void Game::reset(const std::string& message, const Board& board)
 {
 	std::cout << message << std::endl;
 	window.reset(3000, board);
@@ -54,11 +56,11 @@ void Game::reset(const std::string& message)
 }
 void Game::play()
 {
-	Draw move = input->getMove(currentPlayer);
+	Draw move = Input::getMove(currentPlayer, board, window);
 
 	// check if draw valid
 	if (!board[move[0]]->inPosVec(move[1]))
-		reset("Invalid move");
+		reset("Invalid move", board);
 
 	board.movePiece(move);
 

@@ -11,13 +11,12 @@ class Game
 private:
 	Board board;
 	Window window;
-	Input* input;
 	bool currentPlayer;
 
 	void initMoveVecs();
 	void switchPlayer();
 
-	void reset(const std::string& message);
+	void reset(const std::string& message, const Board& board);
 
 	// WIP
 	void displayPieceMaps();

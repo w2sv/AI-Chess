@@ -1,20 +1,18 @@
 #include "Input.h"
 
 
-Input::Input(const Window& window, const Board& board)
-	: window(window),
-	  board(board)
-{}
-Draw Input::reset(const std::string& errorMessage, const bool& currentPlayer)
+Draw Input::reset(const std::string& errorMessage, const bool& currentPlayer, const Board& board, Window& window)
 {
 	std::cout << errorMessage << std::endl;
-	window.reset(3000, this->board);
-	return getMove(currentPlayer);
+	window.reset(3000, board);
+	return getMove(currentPlayer, board, window);
 }
 
-Draw Input::getMove(const bool& currentPlayer)
+Draw Input::getMove(const bool& currentPlayer, const Board& board, Window& window)
 {
-	std::cout << "player " << currentPlayer << "'s turn" << std::endl;
+	const std::string playerColors[2] = { "Red", "Blue" };
+
+	std::cout << playerColors[currentPlayer] << "'s turn" << std::endl;
 	std::cout << "enter move: " << std::endl;
 
 	std::vector<Position> moveBuffer;
@@ -24,32 +22,32 @@ Draw Input::getMove(const bool& currentPlayer)
 		std::cin >> inputBuffer;
 
 		if (inputBuffer.size() != 2)
-			reset("Invalid input", currentPlayer);
+			reset("Invalid input", currentPlayer, board, window);
 
 		Position position(inputBuffer);
 
 		if (!Board::on(position))
-			reset("Entered position beyond board bounds", currentPlayer);
+			reset("Entered position beyond board bounds", currentPlayer, board, window);
 
 		if (i == 0)
 		{
 			// checking whether piece at starting position, piece pertains to current player
-			int ownPieceEval = this->board.isOwnPiece(currentPlayer, position);
+			int ownPieceEval = board.isOwnPiece(currentPlayer, position);
 			if (ownPieceEval == 0)
-				reset("There is no piece at the starting position", currentPlayer);
+				reset("There is no piece at the starting position", currentPlayer, board, window);
 			if (ownPieceEval == 1)
-				reset("You're attempting to move your enemy's piece", currentPlayer);
+				reset("You're attempting to move your enemy's piece", currentPlayer, board, window);
 		}
 
 		if (i == 1)
 		{
 			// checking whether attempting to beat own piece
-			if (board[position]->getPlayer() == currentPlayer)
-				reset("You're trying to beat your own piece", currentPlayer);
+			if (board[position] != nullptr && board[position]->getPlayer() == currentPlayer)
+				reset("You're trying to beat your own piece", currentPlayer, board, window);
 		}
 		moveBuffer.push_back(position);
 	}
 	Draw move(moveBuffer[0], moveBuffer[1]);
-	
+
 	return move;
 }

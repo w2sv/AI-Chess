@@ -132,7 +132,7 @@ bool Board::isValidDestination(const Position& dest, const int& player) const
 }
 
 // DRAW VALIDITY
-int Board::isOwnPiece(const bool& player, const Position& position)
+int Board::isOwnPiece(const bool& player, const Position& position) const
 {
 	if ((*this)[position] == nullptr)
 		return 0;
