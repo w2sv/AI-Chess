@@ -1,5 +1,6 @@
 #include "Input.h"
 
+std::string Input::playerColors[2] = { "Red", "Blue" };
 
 Draw Input::reset(const std::string& errorMessage, const bool& currentPlayer, const Board& board, Window& window)
 {
@@ -10,21 +11,19 @@ Draw Input::reset(const std::string& errorMessage, const bool& currentPlayer, co
 
 Draw Input::getMove(const bool& currentPlayer, const Board& board, Window& window)
 {
-	const std::string playerColors[2] = { "Red", "Blue" };
-
-	std::cout << playerColors[currentPlayer] << "'s turn" << std::endl;
+	std::cout << Input::playerColors[currentPlayer] << "'s turn" << std::endl;
 	std::cout << "enter move: " << std::endl;
 
 	std::vector<Position> moveBuffer;
 	for (size_t(i) = 0; i < 2; i++)
 	{
-		std::string inputBuffer;
-		std::cin >> inputBuffer;
+		std::string* inputBuffer = new std::string;
+		std::cin >> *inputBuffer;
 
-		if (inputBuffer.size() != 2)
+		if (inputBuffer->size() != 2)
 			reset("Invalid input", currentPlayer, board, window);
 
-		Position position(inputBuffer);
+		Position position(*inputBuffer);
 
 		if (!Board::on(position))
 			reset("Entered position beyond board bounds", currentPlayer, board, window);

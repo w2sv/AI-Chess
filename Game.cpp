@@ -2,13 +2,12 @@
 
 Game::Game(Board& board)
 	: board(board),
-	  currentPlayer(0)
+	  currentPlayer(0), 
+	  checkBool(0)
 {
 	window = Window();
-	checkBool = false;
 
 	// initMoveVecs();
-	// displayMoveVecs();
 }
 void Game::initMoveVecs()
 {
@@ -36,6 +35,21 @@ void Game::play()
 	// check if move valid 
 	if (!board[move[0]]->inPosVec(move[1]))
 		reset("Invalid move", board);
+
+	// check if check resolved if offered
+	if (this->checkBool)
+	{
+		Board boardCopy(this->board);
+		boardCopy.movePiece(move);
+
+		bool persistingCheck = Check::checkOffered(Utils::otherPlayer(this->currentPlayer), boardCopy);
+		
+		if (persistingCheck)
+			reset("Persisting check", board);
+
+		else
+			this->checkBool = 0;
+	}
 
 	// execute move
 	board.movePiece(move);

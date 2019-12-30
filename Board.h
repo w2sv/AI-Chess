@@ -28,11 +28,13 @@ public:
 	PieceMap pieceMaps[2];
 
 	Board();
+	// Board(const Board& object);
+	~Board();
 
 	void movePiece(const Draw& move);
 
 	// OVERLOADS
-	Board& operator=(const Board& object);
+	Board operator=(const Board& object);
 
 	Piece* operator[](const Position& position) const;
 	Piece*& operator[](const Position& position);

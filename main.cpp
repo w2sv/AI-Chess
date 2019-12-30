@@ -8,12 +8,17 @@
 #include "Game.h"
 #include "Position.h"
 
+// !
+#include "Draw.h"
+
 int main()
 {
 	Window window;
 	Board board;
-	Game chess(board);
+
 	board.display();
+
+	Game chess(board);
 
 	while (true)
 	{

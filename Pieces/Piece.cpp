@@ -43,6 +43,7 @@ int Piece::getWorth() const
 Piece::~Piece()
 {
 	delete this->possibleMoves;
+	this->possibleMoves = nullptr;
 }
 
 void Piece::printMoveVec() const

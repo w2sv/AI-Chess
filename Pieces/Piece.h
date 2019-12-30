@@ -27,6 +27,7 @@ private:
 
 public:
 	Piece(const bool& player, const std::string& name);
+	// Piece() {}
 
 	int draws;
 	PositionVec* possibleMoves;

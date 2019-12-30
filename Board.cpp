@@ -7,6 +7,38 @@ Board::Board()
 	setBoard();
 	setPieceMaps();
 }
+Board::~Board()
+{
+	std::cout << "called board deconstructor" << std::endl;
+	for (int(i) = 0; i < 8; i++)
+	{
+		for (int(j) = 0; j < 8; j++)
+		{
+			delete this->board[i][j].piece;
+			this->board[i][j].piece = nullptr;
+		}
+	}
+	std::cout << "finished deconstructing " << std::endl;
+}
+/*Board::Board(const Board& original)
+{
+	this->hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+
+	this->pieceMaps[0] = original.pieceMaps[0];
+	this->pieceMaps[1] = original.pieceMaps[1];
+
+	for (int(i) = 0; i < 8; i++)
+	{
+		for (int(j) = 0; j < 8; j++)
+		{
+			if (original[Position(i, j)] != nullptr)
+				this->board[i][j].piece = new Piece(*original[Position(i, j)]);
+			else
+				this->board[i][j].piece = nullptr;
+		}
+	}
+}*/
+
 void Board::setBoard()
 {	
 	this->board[0][0].piece = new Piece(0, "Rook");
@@ -63,8 +95,11 @@ void Board::setPieceMaps()
 
 
 // OVERLOADS
-Board& Board::operator=(const Board& object)
+Board Board::operator=(const Board& object)
 {
+	std::cout << "called assignment" << std::endl;
+	Sleep(3000);
+
 	return *this;
 }
 Piece* Board::operator[](const Position& position) const
@@ -95,7 +130,7 @@ void Board::movePiece(const Draw& draw)
 	int player = piece->getPlayer();
 	PieceMap& playerPieces = this->pieceMaps[player];
 	playerPieces[piece] = draw[1];
-	
+
 	// remove piece located at target position if one present
 	Piece* enemyPiece = (*this)[draw[1]];
 	if (enemyPiece != nullptr)
