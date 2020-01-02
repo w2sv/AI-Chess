@@ -1,4 +1,7 @@
 #pragma once
+#include <math.h>
+#include <Windows.h> // !
+
 #include "Board.h"
 #include "Window.h"
 #include "Input.h"
@@ -8,8 +11,6 @@
 #include "Check.h"
 #include "Utils.h"
 
-#include <Windows.h>
-
 class Game
 {
 private:
@@ -18,6 +19,10 @@ private:
 	bool currentPlayer;
 	bool checkBool;
 
+	Piece* kings[2];
+
+	void retrieveKing(const int& player);
+	void rookMovementCastling(const Draw& move);
 	void initMoveVecs();
 
 	void reset(const std::string& message, const Board& board);
@@ -26,7 +31,6 @@ private:
 	void displayPieceMaps();
 	void displayMoveVecs();
 public:
-	Game(Board& board);
+	Game(Board& board, const Window& window);
 	void play();
 };
-

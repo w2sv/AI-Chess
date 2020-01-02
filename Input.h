@@ -1,6 +1,8 @@
 #pragma once
 #include <iostream>
 #include <vector>
+#include <string>
+#include <Windows.h>
 
 #include "Board.h"
 #include "Position.h"
@@ -11,9 +13,8 @@
 class Input
 {
 private:
-	static std::string playerColors[2];
 	static Draw reset(const std::string& errorMessage, const bool& currentPlayer, const Board& board, Window& window);
 public:
+	static std::string playerColors[2];
 	static Draw getMove(const bool& currentPlayer, const Board& board, Window& window);
 };
-

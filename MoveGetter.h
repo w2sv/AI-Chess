@@ -1,8 +1,12 @@
 #pragma once
-#include <iostream>
 #include <assert.h>
 
-#include "Pieces/PieceTypes.h"
+
+#include "Pieces/MoverTypes.h"
+#include "Pieces/PieceTypes/King.h"
+#include "Pieces/PieceTypes/Knight.h"
+#include "Pieces/PieceTypes/Pawn.h"
+
 #include "Board.h"
 #include "Position.h"
 

@@ -1,16 +1,5 @@
 #include "Utils.h"
 
-unsigned int Utils::absdDiff(int* oldPos, int* newPos, bool dim)
-{
-	return abs(*(oldPos + dim) - *(newPos + dim));
-}
-
-int Utils::difference(int* oldPos, int* newPos, bool dim)
-{
-	return *(newPos + dim) - *(oldPos + dim);
-}
-
-
 // CREMENTION
 inline void Utils::increment(int& x) {x++;}
 inline void Utils::decrement(int& x) {x--;}
@@ -44,3 +33,6 @@ bool Utils::otherPlayer(const bool& player)
 {
 	return -1 * player + 1;
 }
+
+bool Utils::biggerThan(const int& left, const int& right) { return left > right; }
+bool Utils::smallerThan(const int& left, const int& right) { return left < right; }

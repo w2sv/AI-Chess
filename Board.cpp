@@ -2,14 +2,12 @@
 #include <windows.h>
 
 Board::Board()
-	: hConsole(GetStdHandle(STD_OUTPUT_HANDLE))
 {
 	setBoard();
 	setPieceMaps();
 }
 Board::~Board()
-{
-	std::cout << "called board deconstructor" << std::endl;
+{	
 	for (int(i) = 0; i < 8; i++)
 	{
 		for (int(j) = 0; j < 8; j++)
@@ -18,36 +16,37 @@ Board::~Board()
 			this->board[i][j].piece = nullptr;
 		}
 	}
-	std::cout << "finished deconstructing " << std::endl;
 }
-/*Board::Board(const Board& original)
+Board::Board(const Board& original)
 {
-	this->hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
-
-	this->pieceMaps[0] = original.pieceMaps[0];
-	this->pieceMaps[1] = original.pieceMaps[1];
-
 	for (int(i) = 0; i < 8; i++)
 	{
 		for (int(j) = 0; j < 8; j++)
 		{
-			if (original[Position(i, j)] != nullptr)
-				this->board[i][j].piece = new Piece(*original[Position(i, j)]);
+			Position currentPosition(i, j);
+
+			if (original[currentPosition] != nullptr)
+			{
+				Piece* copy = new Piece(*original[currentPosition]);
+				(*this)[currentPosition] = copy;
+			}
 			else
-				this->board[i][j].piece = nullptr;
+				(*this)[currentPosition] = nullptr;
 		}
 	}
-}*/
+
+	setPieceMaps();
+}
 
 void Board::setBoard()
 {	
 	this->board[0][0].piece = new Piece(0, "Rook");
-	this->board[0][1].piece = new Piece(0, "Knight");
-	this->board[0][2].piece = new Piece(0, "Bishop");
-	this->board[0][3].piece = new Piece(0, "Queen");
+	this->board[2][1].piece = new Piece(0, "Knight");
+	this->board[2][2].piece = new Piece(0, "Bishop");
+	this->board[2][3].piece = new Piece(0, "Queen");
 	this->board[0][4].piece = new Piece(0, "King");
-	this->board[0][5].piece = new Piece(0, "Bishop");
-	this->board[0][6].piece = new Piece(0, "Knight");
+	this->board[2][5].piece = new Piece(0, "Bishop");
+	this->board[2][6].piece = new Piece(0, "Knight");
 	this->board[0][7].piece = new Piece(0, "Rook");
 
 	this->board[1][0].piece = new Piece(0, "Pawn");
@@ -84,24 +83,32 @@ void Board::setPieceMaps()
 	{
 		for (int(j) = 0; j < 8; j++)
 		{
-			Position pos(i, j);
-			Piece* piece = (*this)[pos];
+			Position pos(i, j); Piece* piece = (*this)[pos];
 
-			if (piece != nullptr)
-				pieceMaps[piece->getPlayer()].insert(PieceMapElement(piece, pos));
+			if (piece)
+				pieceMaps[piece->getPlayer()].insert(std::pair<Piece*, Position>(piece, pos));
 		}
 	}
 }
-
-
-// OVERLOADS
-Board Board::operator=(const Board& object)
+Piece* Board::retrievePiece(const bool& player, const char& abbreviation, int nTh) const
 {
-	std::cout << "called assignment" << std::endl;
-	Sleep(3000);
+	PieceMap::const_iterator mapIt;
+	
+	int instanceCounter(0);
+	for (mapIt = this->pieceMaps[player].cbegin(); mapIt != this->pieceMaps[player].cend(); mapIt++)
+	{
+		if (mapIt->first->getAbbreviation() == abbreviation)
+		{
+			if (instanceCounter == nTh)
+				return mapIt->first;
 
-	return *this;
+			instanceCounter++;
+		}
+	}
+
+	return nullptr;
 }
+// OVERLOADS
 Piece* Board::operator[](const Position& position) const
 {
 	return this->board[position[0]][position[1]].piece;
@@ -110,31 +117,21 @@ Piece*& Board::operator[](const Position& position)
 {
 	return this->board[position[0]][position[1]].piece;
 }
-bool Board::operator==(const Board& obj) const
-{
-	for (int(i) = 0; i < 8; i++)
-	{
-		for (int(j) = 0; j < 8; j++)
-		{
-			if (this->board[i][j].piece->getName() != obj.board[i][j].piece->getName())
-				return false;
-		}
-	}
-	return true;
-}
 // ------------------
 void Board::movePiece(const Draw& draw)
 {
 	// update moving piece position in piece map
 	Piece* piece = (*this)[draw[0]];
 	int player = piece->getPlayer();
-	PieceMap& playerPieces = this->pieceMaps[player];
-	playerPieces[piece] = draw[1];
+	this->pieceMaps[player][piece] = draw[1]; // access violation
 
 	// remove piece located at target position if one present
 	Piece* enemyPiece = (*this)[draw[1]];
 	if (enemyPiece != nullptr)
+	{
 		this->pieceMaps[Utils::otherPlayer(player)].erase(enemyPiece);
+		delete enemyPiece;
+	}
 
 	(*this)[draw[1]] = piece;
 	(*this)[draw[0]] = nullptr;
@@ -142,10 +139,6 @@ void Board::movePiece(const Draw& draw)
 }
 
 // BOUND CHECK
-bool Board::on(const int& i, const int& j)
-{
-	return i < 8 && i >= 0 && j < 8 && j >= 0;
-}
 bool Board::on(const Position& position)
 {
 	return position[0] < 8 && position[0] >= 0 && position[1] < 8 && position[1] >= 0;
@@ -154,9 +147,9 @@ bool Board::isOpponent(const bool& player, const Piece* targetPiece) const
 {
 	return targetPiece->getPlayer() != player;
 }
-bool Board::isOpponent(const Piece* piece, const Piece* targetPiece) const
+bool Board::isOpponent(const Piece* ownPiece, const Piece* targetPiece) const
 {
-	return piece->getPlayer() != targetPiece->getPlayer();
+	return ownPiece->getPlayer() != targetPiece->getPlayer();
 }
 bool Board::isValidDestination(const Position& dest, const int& player) const
 { 
@@ -181,71 +174,25 @@ int Board::isOwnPiece(const bool& player, const Position& position) const
 		return 2;
 }
 
-// DISPLAY
-void Board::displayEdge() const
+void Board::printMoveVecs() const
 {
-	std::cout << "    ";
-	for (int(i) = 0; i < 8; i++)
+	std::cout << "MOVE VECS: " << std::endl;
+	PieceMap::const_iterator it;
+	for (int(player) = 0; player < 2; player++)
 	{
-		if (i < 7)
+		for (it = pieceMaps[player].begin(); it != pieceMaps[player].end(); it++)
 		{
-			SetConsoleTextAttribute(hConsole, 92); // tripping it up
-			std::cout << char(65 + i) << "       "; // column characters
-		}
-		if (i == 7)
-			std::cout << char(65 + i) << "    ";
-	}
-	SetConsoleTextAttribute(hConsole, 15);
-}
-void Board::display() const
-{
-
-	displayEdge();
-
-	for (int(i) = 0; i < 8; i++)
-	{
-		std::cout << std::endl << std::endl;
-		for (int(j) = 0; j < 8; j++)
-		{
-			if (j == 0)   // print line number at beginning of each line
+			std::cout << it->first->possibleMoves->size() << std::endl;
+			PositionVec* positionVec = it->first->possibleMoves;
+			if (positionVec->size())
 			{
-				SetConsoleTextAttribute(hConsole, 65);
-				std::cout << i + 1 << " ";
-				SetConsoleTextAttribute(hConsole, 15);
+				std::cout << it->first->getName() << " at " << it->second << ": ";
+
+				PositionVec::const_iterator positionIt;
+				for (positionIt = positionVec->begin(); positionIt != positionVec->end(); positionIt++)
+					std::cout << *positionIt << ", ";
+				std::cout << std::endl;
 			}
-			board[i][j].display();
-			if (j == 7)
-			{
-				SetConsoleTextAttribute(hConsole, 15);
-				std::cout << "|";
-				SetConsoleTextAttribute(hConsole, 65);
-				std::cout << i + 1 << " ";
-				SetConsoleTextAttribute(hConsole, 15);
-			}	
-		}
-		std::cout << std::endl << "  ";
-		for (int(delimiter) = 0; delimiter < 62; delimiter++)
-		{
-			SetConsoleTextAttribute(hConsole, 15);
-			std::cout << "_";
-		}
-	}
-	std::cout << std::endl << std::endl;
-
-	displayEdge();
-	std::cout << std::endl;
-}
-
-void Board::print() const
-{
-	for (int(i) = 0; i < 8; i++)
-	{
-		for (int(j) = 0; j < 8; j++)
-		{
-			if (this->board[i][j].piece != nullptr)
-				std::cout << i << " " << j << ": " << board[i][j].piece->getName() << std::endl;
-			else
-				std::cout << i << " " << j << ": " << "nullptr" << std::endl;
 		}
 	}
 }

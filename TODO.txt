@@ -6,11 +6,15 @@
 • file structure
 
 - possible move shading
-- << overload board pos
 - refactoring display into seperate class
 
-+ user interaction
-+ game
-+ check
 + blocking pieces tracking
 + alpha beta pruning
+
+----------
+• check mate debug
+• display centering, white black squares, coloring cut 
+• pawn transformation, castling, en passant
+• input debgging
+• draw detection
+• output of piece offering check

@@ -19,11 +19,12 @@ void Mover::probe(const Position& piecePosition, Board& board)
 			if (!board.on(probingPosition))
 				break;
 
-			else if (targetPiece != nullptr)
+			else if (targetPiece)
 			{
 				// break if own piece at target position
 				if (!board.isOpponent(piece, targetPiece))
 					break;
+				
 				// prevent additional iteration if facing opponent at target
 				else
 					i = 7;
@@ -32,16 +33,14 @@ void Mover::probe(const Position& piecePosition, Board& board)
 		}
 	}
 }
-
-
+// -------------------------->
 void StraightMover::iterate(Position& probingPosition, const int& cycle)
 {
 	crementFuncs[cycle / 2](probingPosition[cycle % 2]);
 }
-
 // -------------------------->
 void DiagonalMover::iterate(Position& probingPosition, const int& cycle)
 {
-	std::string binary = std::bitset<8>(cycle).to_string();
+	std::string binary(std::bitset<8>(cycle).to_string());
 	crementFuncs[char2Int(binary[6])](probingPosition[0]), crementFuncs[char2Int(binary[7])](probingPosition[1]);
 }

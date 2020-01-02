@@ -2,7 +2,8 @@
 
 void Pawn::diagonalTaking(const Position& position, Board& board)
 {
-	int player = board[position]->getPlayer();
+	Piece* piece = board[position];
+	int player = piece->getPlayer();
 	for (int(horSign) = 0; horSign < 2; horSign++)
 	{
 		Position dest(playerCorrespondingCremention(position[0], 1), crementByFuncs[horSign](position[1], 1));
@@ -16,12 +17,13 @@ void Pawn::doubleStride(const Position& position, Board& board)
 {
 	/* returns true if !draws to not check twice for single field advancement */
 
-	Position probingPosition = position;
+	Position probingPosition(position);
 	for (int(i) = 0; i < 2; i++)
 	{
 		probingPosition[0] = playerCorrespondingCremention(probingPosition[0], 1);
-		if (board[probingPosition])
+		if (board[probingPosition] != nullptr)
 			return;
+
 		board[position]->add2PossibleMoves(probingPosition);
 	}
 }

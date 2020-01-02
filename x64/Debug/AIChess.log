@@ -1,2 +1,14 @@
-﻿  main.cpp
+﻿  Board.cpp
+  Check.cpp
+  Game.cpp
+  Input.cpp
+  MoveGetter.cpp
+  MoverTypes.cpp
+  King.cpp
+  Knight.cpp
+  Pawn.cpp
+  Window.cpp
+  main.cpp
+  Generating Code...
+c:\users\user\source\repos\aichess\aichess\check.cpp(29): warning C4715: 'Check::retrieveKing': not all control paths return a value
   AIChess.vcxproj -> C:\Users\User\source\repos\AIChess\x64\Debug\AIChess.exe

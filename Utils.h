@@ -1,17 +1,10 @@
 #pragma once
-#include <math.h>
 #include <functional>
 
 #include "Position.h"
 
 namespace Utils
 {
-	/* DIFFERENCE COMPUTATIONS */
-
-	/* row/column difference computation methods, depending on dim argument */
-	unsigned int absdDiff(int* oldPos, int* newPos, bool dim);
-	int difference(int* oldPos, int* newPos, bool dim);
-
 	/* CREMENTION */
 
 	inline void increment(int& x);
@@ -37,4 +30,11 @@ namespace Utils
 
 	/* PLAYER SWITCHING */
 	bool otherPlayer(const bool& player);
+
+	bool biggerThan(const int& left, const int& right);
+	bool smallerThan(const int& left, const int& right);
+
+	typedef std::function<bool(const int&, const int&)> comparison;
+
+	static comparison comparisons[2] = { biggerThan, smallerThan};
 }

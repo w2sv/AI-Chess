@@ -1,15 +1,13 @@
 #pragma once
-#include <iostream>
-#include <string>
 #include <vector>
-#include <utility>
-#include <windows.h>
-#include <assert.h>
 #include <map>
-#include <set>
 #include <algorithm>
 
 #include "../Position.h"
+
+// to be removed after removal of printMoveVec:
+#include <iostream>
+#include <string>
 #include "../Utils.h"
 
 typedef std::map<std::string, int> WorthMap;
@@ -26,13 +24,13 @@ private:
 	bool player;	
 
 public:
-	Piece(const bool& player, const std::string& name);
-	// Piece() {}
-
 	int draws;
 	PositionVec* possibleMoves;
 
-	// ATTRIBUTE GETTERS
+	Piece(const bool& player, const std::string& name);
+	Piece(const Piece& original);
+
+	// GETTERS
 	char getAbbreviation() const;
 	std::string getName() const;
 	bool getPlayer() const;
