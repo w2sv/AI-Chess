@@ -41,12 +41,12 @@ Board::Board(const Board& original)
 void Board::setBoard()
 {	
 	this->board[0][0].piece = new Piece(0, "Rook");
-	this->board[2][1].piece = new Piece(0, "Knight");
-	this->board[2][2].piece = new Piece(0, "Bishop");
-	this->board[2][3].piece = new Piece(0, "Queen");
+	this->board[0][1].piece = new Piece(0, "Knight");
+	this->board[0][2].piece = new Piece(0, "Bishop");
+	this->board[0][3].piece = new Piece(0, "Queen");
 	this->board[0][4].piece = new Piece(0, "King");
-	this->board[2][5].piece = new Piece(0, "Bishop");
-	this->board[2][6].piece = new Piece(0, "Knight");
+	this->board[0][5].piece = new Piece(0, "Bishop");
+	this->board[0][6].piece = new Piece(0, "Knight");
 	this->board[0][7].piece = new Piece(0, "Rook");
 
 	this->board[1][0].piece = new Piece(0, "Pawn");
