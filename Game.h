@@ -27,6 +27,8 @@ private:
 
 	void reset(const std::string& message, const Board& board);
 
+	void pawnPromotion(const Position& position);
+
 	// WIP
 	void displayPieceMaps();
 	void displayMoveVecs();

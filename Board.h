@@ -12,6 +12,7 @@
 #include "Utils.h"
 
 typedef std::map<Piece*, Position> PieceMap;
+typedef std::pair<Piece*, Position> PieceMapElement;
 
 class Board
 {

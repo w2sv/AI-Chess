@@ -86,7 +86,7 @@ void Board::setPieceMaps()
 			Position pos(i, j); Piece* piece = (*this)[pos];
 
 			if (piece)
-				pieceMaps[piece->getPlayer()].insert(std::pair<Piece*, Position>(piece, pos));
+				pieceMaps[piece->getPlayer()].insert(PieceMapElement(piece, pos));
 		}
 	}
 }

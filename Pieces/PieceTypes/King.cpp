@@ -60,7 +60,6 @@ void King::castle(const Position& position, Piece*& king, Board& board)
 		if (validity)
 		{
 			Position endPosition(position[0], horizontalDir(position[1], 2));
-			std::cout << "appended " << endPosition << std::endl;
 			king->add2PossibleMoves(endPosition);
 		}
 	}

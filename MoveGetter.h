@@ -15,4 +15,3 @@ class MoveGetter
 public:
 	static void getMoves(const Position& piecePosition, Board& board);
 };
-

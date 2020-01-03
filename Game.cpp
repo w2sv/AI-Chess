@@ -35,10 +35,11 @@ void Game::retrieveKing(const int& player)
 void Game::rookMovementCastling(const Draw& move)
 {
 	bool positiveDirectionKingMovement(move[1][1] > move[0][1]);
-	Position rookPosition(move[0][0], 7 * positiveDirectionKingMovement);
+	int i = move[0][0];
+	Position rookPosition(i, 7 * positiveDirectionKingMovement);
 	
 	int j = positiveDirectionKingMovement ? 5 : 3;
-	Position rookDest(move[0][0], j);
+	Position rookDest(i, j);
 
 	this->board.movePiece(Draw(rookPosition, rookDest));
 }
@@ -81,6 +82,9 @@ void Game::play()
 	if (board[move[1]]->getAbbreviation() == 'K' && abs(move[0][1] - move[1][1]) == 2)
 		rookMovementCastling(move);
 
+	if (board[move[1]]->getAbbreviation() == 'P' && move[1][0] == 0 || move[1][0] == 7)
+		pawnPromotion(move[1]);
+
 	// conduct check check
 	int opponent = Utils::otherPlayer(currentPlayer);
 	this->checkBool = Check::checkOffered(currentPlayer, kings[opponent], board);
@@ -97,12 +101,35 @@ void Game::play()
 	}
 
 	// switch player
-
 	this->currentPlayer = Utils::otherPlayer(this->currentPlayer);
 
 	window.reset(0, board);
 }
+void Game::pawnPromotion(const Position& position)
+{
+	std::cout << "What do you want to transform your pawn into?" << std::endl <<  "Enter name in uppercase: " << std::endl;
+	std::string pieceType;
+	std::cin >> pieceType;
 
+	std::string validReplacementPieces[4] = { "Knight", "Bishop", "Rook", "Queen" };
+
+	std::string* nameIt;
+	nameIt = std::find(validReplacementPieces, validReplacementPieces + 4, pieceType);
+	if (!nameIt)
+	{
+		std::cout << "Invalid piece name" << std::endl;
+		Sleep(3000);
+		return pawnPromotion(position);
+	}
+
+	int player = board[position]->getPlayer();
+	this->board.pieceMaps[player].erase(board[position]);
+	delete this->board[position];
+
+	Piece* newPiece = new Piece(player, pieceType);
+	this->board[position] = newPiece;
+	this->board.pieceMaps[player].insert(PieceMapElement(newPiece, position));
+}
 // ------------------------>
 /* WIP */
 void Game::displayPieceMaps()

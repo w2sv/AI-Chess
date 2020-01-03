@@ -15,8 +15,6 @@ typedef std::vector<Position> PositionVec;
 
 class Piece
 {
-	const static WorthMap pieceWorths;
-
 private:
 	std::string name;
 	char abbreviation;
@@ -24,6 +22,8 @@ private:
 	bool player;	
 
 public:
+	const static WorthMap pieceWorths;
+
 	int draws;
 	PositionVec* possibleMoves;
 
