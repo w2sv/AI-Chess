@@ -18,15 +18,6 @@ bool Check::checkOffered(const bool& offeringPlayer, Piece* endangeredKing, Boar
 	}
 	return false;
 }
-Piece* Check::retrieveKing(const PieceMap& piecesEndangeredPlayer)
-{
-	PieceMap::const_iterator mapIt;
-	for (mapIt = piecesEndangeredPlayer.cbegin(); mapIt != piecesEndangeredPlayer.cend(); mapIt++)
-	{
-		if (mapIt->first->getAbbreviation() == 'K')
-			return mapIt->first;
-	}
-}
 bool Check::checkMate(const bool& endangeredPlayer, Piece* endangeredKing, Board& board)
 {
 	// iterate through pieces of endangered player
@@ -50,7 +41,7 @@ bool Check::checkMate(const bool& endangeredPlayer, Piece* endangeredKing, Board
 				
 				copy.movePiece(Draw(piecePosition, *moveIt));
 				
-				Piece* endangeredKingCopy = retrieveKing(copy.pieceMaps[endangeredPlayer]);
+				Piece* endangeredKingCopy = copy.retrievePiece(endangeredPlayer, 'K');
 
 				bool persistingCheck = Check::checkOffered(Utils::otherPlayer(endangeredPlayer), endangeredKingCopy, copy);
 				if (!persistingCheck)

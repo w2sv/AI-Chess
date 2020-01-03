@@ -8,10 +8,9 @@ Game::Game(Board& board, const Window& window)
 {
 	for (int(player) = 0; player < 2; player++)
 		retrieveKing(player);
-
-	// initMoveVecs();
-	// board.printMoveVecs();
 }
+// --------------------->
+/* INITIALIZATION */
 void Game::initMoveVecs()
 {
 	PieceMap::iterator it;
@@ -32,6 +31,15 @@ void Game::retrieveKing(const int& player)
 		}
 	}
 }
+// ---------------------->
+// PLAYING
+
+void Game::reset(const std::string& message, const Board& board)
+{
+	std::cout << message << std::endl;
+	window.reset(3000, board);
+	return play();
+}
 void Game::rookMovementCastling(const Draw& move)
 {
 	bool positiveDirectionKingMovement(move[1][1] > move[0][1]);
@@ -43,71 +51,9 @@ void Game::rookMovementCastling(const Draw& move)
 
 	this->board.movePiece(Draw(rookPosition, rookDest));
 }
-// --------------->
-void Game::reset(const std::string& message, const Board& board)
-{
-	std::cout << message << std::endl;
-	window.reset(3000, board);
-	return play();
-}
-void Game::play()
-{
-	Draw move = Input::getMove(currentPlayer, board, window);
-
-	// get move piece move vec
-	MoveGetter::getMoves(move[0], board);
-	
-	// check if move valid 
-	if (!board[move[0]]->inPosVec(move[1]))
-		return reset("Invalid move", board);
-
-	// check if check resolved if previously offered
-	if (this->checkBool)
-	{
-		Board boardCopy(this->board);
-		boardCopy.movePiece(move);
-
-		bool persistingCheck = Check::checkOffered(Utils::otherPlayer(this->currentPlayer), kings[this->currentPlayer], boardCopy);
-		
-		if (persistingCheck)
-			reset("Persisting check", board);
-		else
-			this->checkBool = 0;
-	}
-
-	// execute move
-	board.movePiece(move);
-
-	// if castling initialized by king movement move rook accordingly
-	if (board[move[1]]->getAbbreviation() == 'K' && abs(move[0][1] - move[1][1]) == 2)
-		rookMovementCastling(move);
-
-	if (board[move[1]]->getAbbreviation() == 'P' && move[1][0] == 0 || move[1][0] == 7)
-		pawnPromotion(move[1]);
-
-	// conduct check check
-	int opponent = Utils::otherPlayer(currentPlayer);
-	this->checkBool = Check::checkOffered(currentPlayer, kings[opponent], board);
-	
-	// if so check if m8
-	if (this->checkBool)
-	{
-		if (Check::checkMate(opponent, kings[opponent], board))
-		{
-			std::cout << Input::playerColors[currentPlayer] << " wins!" << std::endl;
-			Sleep(10000);
-			std::exit(0);
-		}
-	}
-
-	// switch player
-	this->currentPlayer = Utils::otherPlayer(this->currentPlayer);
-
-	window.reset(0, board);
-}
 void Game::pawnPromotion(const Position& position)
 {
-	std::cout << "What do you want to transform your pawn into?" << std::endl <<  "Enter name in uppercase: " << std::endl;
+	std::cout << "What do you want to transform your pawn into?" << std::endl << "Enter name in uppercase: " << std::endl;
 	std::string pieceType;
 	std::cin >> pieceType;
 
@@ -129,6 +75,91 @@ void Game::pawnPromotion(const Position& position)
 	Piece* newPiece = new Piece(player, pieceType);
 	this->board[position] = newPiece;
 	this->board.pieceMaps[player].insert(PieceMapElement(newPiece, position));
+}
+bool Game::isValidMove(const Draw& move)
+{
+	// get move piece move vec
+	MoveGetter::getMoves(move[0], board);
+
+	// check if move valid 
+	return board[move[0]]->inPosVec(move[1]);	
+}
+int Game::ownCheck(const Draw& move)
+{
+	Board boardCopy(this->board);
+	boardCopy.movePiece(move);
+	Piece* copyKing = boardCopy.retrievePiece(this->currentPlayer, 'K');
+
+	bool ownCheck = Check::checkOffered(Utils::otherPlayer(this->currentPlayer), copyKing, boardCopy);
+
+	if (ownCheck)
+	{
+		if (this->checkBool)
+			return 1;
+		else    
+			return 2;
+	}
+	else
+		this->checkBool = 0;
+
+	return 0;
+}
+void Game::specialMove(const Draw& move)
+{
+	// rook movement in case of castling initialized by king movement
+	if (board[move[1]]->getAbbreviation() == 'K' && abs(move[0][1] - move[1][1]) == 2)
+		rookMovementCastling(move);
+
+	// pawn promotion? 
+	if (board[move[1]]->getAbbreviation() == 'P' && move[1][0] == 0 || move[1][0] == 7)
+		pawnPromotion(move[1]);
+}
+void Game::isCheckM8By(const int& opponent)
+{
+	if (Check::checkMate(opponent, kings[opponent], board))
+	{
+		std::cout << Input::playerColors[currentPlayer] << " wins!" << std::endl;
+		Sleep(10000);
+		std::exit(0);
+	}
+}
+void Game::switchPlayer()
+{
+	this->currentPlayer = Utils::otherPlayer(this->currentPlayer);
+}
+void Game::play()
+{
+	Draw move = Input::getMove(currentPlayer, board, window);
+	
+	// compute move vector, query if destination within
+	if (!isValidMove(move))
+		return reset("Invalid move", board);
+
+	// reset if present check not resolved or move putting current player into check
+	int ownCheckEval = ownCheck(move);
+	
+	if (ownCheckEval == 1)
+		return reset("Didn't break check", board);
+	
+	else if (ownCheckEval == 2)
+		return reset("You're putting yourself in check", board);
+
+	board.movePiece(move);
+
+	// castling or pawn promotion?
+	specialMove(move);
+	
+	// conduct check check
+	int opponent = Utils::otherPlayer(currentPlayer);
+	this->checkBool = Check::checkOffered(currentPlayer, kings[opponent], board);
+	
+	// if so check if m8
+	if (this->checkBool)
+		isCheckM8By(opponent);
+
+	switchPlayer();
+	
+	window.reset(0, board);
 }
 // ------------------------>
 /* WIP */

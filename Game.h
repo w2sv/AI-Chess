@@ -22,12 +22,18 @@ private:
 	Piece* kings[2];
 
 	void retrieveKing(const int& player);
-	void rookMovementCastling(const Draw& move);
 	void initMoveVecs();
+
+	void rookMovementCastling(const Draw& move);
+	void pawnPromotion(const Position& position);
 
 	void reset(const std::string& message, const Board& board);
 
-	void pawnPromotion(const Position& position);
+	bool isValidMove(const Draw& move);
+	int ownCheck(const Draw& move);
+	void specialMove(const Draw& move);
+	void isCheckM8By(const int& opponent);
+	void switchPlayer();
 
 	// WIP
 	void displayPieceMaps();

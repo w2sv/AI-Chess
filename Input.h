@@ -13,7 +13,7 @@
 class Input
 {
 private:
-	static Draw reset(const std::string& errorMessage, const bool& currentPlayer, const Board& board, Window& window);
+	static Draw reset(const std::string& errorMessage, int displayDuration, const bool& currentPlayer, const Board& board, Window& window);
 public:
 	static std::string playerColors[2];
 	static Draw getMove(const bool& currentPlayer, const Board& board, Window& window);
