@@ -1,7 +1,9 @@
 #pragma once
 #include <vector>
 #include <map>
+#include <utility>
 #include <algorithm>
+#include <iterator>
 
 #include "../Position.h"
 
@@ -9,6 +11,7 @@
 #include <iostream>
 #include <string>
 #include "../Utils.h"
+
 
 typedef std::map<std::string, int> WorthMap;
 typedef std::vector<Position> PositionVec;
@@ -21,11 +24,15 @@ private:
 	int worth;
 	bool player;	
 
+	const static std::string moverPieces[3];
+	const static std::map<std::string, int> maxPossibleMoves;
 public:
 	const static WorthMap pieceWorths;
 
+	bool isMover;
 	int draws;
 	PositionVec* possibleMoves;
+	PositionVec* blockedPieces;
 
 	Piece(const bool& player, const std::string& name);
 	Piece(const Piece& original);
@@ -41,6 +48,7 @@ public:
 
 	// CONVENIENCE FUNCTION
 	void add2PossibleMoves(const Position& position);
+	void add2BlockedPieces(const Position& blockedPiecePosition);
 
 	~Piece();
 

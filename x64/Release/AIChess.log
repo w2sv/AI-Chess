@@ -1,0 +1,32 @@
+﻿  Check.cpp
+c:\users\user\source\repos\aichess\aichess\check.cpp(54): fatal error C1010: unexpected end of file while looking for precompiled header. Did you forget to add '#include "pch.h"' to your source?
+  Draw.cpp
+c:\users\user\source\repos\aichess\aichess\draw.cpp(21): fatal error C1010: unexpected end of file while looking for precompiled header. Did you forget to add '#include "pch.h"' to your source?
+  Game.cpp
+c:\users\user\source\repos\aichess\aichess\game.cpp(190): fatal error C1010: unexpected end of file while looking for precompiled header. Did you forget to add '#include "pch.h"' to your source?
+  Input.cpp
+c:\users\user\source\repos\aichess\aichess\input.cpp(69): fatal error C1010: unexpected end of file while looking for precompiled header. Did you forget to add '#include "pch.h"' to your source?
+  main.cpp
+c:\users\user\source\repos\aichess\aichess\main.cpp(24): fatal error C1010: unexpected end of file while looking for precompiled header. Did you forget to add '#include "pch.h"' to your source?
+  Board.cpp
+c:\users\user\source\repos\aichess\aichess\board.cpp(199): fatal error C1010: unexpected end of file while looking for precompiled header. Did you forget to add '#include "pch.h"' to your source?
+  MoveGetter.cpp
+c:\users\user\source\repos\aichess\aichess\movegetter.cpp(54): fatal error C1010: unexpected end of file while looking for precompiled header. Did you forget to add '#include "pch.h"' to your source?
+  MoverTypes.cpp
+c:\users\user\source\repos\aichess\aichess\pieces\movertypes.cpp(47): fatal error C1010: unexpected end of file while looking for precompiled header. Did you forget to add '#include "pch.h"' to your source?
+  Piece.cpp
+c:\users\user\source\repos\aichess\aichess\pieces\piece.cpp(62): fatal error C1010: unexpected end of file while looking for precompiled header. Did you forget to add '#include "pch.h"' to your source?
+  King.cpp
+c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\king.cpp(67): fatal error C1010: unexpected end of file while looking for precompiled header. Did you forget to add '#include "pch.h"' to your source?
+  Knight.cpp
+c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\knight.cpp(25): fatal error C1010: unexpected end of file while looking for precompiled header. Did you forget to add '#include "pch.h"' to your source?
+  Pawn.cpp
+c:\users\user\source\repos\aichess\aichess\pieces\piecetypes\pawn.cpp(49): fatal error C1010: unexpected end of file while looking for precompiled header. Did you forget to add '#include "pch.h"' to your source?
+  Position.cpp
+c:\users\user\source\repos\aichess\aichess\position.cpp(37): fatal error C1010: unexpected end of file while looking for precompiled header. Did you forget to add '#include "pch.h"' to your source?
+  Square.cpp
+c:\users\user\source\repos\aichess\aichess\square.cpp(11): fatal error C1010: unexpected end of file while looking for precompiled header. Did you forget to add '#include "pch.h"' to your source?
+  Utils.cpp
+c:\users\user\source\repos\aichess\aichess\utils.cpp(39): fatal error C1010: unexpected end of file while looking for precompiled header. Did you forget to add '#include "pch.h"' to your source?
+  Window.cpp
+c:\users\user\source\repos\aichess\aichess\window.cpp(152): fatal error C1010: unexpected end of file while looking for precompiled header. Did you forget to add '#include "pch.h"' to your source?

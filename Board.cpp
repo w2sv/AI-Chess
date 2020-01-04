@@ -34,10 +34,8 @@ Board::Board(const Board& original)
 				(*this)[currentPosition] = nullptr;
 		}
 	}
-
 	setPieceMaps();
 }
-
 void Board::setBoard()
 {	
 	this->board[0][0].piece = new Piece(0, "Rook");
@@ -76,7 +74,6 @@ void Board::setBoard()
 	this->board[6][6].piece = new Piece(1, "Pawn");
 	this->board[6][7].piece = new Piece(1, "Pawn");
 }
-
 void Board::setPieceMaps()
 {
 	for (int(i) = 0; i < 8; i++)
@@ -123,14 +120,14 @@ void Board::movePiece(const Draw& draw)
 	// update moving piece position in piece map
 	Piece* piece = (*this)[draw[0]];
 	int player = piece->getPlayer();
-	this->pieceMaps[player][piece] = draw[1]; // access violation
+	this->pieceMaps[player][piece] = draw[1]; 
 
 	// remove piece located at target position if one present
 	Piece* enemyPiece = (*this)[draw[1]];
 	if (enemyPiece != nullptr)
 	{
 		this->pieceMaps[Utils::otherPlayer(player)].erase(enemyPiece);
-		delete enemyPiece;
+		delete enemyPiece; enemyPiece = nullptr;
 	}
 
 	(*this)[draw[1]] = piece;
@@ -193,6 +190,22 @@ void Board::printMoveVecs() const
 					std::cout << *positionIt << ", ";
 				std::cout << std::endl;
 			}
+		}
+	}
+}
+void Board::printBlockingPieces(const int& player) const
+{
+	std::cout << "blocked movers: " << std::endl;
+
+	PieceMap::const_iterator it;
+	for (it = pieceMaps[player].cbegin(); it != pieceMaps[player].cend(); it++)
+	{
+		if (it->first->blockedPieces->size())
+		{
+			std::cout << it->first->getName() << " " << it->second << ": " << std::endl;
+			for (const auto& el : *it->first->blockedPieces)
+				std::cout << el << ", ";
+			std::cout << std::endl;
 		}
 	}
 }

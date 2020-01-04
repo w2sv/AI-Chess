@@ -34,3 +34,9 @@ bool Position::operator==(const Position& object) const
 {
 	return this->i == object.i && this->j == object.j;
 }
+Position& operator-(const Position& a, const Position& b)
+{
+	int i = a[0] - b[0]; int j = a[1] - b[1];
+	Position difference(i, j);
+	return difference;
+}

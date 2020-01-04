@@ -104,7 +104,7 @@ void Window::displaySquare(const Position& position, const Board& board)
 }
 void Window::display(const Board& board)
 {
-	// vertical padding, string multiplication constructor not working for < 10
+	// vertical padding, string multiplication constructor not working for n < 10
 	for (int(i) = 0; i < 5; i++)
 		std::cout << std::endl;
 

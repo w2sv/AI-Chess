@@ -22,6 +22,7 @@ private:
 	Piece* kings[2];
 
 	void retrieveKing(const int& player);
+	void initBlockingPieces();
 	void initMoveVecs();
 
 	void rookMovementCastling(const Draw& move);
@@ -33,6 +34,10 @@ private:
 	int ownCheck(const Draw& move);
 	void specialMove(const Draw& move);
 	void isCheckM8By(const int& opponent);
+	void isDraw();
+
+	void updateBlockedPieces(const Draw& move);
+
 	void switchPlayer();
 
 	// WIP

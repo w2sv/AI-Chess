@@ -8,9 +8,23 @@ Game::Game(Board& board, const Window& window)
 {
 	for (int(player) = 0; player < 2; player++)
 		retrieveKing(player);
+
+	initBlockingPieces();
 }
 // --------------------->
 /* INITIALIZATION */
+void Game::initBlockingPieces()
+{
+	PieceMap::iterator it;
+	for (int(player) = 0; player < 2; player++)
+	{
+		for (it = this->board.pieceMaps[player].begin(); it != this->board.pieceMaps[player].end(); it++)
+		{
+			if(it->first->isMover)
+				MoveGetter::getMoves(it->second, board);
+		}	
+	}
+}
 void Game::initMoveVecs()
 {
 	PieceMap::iterator it;
@@ -123,6 +137,59 @@ void Game::isCheckM8By(const int& opponent)
 		std::exit(0);
 	}
 }
+void Game::isDraw()
+{
+	const std::string drawPieces[2] = { "Bishop", "Knight" };
+	if (board.pieceMaps[0].size() <= 2 && board.pieceMaps[1].size() <= 2)
+	{
+		PieceMap::const_iterator it;
+		for (int(i) = 0; i < 2; i++)
+		{
+			bool drawPiece(false);
+			PieceMap* pieceMap = &board.pieceMaps[i];
+			for (it = pieceMap->cbegin(); it != pieceMap->cend(); it++)
+			{
+				if (std::find(drawPieces, drawPieces, it->first->getName()) != nullptr)
+				{
+					drawPiece = 1; break;
+				}
+			}
+			if (pieceMap->size() > 1 && !drawPiece)
+				return;
+		}
+		std::cout << "Draw" << std::endl;
+		std::exit(0);
+	}
+}
+void Game::updateBlockedPieces(const Draw& move)
+{
+	Piece* movedPiece = board[move[1]];
+	
+	PositionVec blockedPieces(*movedPiece->blockedPieces);
+
+	// delete existent blocked piece vector
+	if (movedPiece->blockedPieces->size())
+	{		
+		delete movedPiece->blockedPieces; movedPiece->blockedPieces = nullptr;
+		movedPiece->blockedPieces = new PositionVec;
+
+		PositionVec::iterator it;
+		for(it = blockedPieces.begin(); it != blockedPieces.end(); it++)
+			MoveGetter::getMoves(*it, board);
+	}
+
+	int player = movedPiece->getPlayer();
+	PieceMap::iterator it;
+	for (it = board.pieceMaps[player].begin(); it != board.pieceMaps[player].end(); it++)
+	{
+		if (it->first->isMover && !(it->second == move[1]) && std::find(blockedPieces.begin(), blockedPieces.end(), it->second) == blockedPieces.end())
+		{
+			PositionVec* possibleMoves = it->first->possibleMoves;
+			if (std::find(possibleMoves->begin(), possibleMoves->end(), move[1]) != possibleMoves->end())
+				movedPiece->add2BlockedPieces(it->second);
+		}
+	}
+}
 void Game::switchPlayer()
 {
 	this->currentPlayer = Utils::otherPlayer(this->currentPlayer);
@@ -148,6 +215,8 @@ void Game::play()
 
 	// castling or pawn promotion?
 	specialMove(move);
+
+	updateBlockedPieces(move);
 	
 	// conduct check check
 	int opponent = Utils::otherPlayer(currentPlayer);

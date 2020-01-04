@@ -3,7 +3,7 @@
 #include <utility>
 #include <assert.h>
 #include <map>
-#include <stdexcept>
+#include <Windows.h>
 
 #include "Square.h"
 #include "Pieces/Piece.h"
@@ -47,4 +47,5 @@ public:
 
 	// WIP
 	void printMoveVecs() const;
+	void printBlockingPieces(const int& player) const;
 };

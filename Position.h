@@ -18,5 +18,6 @@ public:
 	int operator[](const int& index) const;
 	bool operator==(const Position& object) const; // only due to unfathomable bug
 	friend std::ostream& operator<<(std::ostream& out, const Position& position);
+	friend Position& operator-(const Position& a, const Position& b);
 };
 
