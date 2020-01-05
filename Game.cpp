@@ -161,11 +161,9 @@ void Game::isDraw()
 		std::exit(0);
 	}
 }
-void Game::updateBlockedPieces(const Draw& move)
+void Game::updateBlockedPieces(const Draw& move, const PositionVec& previouslyBlockedPieces)
 {
 	Piece* movedPiece = board[move[1]];
-	
-	PositionVec blockedPieces(*movedPiece->blockedPieces);
 
 	// delete existent blocked piece vector
 	if (movedPiece->blockedPieces->size())
@@ -173,8 +171,8 @@ void Game::updateBlockedPieces(const Draw& move)
 		delete movedPiece->blockedPieces; movedPiece->blockedPieces = nullptr;
 		movedPiece->blockedPieces = new PositionVec;
 
-		PositionVec::iterator it;
-		for(it = blockedPieces.begin(); it != blockedPieces.end(); it++)
+		PositionVec::const_iterator it;
+		for(it = previouslyBlockedPieces.cbegin(); it != previouslyBlockedPieces.cend(); it++)
 			MoveGetter::getMoves(*it, board);
 	}
 
@@ -182,7 +180,7 @@ void Game::updateBlockedPieces(const Draw& move)
 	PieceMap::iterator it;
 	for (it = board.pieceMaps[player].begin(); it != board.pieceMaps[player].end(); it++)
 	{
-		if (it->first->isMover && !(it->second == move[1]) && std::find(blockedPieces.begin(), blockedPieces.end(), it->second) == blockedPieces.end())
+		if (it->first->isMover && !(it->second == move[1]) && std::find(previouslyBlockedPieces.begin(), previouslyBlockedPieces.end(), it->second) == previouslyBlockedPieces.end())
 		{
 			PositionVec* possibleMoves = it->first->possibleMoves;
 			if (std::find(possibleMoves->begin(), possibleMoves->end(), move[1]) != possibleMoves->end())
@@ -196,6 +194,7 @@ void Game::switchPlayer()
 }
 void Game::play()
 {
+	std::cout << "check bool: " << this->checkBool << std::endl;
 	Draw move = Input::getMove(currentPlayer, board, window);
 	
 	// compute move vector, query if destination within
@@ -216,13 +215,17 @@ void Game::play()
 	// castling or pawn promotion?
 	specialMove(move);
 
-	updateBlockedPieces(move);
+	PositionVec previouslyBlockedPieces(*board[move[1]]->blockedPieces);
+	updateBlockedPieces(move, previouslyBlockedPieces);
 	
 	// conduct check check
 	int opponent = Utils::otherPlayer(currentPlayer);
-	this->checkBool = Check::checkOffered(currentPlayer, kings[opponent], board);
+	// this->checkBool = Check::checkOffered(currentPlayer, kings[opponent], board);
 	
-	// if so check if m8
+	Position endangeredKingPosition(board.pieceMaps[opponent][kings[opponent]]);
+	this->checkBool = Check::checkOfferedSpecific(endangeredKingPosition, move[1], previouslyBlockedPieces, board);
+
+	// if so, check if m8
 	if (this->checkBool)
 		isCheckM8By(opponent);
 

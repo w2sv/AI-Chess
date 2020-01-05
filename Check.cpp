@@ -18,6 +18,20 @@ bool Check::checkOffered(const bool& offeringPlayer, Piece* endangeredKing, Boar
 	}
 	return false;
 }
+bool Check::checkOfferedSpecific(const Position& endangeredKingPos, const Position& newPos, PositionVec& endangeringPieces, Board& board)
+{
+	MoveGetter::getMoves(newPos, board);
+
+	endangeringPieces.push_back(newPos);
+	PositionVec::iterator it;
+	for (it = endangeringPieces.begin(); it != endangeringPieces.end(); it++)
+	{
+		PositionVec* possibleMoves = board[*it]->possibleMoves;
+		if (std::find(possibleMoves->begin(), possibleMoves->end(), endangeredKingPos) != possibleMoves->end())
+			return true;
+	}
+	return false;
+}
 bool Check::checkMate(const bool& endangeredPlayer, Piece* endangeredKing, Board& board)
 {
 	// iterate through pieces of endangered player

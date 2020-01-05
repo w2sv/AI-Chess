@@ -1,4 +1,6 @@
 #pragma once
+#include <iostream>
+#include <chrono>
 #include <math.h>
 #include <Windows.h> // !
 
@@ -36,7 +38,7 @@ private:
 	void isCheckM8By(const int& opponent);
 	void isDraw();
 
-	void updateBlockedPieces(const Draw& move);
+	void updateBlockedPieces(const Draw& move, const PositionVec& previouslyBlockedPieces);
 
 	void switchPlayer();
 
