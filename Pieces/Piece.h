@@ -6,15 +6,17 @@
 #include <iterator>
 
 #include "../Position.h"
+#include "../Types.h"
 
 // to be removed after removal of printMoveVec:
 #include <iostream>
 #include <string>
 #include "../Utils.h"
 
+// WIP
+#include <Windows.h>
 
 typedef std::map<std::string, int> WorthMap;
-typedef std::vector<Position> PositionVec;
 
 class Piece
 {
@@ -24,18 +26,26 @@ private:
 	int worth;
 	bool player;	
 
-	const static std::string moverPieces[3];
+	const static WorthMap pieceWorths;
 	const static std::map<std::string, int> maxPossibleMoves;
 public:
-	const static WorthMap pieceWorths;
+	const static std::string moverPieces[3];
 
 	bool isMover;
 	int draws;
 	PositionVec* possibleMoves;
-	PositionVec* blockedPieces;
-
+	
+	PositionVec* ownBlockedMovers;
+	PositionVec* opponentBlockedMovers;
+/*  ----------------------------------*/
+public:
 	Piece(const bool& player, const std::string& name);
 	Piece(const Piece& original);
+
+	~Piece();
+
+	void resetOwnBlockedMovers();
+	void resetOpponentBlockedMovers();
 
 	// GETTERS
 	char getAbbreviation() const;
@@ -48,11 +58,11 @@ public:
 
 	// CONVENIENCE FUNCTION
 	void add2PossibleMoves(const Position& position);
-	void add2BlockedPieces(const Position& blockedPiecePosition);
-
-	~Piece();
+	void add2OwnBlockedMovers(const Position& blockedPiecePosition);
+	void add2OpponentBlockedMovers(const Position& blockedPiecePosition);
 
 	// WIP
 	void printMoveVec() const;
+	void printBlockedPiecesVec(bool own) const;
 };
 

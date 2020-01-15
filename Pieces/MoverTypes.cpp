@@ -15,7 +15,7 @@ void Mover::probe(const Position& piecePosition, Board& board)
 			iterate(probingPosition, cycle);
 			Piece* targetPiece = board[probingPosition];
 
-			// break cycle loop if out of bord bounds or own piece at target position
+			// break cycle loop if out of bord bounds
 			if (!board.on(probingPosition))
 				break;
 
@@ -24,12 +24,15 @@ void Mover::probe(const Position& piecePosition, Board& board)
 				// break if own piece at target position
 				if (!board.isOpponent(piece, targetPiece))
 				{
-					board[probingPosition]->add2BlockedPieces(piecePosition);
+					board[probingPosition]->add2OwnBlockedMovers(piecePosition);
 					break;
 				}
 				// prevent additional iteration if facing opponent at target
 				else
+				{
+					board[probingPosition]->add2OpponentBlockedMovers(piecePosition);
 					i = 7;
+				}
 			}
 			piece->add2PossibleMoves(probingPosition);
 		}

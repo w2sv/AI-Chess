@@ -49,7 +49,7 @@ void King::castle(const Position& position, Piece*& king, Board& board)
 			}
 
 			Board copy(board);
-			copy.movePiece(Draw(position, king2Rook));
+			copy.executeMove(Draw(position, king2Rook));
 
 			Piece* kingCopy = board.retrievePiece(player, 'K');
 			if (Check::checkOffered(otherPlayer(player), kingCopy, copy))

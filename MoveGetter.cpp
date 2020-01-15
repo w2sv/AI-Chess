@@ -3,6 +3,11 @@
 void MoveGetter::getMoves(const Position& piecePosition, Board& board)
 {
 	Piece* piece = board[piecePosition];
+	if (!piece)
+	{
+		Window window;
+		window.display(board);
+	}
 	assert(piece != nullptr);
 	
 	if (piece->possibleMoves->size())

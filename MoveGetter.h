@@ -10,6 +10,8 @@
 #include "Board.h"
 #include "Position.h"
 
+#include "Window.h" // !
+
 class MoveGetter
 {
 public:

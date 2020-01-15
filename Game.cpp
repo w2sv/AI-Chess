@@ -2,7 +2,6 @@
 
 Game::Game(Board& board, const Window& window)
 	: currentPlayer(0), 
-	  checkBool(0),
 	  board(board),
 	  window(window)
 {
@@ -63,7 +62,7 @@ void Game::rookMovementCastling(const Draw& move)
 	int j = positiveDirectionKingMovement ? 5 : 3;
 	Position rookDest(i, j);
 
-	this->board.movePiece(Draw(rookPosition, rookDest));
+	this->board.executeMove(Draw(rookPosition, rookDest));
 }
 void Game::pawnPromotion(const Position& position)
 {
@@ -98,44 +97,21 @@ bool Game::isValidMove(const Draw& move)
 	// check if move valid 
 	return board[move[0]]->inPosVec(move[1]);	
 }
-int Game::ownCheck(const Draw& move)
-{
-	Board boardCopy(this->board);
-	boardCopy.movePiece(move);
-	Piece* copyKing = boardCopy.retrievePiece(this->currentPlayer, 'K');
-
-	bool ownCheck = Check::checkOffered(Utils::otherPlayer(this->currentPlayer), copyKing, boardCopy);
-
-	if (ownCheck)
-	{
-		if (this->checkBool)
-			return 1;
-		else    
-			return 2;
-	}
-	else
-		this->checkBool = 0;
-
-	return 0;
-}
 void Game::specialMove(const Draw& move)
 {
 	// rook movement in case of castling initialized by king movement
-	if (board[move[1]]->getAbbreviation() == 'K' && abs(move[0][1] - move[1][1]) == 2)
+	if (board[move[1]]->getName() == "King" && abs(move[0][1] - move[1][1]) == 2)
 		rookMovementCastling(move);
 
 	// pawn promotion? 
-	if (board[move[1]]->getAbbreviation() == 'P' && move[1][0] == 0 || move[1][0] == 7)
+	if (board[move[1]]->getName() == "Pawn" && (move[1][0] == 0 || move[1][0] == 7))
 		pawnPromotion(move[1]);
 }
-void Game::isCheckM8By(const int& opponent)
+void Game::exitScreen()
 {
-	if (Check::checkMate(opponent, kings[opponent], board))
-	{
-		std::cout << Input::playerColors[currentPlayer] << " wins!" << std::endl;
-		Sleep(10000);
-		std::exit(0);
-	}
+	std::cout << Input::playerColors[this->currentPlayer] << " wins!" << std::endl;
+	Sleep(10000);
+	std::exit(0);
 }
 void Game::isDraw()
 {
@@ -161,30 +137,44 @@ void Game::isDraw()
 		std::exit(0);
 	}
 }
-void Game::updateBlockedPieces(const Draw& move, const PositionVec& previouslyBlockedPieces)
+void Game::updateBlockedMovers(const Position& piecePosition, bool ownOnes)
 {
-	Piece* movedPiece = board[move[1]];
+	Piece* movedPiece = board[piecePosition];
 
-	// delete existent blocked piece vector
-	if (movedPiece->blockedPieces->size())
-	{		
-		delete movedPiece->blockedPieces; movedPiece->blockedPieces = nullptr;
-		movedPiece->blockedPieces = new PositionVec;
+	PositionVec* previouslyBlockedMovers;
 
+	previouslyBlockedMovers = ownOnes == 1 ? movedPiece->ownBlockedMovers : movedPiece->opponentBlockedMovers;
+	PositionVec copy(*previouslyBlockedMovers);
+
+	if (previouslyBlockedMovers->size())
+	{
+		// delete existent blocked piece vector
+		delete previouslyBlockedMovers;
+		previouslyBlockedMovers = nullptr;
+		previouslyBlockedMovers = new PositionVec;
+
+		// compute new move vectors of previously blocked pieces, 
+		// automatically appends pieces to blockedPiece vec of moved piece if appropriate
 		PositionVec::const_iterator it;
-		for(it = previouslyBlockedPieces.cbegin(); it != previouslyBlockedPieces.cend(); it++)
+		for(it = copy.cbegin(); it != copy.cend(); it++)
 			MoveGetter::getMoves(*it, board);
 	}
 
+	// query pieces getting blocked by moved piece at its new position, 
+	// assumes that corresponding move vecs up to current move up to date 
 	int player = movedPiece->getPlayer();
+	int queryPieces = ownOnes == 1 ? player : Utils::otherPlayer(player);
+
 	PieceMap::iterator it;
-	for (it = board.pieceMaps[player].begin(); it != board.pieceMaps[player].end(); it++)
+	
+	for (it = board.pieceMaps[queryPieces].begin(); it != board.pieceMaps[queryPieces].end(); it++)
 	{
-		if (it->first->isMover && !(it->second == move[1]) && std::find(previouslyBlockedPieces.begin(), previouslyBlockedPieces.end(), it->second) == previouslyBlockedPieces.end())
+		// test for pieces which are movers, != currently moved piece, not in previouslyBlockedPieces vec since those already queried
+		if (it->first->isMover && !(it->second == piecePosition) && std::find(copy.begin(), copy.end(), it->second) == copy.end())
 		{
 			PositionVec* possibleMoves = it->first->possibleMoves;
-			if (std::find(possibleMoves->begin(), possibleMoves->end(), move[1]) != possibleMoves->end())
-				movedPiece->add2BlockedPieces(it->second);
+			if (std::find(possibleMoves->begin(), possibleMoves->end(), piecePosition) != possibleMoves->end())
+				movedPiece->add2OwnBlockedMovers(it->second);
 		}
 	}
 }
@@ -194,40 +184,64 @@ void Game::switchPlayer()
 }
 void Game::play()
 {
-	std::cout << "check bool: " << this->checkBool << std::endl;
 	Draw move = Input::getMove(currentPlayer, board, window);
 	
 	// compute move vector, query if destination within
 	if (!isValidMove(move))
 		return reset("Invalid move", board);
-
-	// reset if present check not resolved or move putting current player into check
-	int ownCheckEval = ownCheck(move);
 	
-	if (ownCheckEval == 1)
-		return reset("Didn't break check", board);
-	
-	else if (ownCheckEval == 2)
-		return reset("You're putting yourself in check", board);
+	if (checkResolutionMoves && checkResolutionMoves->size())
+	{	
+		// query if existent check successfully resolved
+		bool isCheckResolution = std::find(this->checkResolutionMoves->begin(), this->checkResolutionMoves->end(), move) != this->checkResolutionMoves->end();
+		
+		if (!isCheckResolution)
+			return reset("You didn't resolve existent check", board);
 
-	board.movePiece(move);
+		else
+		{
+			delete this->checkResolutionMoves;
+			this->checkResolutionMoves = nullptr;
+		}
+	}
+	else
+	{
+		// check if move introduces own check
+		Position ownKingPos(board.pieceMaps[currentPlayer][kings[currentPlayer]]);
+		
+		if (Check::introducesOwnCheck(ownKingPos, move, board))
+			return reset("You're putting yourself into check", board);
+	}
+	
+	board.executeMove(move);
+
+	updateBlockedMovers(move[1], 0);
 
 	// castling or pawn promotion?
 	specialMove(move);
 
-	PositionVec previouslyBlockedPieces(*board[move[1]]->blockedPieces);
-	updateBlockedPieces(move, previouslyBlockedPieces);
+	// store formerly blocked own pieces for move specific check inquery
+	PositionVec prevBlockedOwnMovers(*board[move[1]]->ownBlockedMovers);
+	
+	updateBlockedMovers(move[1], 1);
 	
 	// conduct check check
 	int opponent = Utils::otherPlayer(currentPlayer);
-	// this->checkBool = Check::checkOffered(currentPlayer, kings[opponent], board);
 	
-	Position endangeredKingPosition(board.pieceMaps[opponent][kings[opponent]]);
-	this->checkBool = Check::checkOfferedSpecific(endangeredKingPosition, move[1], previouslyBlockedPieces, board);
+	Position opponentKingPos(board.pieceMaps[opponent][kings[opponent]]);
+	Piece* checkOfferingPiece = Check::checkOfferedSpecific(opponentKingPos, move[1], prevBlockedOwnMovers, board);
 
-	// if so, check if m8
-	if (this->checkBool)
-		isCheckM8By(opponent);
+	if (checkOfferingPiece)
+	{
+		Position checkOfferingPiecePos(board.pieceMaps[currentPlayer][checkOfferingPiece]);
+
+		DrawVector checkResolutions = Check::checkResolutions(opponentKingPos, checkOfferingPiecePos, board);
+		this->checkResolutionMoves = new DrawVector(checkResolutions);
+
+		if (!checkResolutions.size())
+			exitScreen();
+
+	}
 
 	switchPlayer();
 	

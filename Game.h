@@ -13,16 +13,18 @@
 #include "Check.h"
 #include "Utils.h"
 
+
 class Game
 {
 private:
 	Board board;
 	Window window;
 	bool currentPlayer;
-	bool checkBool;
 
 	Piece* kings[2];
-
+	DrawVector* checkResolutionMoves;
+/*  ---------------*/
+private:
 	void retrieveKing(const int& player);
 	void initBlockingPieces();
 	void initMoveVecs();
@@ -33,12 +35,11 @@ private:
 	void reset(const std::string& message, const Board& board);
 
 	bool isValidMove(const Draw& move);
-	int ownCheck(const Draw& move);
-	void specialMove(const Draw& move);
-	void isCheckM8By(const int& opponent);
+	void specialMove(const Draw& move); 
+	void exitScreen();
 	void isDraw();
 
-	void updateBlockedPieces(const Draw& move, const PositionVec& previouslyBlockedPieces);
+	void updateBlockedMovers(const Position& piecePosition, bool ownOnes);
 
 	void switchPlayer();
 
