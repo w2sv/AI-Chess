@@ -10,13 +10,40 @@ Piece::Piece(const bool& player, const std::string& name)
 	  worth(Piece::pieceWorths.at(name)), 
 	  abbreviation(name != "Knight" ? name[0] : (name[1]-32)), 
 	  draws(0), 
-	  possibleMoves(new PositionVec),
-	  ownBlockedMovers(new PositionVec),
-	  opponentBlockedMovers(new PositionVec)
+	  possibleMoves(new PositionVec)
 {
+	for (bool(blocking) = 0; blocking < 2; blocking++)
+		initPosVecMat(blocking);
+
 	// this->possibleMoves->reserve(maxPossibleMoves.at(this->name));
 	// this->blockedPieces->reserve(4); // both rooks, queen + 1 bishop at max
 	this->isMover = std::find(std::begin(moverPieces), std::end(moverPieces), this->name) != std::end(moverPieces);
+}
+void Piece::initPosVecMat(bool blocking)
+{
+	PositionVec** initMat = blocking ? this->blocking : this->blockedBy;
+
+	if (!blocking && !this->isMover)
+		return;
+
+	initMat = new PositionVec*;
+
+	for (bool(i) = 0; i < 2; i++)
+		*(initMat + i) = new PositionVec;
+}
+void Piece::copyPosVecMat(bool blocking)
+{
+	PositionVec** initMat = blocking ? this->blocking : this->blockedBy;
+
+	if (!blocking && !this->isMover)
+		return;
+
+	initMat = new PositionVec*;
+	for (bool(i) = 0; i < 2; i++)
+	{
+		*(initMat + i) = new PositionVec();
+
+	}
 }
 Piece::Piece(const Piece& original)
 	: name(original.name), 
@@ -26,9 +53,8 @@ Piece::Piece(const Piece& original)
 	  draws(original.draws), 
 	  isMover(original.isMover),
 	  possibleMoves(new PositionVec(*original.possibleMoves)),
-	  ownBlockedMovers(new PositionVec(*original.ownBlockedMovers)),
-	  opponentBlockedMovers(new PositionVec(*original.opponentBlockedMovers))
 {
+
 	this->possibleMoves->reserve(maxPossibleMoves.at(this->name));
 }
 Piece::~Piece()

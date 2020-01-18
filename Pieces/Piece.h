@@ -35,9 +35,12 @@ public:
 	int draws;
 	PositionVec* possibleMoves;
 	
-	PositionVec* ownBlockedMovers;
-	PositionVec* opponentBlockedMovers;
+	PositionVec** blocking; // contains solely movers
+	PositionVec** blockedBy; // solely used by movers, to be potentially refactored to seperate mover subclass
 /*  ----------------------------------*/
+private:
+	void initPosVecMat(bool blocking);
+	void copyPosVecMat(bool blocking);
 public:
 	Piece(const bool& player, const std::string& name);
 	Piece(const Piece& original);
