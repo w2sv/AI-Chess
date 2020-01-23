@@ -12,38 +12,20 @@ Piece::Piece(const bool& player, const std::string& name)
 	  draws(0), 
 	  possibleMoves(new PositionVec)
 {
-	for (bool(blocking) = 0; blocking < 2; blocking++)
+	for (int(blocking) = 0; blocking < 2; blocking++)
 		initPosVecMat(blocking);
 
-	// this->possibleMoves->reserve(maxPossibleMoves.at(this->name));
-	// this->blockedPieces->reserve(4); // both rooks, queen + 1 bishop at max
+	this->possibleMoves->reserve(maxPossibleMoves.at(this->name));
 	this->isMover = std::find(std::begin(moverPieces), std::end(moverPieces), this->name) != std::end(moverPieces);
 }
 void Piece::initPosVecMat(bool blocking)
 {
-	PositionVec** initMat = blocking ? this->blocking : this->blockedBy;
-
-	if (!blocking && !this->isMover)
-		return;
+	PositionVec** initMat = blocking ? this->blocked : this->blockedBy;
 
 	initMat = new PositionVec*;
 
-	for (bool(i) = 0; i < 2; i++)
+	for (int(i) = 0; i < 2; i++)
 		*(initMat + i) = new PositionVec;
-}
-void Piece::copyPosVecMat(bool blocking)
-{
-	PositionVec** initMat = blocking ? this->blocking : this->blockedBy;
-
-	if (!blocking && !this->isMover)
-		return;
-
-	initMat = new PositionVec*;
-	for (bool(i) = 0; i < 2; i++)
-	{
-		*(initMat + i) = new PositionVec();
-
-	}
 }
 Piece::Piece(const Piece& original)
 	: name(original.name), 
@@ -52,51 +34,73 @@ Piece::Piece(const Piece& original)
 	  player(original.player),
 	  draws(original.draws), 
 	  isMover(original.isMover),
-	  possibleMoves(new PositionVec(*original.possibleMoves)),
+	  possibleMoves(new PositionVec(*original.possibleMoves))
 {
+	for (bool(blocking) = 0; blocking < 2; blocking++)
+		copyPosVecMat(blocking, original);
 
 	this->possibleMoves->reserve(maxPossibleMoves.at(this->name));
 }
+void Piece::copyPosVecMat(bool blocked, const Piece& original)
+{
+	if (!blocked && !this->isMover)
+		return;
+
+	PositionVec** initMat = blocked ? this->blocked : this->blockedBy;
+	PositionVec** copyMat = blocked ? original.blocked : original.blockedBy;
+
+	initMat = new PositionVec*;
+	for (int(i) = 0; i < 2; i++)
+	{
+		PositionVec* copyVec = copyMat[i];
+		*(initMat + i) = new PositionVec(*copyVec);
+	}
+}
+void Piece::deletePositionMat(bool blocking)
+{
+	if (!blocking && !this->isMover)
+		return;
+
+	PositionVec** delMat = blocking ? this->blocked : this->blockedBy;
+
+	for (int(i) = 0; i < 2; i++)
+		delete *(delMat + i);
+	
+	delete[] delMat;
+}
 Piece::~Piece()
 {
-	delete ownBlockedMovers; ownBlockedMovers = nullptr;
-	delete opponentBlockedMovers; opponentBlockedMovers = nullptr;
+	for (int(i) = 0; i < 2; i++)
+		deletePositionMat(i);
 
 	delete possibleMoves; possibleMoves = nullptr;
 }
 // CONVENIENCE FUNCTION
-void Piece::add2PossibleMoves(const Position& dest)
+void Piece::append2PossibleMoves(const Position& dest)
 {
 	this->possibleMoves->push_back(dest);
 }
-void Piece::add2OwnBlockedMovers(const Position& blockedPiecePosition)
+void Piece::append2Blocked(bool own, const Position& position)
 {
-	if (std::find(ownBlockedMovers->begin(), ownBlockedMovers->end(), blockedPiecePosition) == ownBlockedMovers->end()) // !
-		this->ownBlockedMovers->push_back(blockedPiecePosition);
+	this->blocked[own]->push_back(position);
 }
-void Piece::add2OpponentBlockedMovers(const Position& blockedPiecePosition)
+void Piece::append2BlockedBy(bool own, const Position& position)
 {
-	if (std::find(opponentBlockedMovers->begin(), opponentBlockedMovers->end(), blockedPiecePosition) == opponentBlockedMovers->end()) // !
-		this->opponentBlockedMovers->push_back(blockedPiecePosition);
+	this->blockedBy[own]->push_back(position);
 }
-// VECTOR RESETTING
-void Piece::resetOwnBlockedMovers()
+void Piece::removeFromBlockingVec(bool blocked, bool own, const Position& position)
 {
-	if (this->ownBlockedMovers && this->ownBlockedMovers->size())
-	{
-		delete this->ownBlockedMovers;
-		this->ownBlockedMovers = nullptr;
-		this->ownBlockedMovers = new PositionVec;
-	}
+	PositionVec** removeMat = blocked ? this->blocked : this->blockedBy;
+	PositionVec* removeVec = this->blocked[own];
+	removeVec->erase(std::remove(removeVec->begin(), removeVec->end(), position), removeVec->end());
 }
-void Piece::resetOpponentBlockedMovers()
+void Piece::resetBlockingVec(bool blocked, bool own)
 {
-	if (this->opponentBlockedMovers && this->opponentBlockedMovers->size())
-	{
-		delete this->opponentBlockedMovers;
-		this->opponentBlockedMovers = nullptr;
-		this->opponentBlockedMovers = new PositionVec;
-	}
+	PositionVec** resetMat = blocked ? this->blocked : this->blockedBy;
+	PositionVec* resetVec = resetMat[own];
+
+	delete resetVec;
+	resetVec = new PositionVec;
 }
 // GETTERS
 char Piece::getAbbreviation() const
@@ -129,17 +133,17 @@ void Piece::printMoveVec() const
 		std::cout << Utils::convIndizes2Position(position) << ", ";
 	std::cout << std::endl;
 }	
-void Piece::printBlockedPiecesVec(bool own) const
+void Piece::printBlockingVec(bool blocked, bool own) const
 {
-	PositionVec* printVec;
-	printVec = own ? this->ownBlockedMovers : this->opponentBlockedMovers;
+	std::string possession = own ? "Own" : "Opponent";
+	std::string blocking = blocked ? "Blocked" : "BlockedBy";
+
+	PositionVec** printMat = blocked ? this->blocked : this->blockedBy;
+	PositionVec* printVec = printMat[own];
 
 	if (printVec->size())
 	{
-		if (own)
-			std::cout << "Own blocked pieces ";
-		else
-			std::cout << "Enemy blocked pieces ";
+		std::cout << possession << " " << blocking << " " << "pieces ";
 
 		std::cout << this->getName() << ": " << std::endl;
 

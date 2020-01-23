@@ -143,7 +143,7 @@ void Game::updateBlockedMovers(const Position& piecePosition, bool ownOnes)
 
 	PositionVec* previouslyBlockedMovers;
 
-	previouslyBlockedMovers = ownOnes == 1 ? movedPiece->ownBlockedMovers : movedPiece->opponentBlockedMovers;
+	previouslyBlockedMovers = ownOnes == 1 ? movedPiece->blocked[1] : movedPiece->blocked[1];
 	PositionVec copy(*previouslyBlockedMovers);
 
 	if (previouslyBlockedMovers->size())
@@ -174,7 +174,7 @@ void Game::updateBlockedMovers(const Position& piecePosition, bool ownOnes)
 		{
 			PositionVec* possibleMoves = it->first->possibleMoves;
 			if (std::find(possibleMoves->begin(), possibleMoves->end(), piecePosition) != possibleMoves->end())
-				movedPiece->add2OwnBlockedMovers(it->second);
+				movedPiece->append2Blocked(true, it->second);
 		}
 	}
 }
@@ -221,7 +221,7 @@ void Game::play()
 	specialMove(move);
 
 	// store formerly blocked own pieces for move specific check inquery
-	PositionVec prevBlockedOwnMovers(*board[move[1]]->ownBlockedMovers);
+	PositionVec prevBlockedOwnMovers(*board[move[1]]->blocked[1]);
 	
 	updateBlockedMovers(move[1], 1);
 	

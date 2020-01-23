@@ -14,8 +14,6 @@
 typedef std::map<Piece*, Position> PieceMap;
 typedef std::pair<Piece*, Position> PieceMapElement;
 
-/*typedef PieceMap::iterator MapElementPtr;
-typedef std::vector < MapElementPtr> MapElPtrVec;*/
 
 class Board
 {
@@ -24,8 +22,6 @@ private:
 
 public:
 	PieceMap pieceMaps[2];
-	/*MapElPtrVec movers[2];
-	MapElPtrVec nonMovers[2];*/
 /*  --------------------- */
 private:
 	void setBoard();
@@ -56,7 +52,5 @@ public:
 
 	// WIP
 	void printMoveVecs() const;
-	void printBlockingPieces(const int& player) const;
 	void print() const;
-	// void printPieceMaps() const;
 };

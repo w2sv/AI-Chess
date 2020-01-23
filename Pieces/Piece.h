@@ -34,21 +34,21 @@ public:
 	bool isMover;
 	int draws;
 	PositionVec* possibleMoves;
-	
-	PositionVec** blocking; // contains solely movers
+
+	// matrix indexing:
+	// [0] -> opponent, [1] -> own 
+	PositionVec** blocked; // contains solely movers
 	PositionVec** blockedBy; // solely used by movers, to be potentially refactored to seperate mover subclass
 /*  ----------------------------------*/
 private:
 	void initPosVecMat(bool blocking);
-	void copyPosVecMat(bool blocking);
+	void copyPosVecMat(bool blocking, const Piece& original);
+	void deletePositionMat(bool blocking);
 public:
 	Piece(const bool& player, const std::string& name);
 	Piece(const Piece& original);
 
 	~Piece();
-
-	void resetOwnBlockedMovers();
-	void resetOpponentBlockedMovers();
 
 	// GETTERS
 	char getAbbreviation() const;
@@ -60,12 +60,16 @@ public:
 	bool inPosVec(const Position& position);
 
 	// CONVENIENCE FUNCTION
-	void add2PossibleMoves(const Position& position);
-	void add2OwnBlockedMovers(const Position& blockedPiecePosition);
-	void add2OpponentBlockedMovers(const Position& blockedPiecePosition);
+	void append2PossibleMoves(const Position& position);
+	void append2Blocked(bool own, const Position& position);
+	void append2BlockedBy(bool own, const Position& position);
+
+	void removeFromBlockingVec(bool blocked, bool own, const Position& position);
+
+	void resetBlockingVec(bool blocked, bool own);
 
 	// WIP
 	void printMoveVec() const;
-	void printBlockedPiecesVec(bool own) const;
+	void printBlockingVec(bool blocked, bool own) const;
 };
 

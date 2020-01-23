@@ -10,6 +10,8 @@
 int main()
 {
 	Window window;
+	std::cout << "FOO" << std::endl;
+
 	Board board;
 
 	window.display(board);

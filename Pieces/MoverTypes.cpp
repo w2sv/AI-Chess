@@ -24,17 +24,19 @@ void Mover::probe(const Position& piecePosition, Board& board)
 				// break if own piece at target position
 				if (!board.isOpponent(piece, targetPiece))
 				{
-					board[probingPosition]->add2OwnBlockedMovers(piecePosition);
+					board[probingPosition]->append2Blocked(true, piecePosition);
+					piece->append2BlockedBy(true, probingPosition);
 					break;
 				}
 				// prevent additional iteration if facing opponent at target
 				else
 				{
-					board[probingPosition]->add2OpponentBlockedMovers(piecePosition);
+					board[probingPosition]->append2Blocked(false, piecePosition);
+					piece->append2BlockedBy(false, probingPosition);
 					i = 7;
 				}
 			}
-			piece->add2PossibleMoves(probingPosition);
+			piece->append2PossibleMoves(probingPosition);
 		}
 	}
 }

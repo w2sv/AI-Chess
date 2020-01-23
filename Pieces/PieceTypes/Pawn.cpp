@@ -9,7 +9,7 @@ void Pawn::diagonalTaking(const Position& position, Board& board)
 		Position dest(playerCorrespondingCremention(position[0], 1), crementByFuncs[horSign](position[1], 1));
 		
 		if (board.on(dest) && board[dest] != nullptr && board.isOpponent(board[position], board[dest]))
-			board[position]->add2PossibleMoves(dest);
+			board[position]->append2PossibleMoves(dest);
 	}
 }
 
@@ -24,7 +24,7 @@ void Pawn::doubleStride(const Position& position, Board& board)
 		if (board[probingPosition] != nullptr)
 			return;
 
-		board[position]->add2PossibleMoves(probingPosition);
+		board[position]->append2PossibleMoves(probingPosition);
 	}
 }
 
@@ -32,7 +32,7 @@ void Pawn::advance(const Position& position, Board& board)
 {
 	Position newPos(playerCorrespondingCremention(position[0], 1), position[1]);
 	if (!board[newPos] && board.on(position))
-		board[position]->add2PossibleMoves(newPos);
+		board[position]->append2PossibleMoves(newPos);
 }
 
 void Pawn::probe(const Position& position, Board& board)

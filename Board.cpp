@@ -88,28 +88,9 @@ void Board::setPieceMaps()
 				
 				// add to player corresponding piece map
 				pieceMaps[player].insert(PieceMapElement(piece, pos));
-
-				// add pointer to pieceMap element to respective mover/nonMover Ptr Vecs
-				/*MapElementPtr elementPtr;
-				for (elementPtr = pieceMaps[player].begin(); elementPtr != pieceMaps[player].end(); elementPtr++)
-				{
-					if (elementPtr->first == piece)
-					{
-						piece->isMover == 1 ? movers[player].push_back(elementPtr) : nonMovers[player].push_back(elementPtr);
-						break;
-					}	
-				}*/
 			}
 		}
 	}
-	/*for (int(i) = 0; i < 2; i++)
-	{
-		for (const auto& el : movers[i])
-			std::cout << el->first->getName() << std::endl;
-	
-		for (const auto& el : nonMovers[i])
-			std::cout << el->first->getName() << std::endl;
-	}*/
 }
 Piece* Board::retrievePiece(const bool& player, const char& abbreviation, int nTh) const
 {
@@ -146,9 +127,6 @@ void Board::executeMove(const Draw& draw)
 {
 	Piece* piece = (*this)[draw[0]];
 	int player = piece->getPlayer();
-
-	/*piece->printBlockedPiecesVec(0);
-	piece->printBlockedPiecesVec(1);*/
 	
 	// update moving piece position in piece map	
 	this->pieceMaps[player][piece] = draw[1]; 
@@ -226,22 +204,6 @@ void Board::printMoveVecs() const
 					std::cout << *positionIt << ", ";
 				std::cout << std::endl;
 			}
-		}
-	}
-}
-void Board::printBlockingPieces(const int& player) const
-{
-	std::cout << "blocked movers: " << std::endl;
-
-	PieceMap::const_iterator it;
-	for (it = pieceMaps[player].cbegin(); it != pieceMaps[player].cend(); it++)
-	{
-		if (it->first->ownBlockedMovers->size())
-		{
-			std::cout << it->first->getName() << " " << it->second << ": " << std::endl;
-			for (const auto& el : *it->first->ownBlockedMovers)
-				std::cout << el << ", ";
-			std::cout << std::endl;
 		}
 	}
 }

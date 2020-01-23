@@ -17,7 +17,7 @@ void Knight::probe(const Position& position, Board& board)
 				Position dest(vertical_direction(position[0], longstep), horizontal_direction(position[1], -1 * longstep + 3)); // == 1 if longstep == 2 else 1
 				
 				if (board.isValidDestination(dest, piece->getPlayer()))
-					piece->add2PossibleMoves(dest);
+					piece->append2PossibleMoves(dest);
 			}
 		}
 	}

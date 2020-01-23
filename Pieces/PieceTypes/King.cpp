@@ -16,7 +16,7 @@ void King::probe(const Position& position, Board& board)
 			Position dest(position[0] + i, position[1] + j);
 			
 			if (board.isValidDestination(dest, king->getPlayer()))
-				king->add2PossibleMoves(dest);
+				king->append2PossibleMoves(dest);
 		}
 	}
 }
@@ -60,7 +60,7 @@ void King::castle(const Position& position, Piece*& king, Board& board)
 		if (validity)
 		{
 			Position endPosition(position[0], horizontalDir(position[1], 2));
-			king->add2PossibleMoves(endPosition);
+			king->append2PossibleMoves(endPosition);
 		}
 	}
 }

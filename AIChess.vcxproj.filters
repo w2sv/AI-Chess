@@ -66,6 +66,9 @@
     <ClInclude Include="Types.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
+    <ClInclude Include="BlockingCache.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Window.cpp">
@@ -117,6 +120,9 @@
       <Filter>Quelldateien</Filter>
     </ClCompile>
     <ClCompile Include="AI.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="BlockingCache.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
   </ItemGroup>

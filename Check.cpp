@@ -100,7 +100,7 @@ bool Check::introducesOwnCheck(const Position& endangeredKingPos, const Draw& mo
 		Board copy(board);
 		copy.executeMove(move);
 
-		PositionVec blockedPiecesOpponent(*movingPiece->opponentBlockedMovers);
+		PositionVec blockedPiecesOpponent(*movingPiece->blocked[0]);
 
 		PositionVec::iterator posIt;
 		for (posIt = blockedPiecesOpponent.begin(); posIt != blockedPiecesOpponent.end(); posIt++)
