@@ -105,9 +105,7 @@ bool Check::introducesOwnCheck(const Position& endangeredKingPos, const Draw& mo
 		PositionVec::iterator posIt;
 		for (posIt = blockedPiecesOpponent.begin(); posIt != blockedPiecesOpponent.end(); posIt++)
 		{
-			std::cout << "FOO" << std::endl;
 			MoveGetter::getMoves(*posIt, copy); // ! to be circumvented
-			std::cout << "FOO1" << std::endl;
 
 			PositionVec* possibleMoves = copy[*posIt]->possibleMoves;
 			if (std::find(possibleMoves->begin(), possibleMoves->end(), endangeredKingPos) != possibleMoves->end())

@@ -1,3 +1,5 @@
-﻿  Piece.cpp
-c:\users\user\source\repos\aichess\aichess\pieces\piece.cpp(42): warning C4804: '<': unsafe use of type 'bool' in operation
+﻿  BlockingCache.cpp
+  Board.cpp
+  Game.cpp
+  Generating Code...
   AIChess.vcxproj -> C:\Users\User\source\repos\AIChess\x64\Debug\AIChess.exe

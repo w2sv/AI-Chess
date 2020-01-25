@@ -6,7 +6,7 @@
 
 class BlockingCache
 {
-private:
+public:
 	PositionVec* opponent;
 	PositionVec* own;
 public:
@@ -14,11 +14,11 @@ public:
 	BlockingCache(const BlockingCache& original);
 	~BlockingCache();
 
-	void append(bool own, const Position& position);
+	void append(const bool& own, const Position& position);
 	void remove(bool own, const Position& position);
 
-	void reset(bool own);
+	void print(bool own) const;
 
-	PositionVec* operator[](bool ind);
-	PositionVec*& at(bool ind);
+	PositionVec*& operator[](const bool& ind);
+	PositionVec* operator[](const bool& ind) const;
 };

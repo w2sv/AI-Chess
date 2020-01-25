@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <iterator>
 
+#include "../BlockingCache.h"
 #include "../Position.h"
 #include "../Types.h"
 
@@ -37,13 +38,9 @@ public:
 
 	// matrix indexing:
 	// [0] -> opponent, [1] -> own 
-	PositionVec** blocked; // contains solely movers
-	PositionVec** blockedBy; // solely used by movers, to be potentially refactored to seperate mover subclass
+	BlockingCache blocked; // contains solely movers
+	BlockingCache blockedBy; // solely used by movers, to be potentially refactored to seperate mover subclass
 /*  ----------------------------------*/
-private:
-	void initPosVecMat(bool blocking);
-	void copyPosVecMat(bool blocking, const Piece& original);
-	void deletePositionMat(bool blocking);
 public:
 	Piece(const bool& player, const std::string& name);
 	Piece(const Piece& original);
@@ -61,15 +58,8 @@ public:
 
 	// CONVENIENCE FUNCTION
 	void append2PossibleMoves(const Position& position);
-	void append2Blocked(bool own, const Position& position);
-	void append2BlockedBy(bool own, const Position& position);
-
-	void removeFromBlockingVec(bool blocked, bool own, const Position& position);
-
-	void resetBlockingVec(bool blocked, bool own);
 
 	// WIP
 	void printMoveVec() const;
-	void printBlockingVec(bool blocked, bool own) const;
 };
 

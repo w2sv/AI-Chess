@@ -14,6 +14,8 @@ Game::Game(Board& board, const Window& window)
 /* INITIALIZATION */
 void Game::initBlockingPieces()
 {
+	/// computes position vecs for all movers which inherently initializes blocking connections
+
 	PieceMap::iterator it;
 	for (int(player) = 0; player < 2; player++)
 	{
@@ -24,7 +26,7 @@ void Game::initBlockingPieces()
 		}	
 	}
 }
-void Game::initMoveVecs()
+/*void Game::initMoveVecs()
 {
 	PieceMap::iterator it;
 	for (int(player) = 0; player < 2; player++)
@@ -32,7 +34,7 @@ void Game::initMoveVecs()
 		for (it = this->board.pieceMaps[player].begin(); it != this->board.pieceMaps[player].end(); it++)
 			MoveGetter::getMoves(it->second, board);
 	}
-}
+}*/
 void Game::retrieveKing(const int& player)
 {
 	for (const auto& pieceIterator : board.pieceMaps[player])
@@ -46,7 +48,6 @@ void Game::retrieveKing(const int& player)
 }
 // ---------------------->
 // PLAYING
-
 void Game::reset(const std::string& message, const Board& board)
 {
 	std::cout << message << std::endl;
@@ -63,6 +64,16 @@ void Game::rookMovementCastling(const Draw& move)
 	Position rookDest(i, j);
 
 	this->board.executeMove(Draw(rookPosition, rookDest));
+}
+void Game::specialMove(const Draw& move)
+{
+	// rook movement in case of castling initialized by king movement
+	if (board[move[1]]->getName() == "King" && abs(move[0][1] - move[1][1]) == 2)
+		rookMovementCastling(move);
+
+	// pawn promotion? 
+	if (board[move[1]]->getName() == "Pawn" && (move[1][0] == 0 || move[1][0] == 7))
+		pawnPromotion(move[1]);
 }
 void Game::pawnPromotion(const Position& position)
 {
@@ -97,16 +108,7 @@ bool Game::isValidMove(const Draw& move)
 	// check if move valid 
 	return board[move[0]]->inPosVec(move[1]);	
 }
-void Game::specialMove(const Draw& move)
-{
-	// rook movement in case of castling initialized by king movement
-	if (board[move[1]]->getName() == "King" && abs(move[0][1] - move[1][1]) == 2)
-		rookMovementCastling(move);
 
-	// pawn promotion? 
-	if (board[move[1]]->getName() == "Pawn" && (move[1][0] == 0 || move[1][0] == 7))
-		pawnPromotion(move[1]);
-}
 void Game::exitScreen()
 {
 	std::cout << Input::playerColors[this->currentPlayer] << " wins!" << std::endl;
@@ -137,27 +139,34 @@ void Game::isDraw()
 		std::exit(0);
 	}
 }
-void Game::updateBlockedMovers(const Position& piecePosition, bool ownOnes)
+void Game::updateBlockedMovers(const Draw& move, bool ownOnes)
 {
-	Piece* movedPiece = board[piecePosition];
+	/// 
+	Position newPiecePos = move[1];
+	Piece* movedPiece = board[newPiecePos];
 
-	PositionVec* previouslyBlockedMovers;
+	PositionVec copy(*movedPiece->blocked[ownOnes]);
 
-	previouslyBlockedMovers = ownOnes == 1 ? movedPiece->blocked[1] : movedPiece->blocked[1];
-	PositionVec copy(*previouslyBlockedMovers);
-
-	if (previouslyBlockedMovers->size())
+	// iterate through previously blocked movers and update blocking caches;
+	// remove old piece position from blocked caches
+	if (copy.size())
 	{
-		// delete existent blocked piece vector
-		delete previouslyBlockedMovers;
-		previouslyBlockedMovers = nullptr;
-		previouslyBlockedMovers = new PositionVec;
+		// reset actual blocked pieces vector
+		movedPiece->blocked[ownOnes]->clear();
 
 		// compute new move vectors of previously blocked pieces, 
 		// automatically appends pieces to blockedPiece vec of moved piece if appropriate
 		PositionVec::const_iterator it;
-		for(it = copy.cbegin(); it != copy.cend(); it++)
+
+		for (it = copy.cbegin(); it != copy.cend(); it++)
+		{
+			// remove old moving piece position from previously blocked movers
+			Piece* previouslyBlockedMover = board[*it];
+
+			previouslyBlockedMover->blockedBy.remove(ownOnes, move[0]);
+
 			MoveGetter::getMoves(*it, board);
+		}
 	}
 
 	// query pieces getting blocked by moved piece at its new position, 
@@ -166,15 +175,16 @@ void Game::updateBlockedMovers(const Position& piecePosition, bool ownOnes)
 	int queryPieces = ownOnes == 1 ? player : Utils::otherPlayer(player);
 
 	PieceMap::iterator it;
-	
+
 	for (it = board.pieceMaps[queryPieces].begin(); it != board.pieceMaps[queryPieces].end(); it++)
 	{
 		// test for pieces which are movers, != currently moved piece, not in previouslyBlockedPieces vec since those already queried
-		if (it->first->isMover && !(it->second == piecePosition) && std::find(copy.begin(), copy.end(), it->second) == copy.end())
+		if (it->first->isMover && !(it->second == newPiecePos) && std::find(copy.begin(), copy.end(), it->second) == copy.end())
 		{
 			PositionVec* possibleMoves = it->first->possibleMoves;
-			if (std::find(possibleMoves->begin(), possibleMoves->end(), piecePosition) != possibleMoves->end())
-				movedPiece->append2Blocked(true, it->second);
+			
+			if (std::find(possibleMoves->begin(), possibleMoves->end(), newPiecePos) != possibleMoves->end())
+				movedPiece->blocked[1]->push_back(it->second);
 		}
 	}
 }
@@ -190,7 +200,7 @@ void Game::play()
 	if (!isValidMove(move))
 		return reset("Invalid move", board);
 	
-	if (checkResolutionMoves && checkResolutionMoves->size())
+	if (checkResolutionMoves && checkResolutionMoves->size()) // ?
 	{	
 		// query if existent check successfully resolved
 		bool isCheckResolution = std::find(this->checkResolutionMoves->begin(), this->checkResolutionMoves->end(), move) != this->checkResolutionMoves->end();
@@ -215,15 +225,15 @@ void Game::play()
 	
 	board.executeMove(move);
 
-	updateBlockedMovers(move[1], 0);
+	updateBlockedMovers(move, 0);
 
 	// castling or pawn promotion?
 	specialMove(move);
 
 	// store formerly blocked own pieces for move specific check inquery
 	PositionVec prevBlockedOwnMovers(*board[move[1]]->blocked[1]);
-	
-	updateBlockedMovers(move[1], 1);
+
+	updateBlockedMovers(move, 1); // BUG WHEN MOVING PIECE THAT BLOCKS MOVER
 	
 	// conduct check check
 	int opponent = Utils::otherPlayer(currentPlayer);

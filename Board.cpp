@@ -120,11 +120,11 @@ Piece*& Board::operator[](const Position& position)
 	return this->board[position[0]][position[1]].piece;
 }
 // ------------------
-/* execute move, delete piece at target position if applicable, 
-   update piece map entries accordingly 
-*/
 void Board::executeMove(const Draw& draw)
 {
+	/// execute move, delete piece at target position if applicable, 
+	/// update piece map entries accordingly
+	
 	Piece* piece = (*this)[draw[0]];
 	int player = piece->getPlayer();
 	
@@ -134,8 +134,31 @@ void Board::executeMove(const Draw& draw)
 	// remove piece located at target position if one present
 	Piece* enemyPiece = (*this)[draw[1]];
 	
+	if (piece->isMover)
+	{
+		// remove moving piece from blocking pieces blocked cache;
+		// reset moving piece blockedBy caches
+		for (int(ownCache) = 0; ownCache< 2; ownCache++)
+		{
+			PositionVec* blockingPieces = piece->blockedBy[ownCache];
+
+			PositionVec::iterator positionIt;
+			for (positionIt = blockingPieces->begin(); positionIt != blockingPieces->end(); positionIt++)
+			{
+				Piece* blockingPiece = (*this)[*positionIt];
+				blockingPiece->blocked.remove(ownCache, draw[0]);
+				std::cout << "removed " << piece->getName() << " from " << blockingPiece->getName() << " at " << *positionIt << std::endl; // !
+			}
+			piece->blockedBy[ownCache]->clear();
+		}
+	}
+
 	if (enemyPiece != nullptr)
 	{
+		// remove taken piece from executing mover blockedBy cache
+		if (piece->isMover)
+			piece->blockedBy.remove(0, draw[1]);
+
 		this->pieceMaps[Utils::otherPlayer(player)].erase(enemyPiece);
 		delete enemyPiece; enemyPiece = nullptr;
 	}

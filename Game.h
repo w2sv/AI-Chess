@@ -39,7 +39,7 @@ private:
 	void exitScreen();
 	void isDraw();
 
-	void updateBlockedMovers(const Position& piecePosition, bool ownOnes);
+	void updateBlockedMovers(const Draw& move, bool ownOnes);
 
 	void switchPlayer();
 

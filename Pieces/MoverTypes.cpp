@@ -24,15 +24,17 @@ void Mover::probe(const Position& piecePosition, Board& board)
 				// break if own piece at target position
 				if (!board.isOpponent(piece, targetPiece))
 				{
-					board[probingPosition]->append2Blocked(true, piecePosition);
-					piece->append2BlockedBy(true, probingPosition);
+					board[probingPosition]->blocked.append(1, piecePosition); // BUG ORIGIN WHEN APPENDING ROOK POSITION TO PAWN BLOCKED
+					piece->blockedBy.append(1, probingPosition);
+
 					break;
 				}
 				// prevent additional iteration if facing opponent at target
 				else
 				{
-					board[probingPosition]->append2Blocked(false, piecePosition);
-					piece->append2BlockedBy(false, probingPosition);
+					board[probingPosition]->blocked.append(0, piecePosition);
+					piece->blockedBy.append(0, probingPosition);
+
 					i = 7;
 				}
 			}
