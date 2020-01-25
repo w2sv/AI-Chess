@@ -20,10 +20,8 @@ void BlockingCache::append(const bool& own, const Position& position)
 {	
 	/// solely if position not yet present in respective cache
 
-	PositionVec* appendVec = (*this)[own];
-
-	if (std::find(appendVec->begin(), appendVec->end(), position) == appendVec->end())
-		appendVec->push_back(position);
+	if (std::find((*this)[own]->begin(), (*this)[own]->end(), position) == (*this)[own]->end())
+		(*this)[own]->push_back(position);
 }
 void BlockingCache::remove(bool own, const Position& position)
 {

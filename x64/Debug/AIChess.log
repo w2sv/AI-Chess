@@ -1,5 +1,4 @@
 ﻿  BlockingCache.cpp
-  Board.cpp
-  Game.cpp
+  Check.cpp
   Generating Code...
   AIChess.vcxproj -> C:\Users\User\source\repos\AIChess\x64\Debug\AIChess.exe
