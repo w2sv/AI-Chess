@@ -24,6 +24,7 @@ Draw Input::getMove(const bool& currentPlayer, const Board& board, Window& windo
 	for (size_t(i) = 0; i < 2; i++)
 	{
 		std::string inputBuffer;
+		std::cout << ">";
 		std::cin >> inputBuffer;
 
 		if (inputBuffer == "exit")

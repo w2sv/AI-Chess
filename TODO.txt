@@ -1,1 +1,0 @@
-• random movegetter nullptr at piece position assertion error
